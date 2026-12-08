@@ -10,6 +10,7 @@ import { profileData } from "@/data/profile";
 import { GithubIcon, LinkedinIcon, LeetcodeIcon } from "@/components/ui/Icons";
 import { ArrowRight, Download, Zap, Check, Terminal, Flame, Trophy } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Draggable, DragPlayground, DragPlaygroundControls } from "@/components/ui/Draggable";
 
 export function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -52,14 +53,15 @@ export function Hero() {
       id="hero"
       ref={containerRef}
       onMouseMove={handleMouseMove}
-      className="relative min-h-[100svh] flex flex-col justify-center items-center overflow-hidden pt-24 sm:pt-28 pb-16 px-4 sm:px-6 md:px-10 bg-[#162032]"
+      className="relative min-h-[100svh] flex flex-col justify-center items-center overflow-hidden supports-[overflow:clip]:overflow-clip pt-24 sm:pt-28 pb-16 px-4 sm:px-6 md:px-10 bg-[#DCC9AE]"
     >
+      <DragPlayground constraintsRef={containerRef}>
       {/* ==========================================================
           DYNAMIC FUNKY BACKGROUND: DARK GREY, BEIGE & BURGUNDY
           ========================================================== */}
 
       {/* 1. Dark Charcoal Grey Base Gradient */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#162032] via-[#16171d] to-[#0d0e10] -z-30" />
+      <div className="absolute inset-0 bg-gradient-to-br from-[#E4D3BA] via-[#DCC9AE] to-[#CFB998] -z-30" />
 
       {/* 2. Comic Halftone Dots in Lighter Burgundy */}
       <div className="absolute inset-0 comic-halftone opacity-40 pointer-events-none -z-20" />
@@ -83,11 +85,11 @@ export function Hero() {
         aria-hidden="true"
       >
         {/* Main Solid Diagonal Speed Stripe in Dark Slate Grey */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#1e2a42] via-[#263756] to-[#151f33] border-l-4 border-r-4 border-[#B23A5B]/40 shadow-[0_0_80px_rgba(178,58,91,0.2)] opacity-95" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#D2BD9E] via-[#C9B291] to-[#D6C3A6] border-l-4 border-r-4 border-[#B23A5B]/40 shadow-[0_0_80px_rgba(178,58,91,0.2)] opacity-95" />
         
         {/* Burgundy & Beige Accent Lines slicing through */}
         <div className="absolute top-0 left-0 w-2.5 h-full bg-[#B23A5B] shadow-[0_0_15px_#B23A5B]" />
-        <div className="absolute top-0 right-0 w-2.5 h-full bg-[#F5EBE0] shadow-[0_0_15px_#F5EBE0]" />
+        <div className="absolute top-0 right-0 w-2.5 h-full bg-[#4E3F33]" />
         
         {/* Halftone Dot pattern inside the diagonal slash */}
         <div className="absolute inset-0 comic-halftone-burgundy opacity-30" />
@@ -118,19 +120,22 @@ export function Hero() {
           {/* Top Row: "TAKE YOUR TIME" Rubber Stamp & Skewed Role Badge */}
           <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-4 select-none">
             {/* 1. "TAKE YOUR TIME" Vintage Comic Rubber Stamp in Warm Beige */}
+            <Draggable id="stamp" tilt={5}>
             <motion.div
               initial={{ opacity: 0, scale: 0.85, rotate: -14 }}
               animate={{ opacity: 1, scale: 1, rotate: -8 }}
               transition={{ duration: 0.5, delay: 0.1, ease: EASE }}
-              className="px-3 py-1 comic-stamp-box bg-[#3a3229]/95 -rotate-6 hover:rotate-0 transition-transform duration-200 cursor-default"
+              className="px-3 py-1 comic-stamp-box bg-[#4E3F33]/95 -rotate-6 hover:rotate-0 transition-transform duration-200"
               title="Persona 5 homage stamp"
             >
               <span className="font-mono text-[11px] sm:text-xs font-black uppercase tracking-[0.22em] text-[#F5EBE0]/90">
                 TAKE YOUR TIME
               </span>
             </motion.div>
+            </Draggable>
 
             {/* 2. Skewed Tactile Role Badge in Warm Beige */}
+            <Draggable id="role-badge">
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
@@ -140,8 +145,10 @@ export function Hero() {
               <Zap className="w-3.5 h-3.5 fill-[#B23A5B] text-[#B23A5B]" />
               <span>SOFTWARE DEVELOPER</span>
             </motion.div>
+            </Draggable>
 
             {/* 3. Live Status Pill */}
+            <Draggable id="open-pill" tilt={3}>
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -154,6 +161,7 @@ export function Hero() {
               </span>
               <span>OPEN TO SDE ROLES &apos;27</span>
             </motion.div>
+            </Draggable>
           </div>
 
           {/* Main Display Headline: SANKET KUMAR with 3D Pop Drop Shadow */}
@@ -163,12 +171,12 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.3, ease: EASE }}
             className="relative mb-3 select-none"
           >
-            <h1 className="text-5xl sm:text-7xl md:text-8xl font-heading font-black tracking-tighter text-[#F5EBE0] uppercase leading-[0.95] text-pop-3d-contrast">
+            <h1 className="text-[3.25rem] sm:text-7xl md:text-[6.25rem] font-poster font-normal tracking-[0.03em] text-[#2B1E16] leading-[0.92] text-pop-hero">
               Sanket Kumar
             </h1>
 
             {/* Sub-headline / Specialty Bar in Burgundy & Beige */}
-            <div className="mt-2.5 flex items-center gap-2 font-mono text-sm sm:text-base text-[#E8D5C4] font-bold">
+            <div className="mt-2.5 flex items-center gap-2 font-mono text-sm sm:text-base text-[#3a3229] font-bold">
               <span className="text-[#B23A5B] font-black">&gt;&gt;</span>
               <span>FULL-STACK &bull; BACKEND &bull; APPLIED AI</span>
             </div>
@@ -185,6 +193,7 @@ export function Hero() {
           >
             {/* The Funky Floating "PLUGGED IN" Power Badge */}
             <div className="absolute -top-6 left-1/2 -translate-x-1/2 sm:left-12 sm:translate-x-0 z-20">
+              <Draggable id="plug">
               <button
                 type="button"
                 onClick={handlePlugClick}
@@ -227,10 +236,11 @@ export function Hero() {
                   {pluggedInSurge ? "⚡ SURGE" : "// ACTIVE"}
                 </span>
               </button>
+              </Draggable>
             </div>
 
             {/* Main Comic Bio Card in Dark Slate Grey with Beige Border & Burgundy Shadow */}
-            <div className="relative pt-6 pb-5 px-5 sm:px-6 bg-[#3a3229]/95 rounded-lg border-2 border-[#E8D5C4] shadow-[6px_6px_0px_#4A0E17] hover:shadow-[8px_8px_0px_#D45476] transition-shadow">
+            <div className="relative pt-6 pb-5 px-5 sm:px-6 bg-[#4E3F33]/95 rounded-lg border border-[#F5EBE0]/[0.16] hover:shadow-[0_18px_36px_-16px_rgba(58,40,26,0.6)] transition-shadow shadow-[0_12px_28px_-16px_rgba(58,40,26,0.55)]">
               {/* Corner Screws / Accents */}
               <div className="absolute top-2 left-2 w-1.5 h-1.5 rounded-full bg-[#F5EBE0]/50" />
               <div className="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-[#F5EBE0]/50" />
@@ -267,6 +277,7 @@ export function Hero() {
             className="flex flex-wrap items-center gap-4 sm:gap-5 mb-8 select-none"
           >
             {/* Button 1: VIEW PROJECTS (Warm Beige Sticker with Black Border & Shadow) */}
+            <Draggable id="cta-projects" finePointerOnly>
             <a
               href="#projects"
               onClick={(e) => {
@@ -278,8 +289,10 @@ export function Hero() {
               <span>VIEW PROJECTS</span>
               <ArrowRight className="w-4 h-4 stroke-[3] group-hover:translate-x-1 transition-transform" />
             </a>
+            </Draggable>
 
             {/* Button 2: READ RESUME (Lighter Burgundy Sticker with White Text & Black Shadow) */}
+            <Draggable id="cta-resume" finePointerOnly>
             <a
               href="/resume.pdf"
               target="_blank"
@@ -289,8 +302,10 @@ export function Hero() {
               <span>READ RESUME</span>
               <Download className="w-4 h-4 stroke-[2.5] group-hover:-translate-y-0.5 transition-transform" />
             </a>
+            </Draggable>
 
             {/* Quick Email Copy Pill */}
+            <Draggable id="email" finePointerOnly>
             <button
               type="button"
               onClick={handleCopyEmail}
@@ -309,6 +324,7 @@ export function Hero() {
                 </>
               )}
             </button>
+            </Draggable>
           </motion.div>
 
           {/* ========================================================
@@ -320,42 +336,48 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.75, ease: EASE }}
             className="flex items-center gap-3 select-none"
           >
-            <span className="font-mono text-xs uppercase tracking-widest text-[#E8D5C4]/80 font-bold">
+            <span className="font-mono text-xs uppercase tracking-widest text-[#5C4636] font-bold">
               CONNECT:
             </span>
 
             {/* GitHub Stamp */}
+            <Draggable id="github" finePointerOnly>
             <a
               href={profileData.socials.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-funky-tactile -rotate-3 p-2.5 bg-[#3a3229] text-[#F5EBE0] border-2 border-[#F5EBE0] shadow-brutal-burgundy hover:bg-[#B23A5B] hover:text-white hover:border-black transition-all"
+              className="btn-funky-tactile -rotate-3 inline-flex items-center justify-center p-2.5 bg-[#4E3F33] text-[#F5EBE0] border-2 border-[#F5EBE0] shadow-brutal-burgundy hover:bg-[#B23A5B] hover:text-white hover:border-black transition-all"
               aria-label="GitHub Profile"
             >
               <GithubIcon className="w-4 h-4" />
             </a>
+            </Draggable>
 
             {/* LinkedIn Stamp */}
+            <Draggable id="linkedin" finePointerOnly>
             <a
               href={profileData.socials.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-funky-tactile rotate-2 p-2.5 bg-[#3a3229] text-[#F5EBE0] border-2 border-[#F5EBE0] shadow-brutal-black hover:bg-[#0077b5] hover:text-white transition-all"
+              className="btn-funky-tactile rotate-2 inline-flex items-center justify-center p-2.5 bg-[#4E3F33] text-[#F5EBE0] border-2 border-[#F5EBE0] shadow-brutal-black hover:bg-[#0077b5] hover:text-white transition-all"
               aria-label="LinkedIn Profile"
             >
               <LinkedinIcon className="w-4 h-4" />
             </a>
+            </Draggable>
 
             {/* LeetCode Stamp */}
+            <Draggable id="leetcode" finePointerOnly>
             <a
               href={profileData.socials.leetcode}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-funky-tactile -rotate-2 p-2.5 bg-[#3a3229] text-[#F5EBE0] border-2 border-[#F5EBE0] shadow-brutal-beige hover:bg-[#B23A5B] hover:text-white hover:border-black transition-all"
+              className="btn-funky-tactile -rotate-2 inline-flex items-center justify-center p-2.5 bg-[#4E3F33] text-[#F5EBE0] border-2 border-[#F5EBE0] shadow-brutal-beige hover:bg-[#B23A5B] hover:text-white hover:border-black transition-all"
               aria-label="LeetCode Profile (400+ Problems Solved)"
             >
               <LeetcodeIcon className="w-4 h-4" />
             </a>
+            </Draggable>
           </motion.div>
         </div>
 
@@ -372,8 +394,9 @@ export function Hero() {
             className="relative w-full max-w-[460px]"
           >
             {/* Floating Sticker 1: 9.05 CGPA in Warm Beige */}
+            <Draggable id="cgpa-sticker" className="absolute -top-4 -left-3 sm:-left-6 z-30 select-none" tilt={-8}>
             <div
-              className="absolute -top-4 -left-3 sm:-left-6 z-30 sticker-wiggle select-none pointer-events-auto"
+              className="sticker-wiggle"
               style={{ "--base-rotate": "-6deg" } as React.CSSProperties}
             >
               <div className="px-3 py-1.5 bg-[#F5EBE0] text-black font-heading font-black text-xs uppercase tracking-wider border-2 border-black shadow-brutal-black -rotate-6">
@@ -383,10 +406,12 @@ export function Hero() {
                 </span>
               </div>
             </div>
+            </Draggable>
 
             {/* Floating Sticker 2: 400+ DSA in Lighter Burgundy */}
+            <Draggable id="dsa-sticker" className="absolute -top-3 -right-2 sm:-right-4 z-30 select-none" tilt={8}>
             <div
-              className="absolute -top-3 -right-2 sm:-right-4 z-30 sticker-wiggle select-none pointer-events-auto"
+              className="sticker-wiggle"
               style={{ "--base-rotate": "5deg" } as React.CSSProperties}
             >
               <div className="px-3 py-1.5 bg-[#B23A5B] text-white font-heading font-black text-xs uppercase tracking-wider border-2 border-black shadow-brutal-black rotate-6">
@@ -396,9 +421,10 @@ export function Hero() {
                 </span>
               </div>
             </div>
+            </Draggable>
 
             {/* Cockpit HUD Frame for the Architecture Visual in Dark Charcoal */}
-            <div className="relative p-3 sm:p-5 rounded-2xl bg-[#3a3229]/95 border-2 border-[#F5EBE0]/20 shadow-2xl">
+            <div className="relative p-3 sm:p-5 rounded-2xl bg-[#4E3F33]/95 border border-[#F5EBE0]/[0.16] shadow-[0_12px_28px_-16px_rgba(58,40,26,0.55)]">
               {/* HUD Header Bar */}
               <div className="flex items-center justify-between pb-3 mb-2 border-b border-white/10 font-mono text-[11px] text-[#A09A92] select-none">
                 <div className="flex items-center gap-2">
@@ -430,10 +456,10 @@ export function Hero() {
         transition={{ delay: 1.1, duration: 0.8 }}
         className="absolute bottom-5 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 pointer-events-none select-none z-10"
       >
-        <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#E8D5C4]/90">
+        <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#5C4636]">
           SCROLL TO EXPLORE
         </span>
-        <div className="w-4 h-7 rounded-full border-2 border-[#F5EBE0]/40 flex items-start justify-center p-1">
+        <div className="w-4 h-7 rounded-full border-2 border-[#3a3229]/40 flex items-start justify-center p-1">
           <motion.div
             animate={shouldReduceMotion ? undefined : { y: [0, 8, 0] }}
             transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
@@ -441,6 +467,9 @@ export function Hero() {
           />
         </div>
       </motion.div>
+
+      <DragPlaygroundControls className="absolute bottom-5 right-4 sm:right-8 z-20" />
+      </DragPlayground>
     </section>
   );
 }

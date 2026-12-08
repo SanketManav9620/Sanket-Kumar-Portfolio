@@ -67,7 +67,7 @@ function FeaturedEntry({ entry }: { entry: TimelineEntry }) {
   return (
     <SpotlightCard
       spotlightColor="rgba(178, 58, 91, 0.25)"
-      className="p-6 sm:p-8 bg-[#3a3229] border-2 border-[#E8D5C4]/25 hover:border-[#B23A5B] shadow-[6px_6px_0px_#4A0E17] hover:shadow-[8px_8px_0px_#D45476] transition-all duration-300 text-left"
+      className="p-6 sm:p-8 bg-[#4E3F33] border border-[#F5EBE0]/[0.16] hover:border-[#B23A5B] hover:shadow-[0_18px_36px_-16px_rgba(58,40,26,0.6)] transition-all duration-300 text-left shadow-[0_12px_28px_-16px_rgba(58,40,26,0.55)]"
     >
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
@@ -75,7 +75,7 @@ function FeaturedEntry({ entry }: { entry: TimelineEntry }) {
           <div className="btn-funky-tactile -rotate-1 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-[#4A0E17] border-2 border-[#D45476] text-[#F28EA9] font-mono text-[10px] font-black uppercase mb-3 shadow-[3px_3px_0px_#000000]">
             ★ Industry Experience
           </div>
-          <h3 className="text-xl sm:text-2xl font-heading font-black text-[#F5EBE0] tracking-tight">
+          <h3 className="text-[1.75rem] sm:text-[2.1rem] font-editorial font-normal text-[#F5EBE0] leading-tight">
             {entry.title}
           </h3>
           <div className="flex items-center gap-2 mt-1">
@@ -88,7 +88,7 @@ function FeaturedEntry({ entry }: { entry: TimelineEntry }) {
             <p className="font-mono text-[11px] text-muted mt-1">{entry.orgNote}</p>
           )}
         </div>
-        <div className="flex items-center gap-1.5 px-3 py-1 rounded-full border-2 border-[#B23A5B] bg-[#162032] text-[#F5EBE0] shadow-brutal-black text-xs font-mono shrink-0">
+        <div className="flex items-center gap-1.5 px-3 py-1 rounded-full border-2 border-[#B23A5B] bg-[#3F3227] text-[#F5EBE0] shadow-brutal-black text-xs font-mono shrink-0">
           <Calendar className="w-3.5 h-3.5" />
           <span>{entry.period}</span>
         </div>
@@ -105,7 +105,7 @@ function FeaturedEntry({ entry }: { entry: TimelineEntry }) {
           {entry.metrics.map((metric) => (
             <div
               key={metric.label}
-              className="p-3 rounded-lg bg-[#162032] border-2 border-[#E8D5C4]/15 text-center"
+              className="p-3 rounded-lg bg-[#3F3227] border-2 border-[#E8D5C4]/15 text-center"
             >
               <div className="font-heading font-extrabold text-xl sm:text-2xl text-[#F28EA9] tracking-tight">
                 <CountUp
@@ -142,7 +142,7 @@ function FeaturedEntry({ entry }: { entry: TimelineEntry }) {
             {entry.skills.map((skill) => (
               <span
                 key={skill}
-                className="px-2 py-0.5 rounded text-[11px] font-mono border border-white/10 bg-white/[0.04] text-slate-200"
+                className="px-2 py-0.5 rounded text-[11px] font-mono border border-white/10 bg-white/[0.04] text-[#EFE3D6]"
               >
                 {skill}
               </span>
@@ -159,11 +159,11 @@ function FeaturedEntry({ entry }: { entry: TimelineEntry }) {
 function StandardEntry({ entry }: { entry: TimelineEntry }) {
   const Icon = KIND_META[entry.kind].icon;
   return (
-    <div className="p-5 sm:p-6 rounded-xl border border-white/[0.1] bg-white/[0.025] hover:border-white/20 transition-colors text-left">
+    <div className="p-5 sm:p-6 rounded-xl border border-[#F5EBE0]/[0.16] bg-[#4E3F33] text-[#F5EBE0] hover:border-[#E8D5C4]/40 transition-colors text-left shadow-[0_12px_28px_-16px_rgba(58,40,26,0.55)]">
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
         <div>
-          <h3 className="font-heading text-base sm:text-lg font-bold text-[#F5EBE0] leading-snug">
+          <h3 className="font-editorial text-xl sm:text-2xl font-normal text-[#F5EBE0] leading-snug">
             {entry.title}
           </h3>
           <div className="flex items-center gap-1.5 mt-0.5">
@@ -180,7 +180,7 @@ function StandardEntry({ entry }: { entry: TimelineEntry }) {
         </span>
       </div>
 
-      <p className="text-[13px] sm:text-sm text-slate-300 leading-relaxed font-sans mb-3">
+      <p className="text-[13px] sm:text-sm text-[#D9C9B8] leading-relaxed font-sans mb-3">
         {entry.summary}
       </p>
 
@@ -215,7 +215,7 @@ function StandardEntry({ entry }: { entry: TimelineEntry }) {
             {entry.skills.map((skill) => (
               <span
                 key={skill}
-                className="px-2 py-0.5 rounded text-[10.5px] font-mono border border-white/[0.08] text-slate-300"
+                className="px-2 py-0.5 rounded text-[10.5px] font-mono border border-white/[0.08] text-[#D9C9B8]"
               >
                 {skill}
               </span>
@@ -237,14 +237,14 @@ function CompactEntry({ entry }: { entry: TimelineEntry }) {
       className={cn(
         "p-4 sm:p-5 rounded-xl border text-left transition-colors",
         isNow
-          ? "border-emerald-400/30 bg-emerald-400/[0.04] hover:border-emerald-400/50"
-          : "border-white/[0.08] bg-white/[0.02] hover:border-white/15"
+          ? "border border-emerald-400/40 bg-[#4E3F33] text-[#F5EBE0] hover:border-emerald-400/70 shadow-[0_12px_28px_-16px_rgba(58,40,26,0.55)]"
+          : "border border-[#F5EBE0]/[0.16] bg-[#4E3F33] text-[#F5EBE0] hover:border-[#E8D5C4]/35 shadow-[0_12px_28px_-16px_rgba(58,40,26,0.55)]"
       )}
     >
       <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
         <div className="flex items-center gap-2 min-w-0">
           <Icon className={cn("w-4 h-4 shrink-0", isNow ? "text-emerald-300" : "text-muted")} />
-          <h3 className="font-heading text-sm sm:text-base font-bold text-[#F5EBE0] leading-snug">
+          <h3 className="font-editorial italic text-lg sm:text-xl font-normal text-[#F5EBE0] leading-snug">
             {entry.title}
           </h3>
         </div>
@@ -254,7 +254,7 @@ function CompactEntry({ entry }: { entry: TimelineEntry }) {
         {entry.org}
         {entry.orgNote && <span className="text-muted"> · {entry.orgNote}</span>}
       </p>
-      <p className="text-xs sm:text-[13px] text-slate-300 leading-relaxed font-sans">
+      <p className="text-xs sm:text-[13px] text-[#D9C9B8] leading-relaxed font-sans">
         {entry.summary}
       </p>
       {entry.links && (
@@ -280,11 +280,11 @@ export function Experience() {
     <section
       id="experience"
       ref={containerRef}
-      className="relative py-24 sm:py-28 px-4 sm:px-6 md:px-12 overflow-hidden bg-[#162032]"
+      className="relative py-24 sm:py-28 px-4 sm:px-6 md:px-12 overflow-hidden bg-[#DCC9AE]"
     >
       {/* Background ambient glows */}
       <div className="absolute top-1/3 left-0 w-96 h-96 bg-[#B23A5B]/[0.04] rounded-full glow-soft pointer-events-none" />
-      <div className="absolute bottom-20 right-0 w-96 h-96 bg-[#3a3229]/30 rounded-full glow-soft pointer-events-none" />
+      <div className="absolute bottom-20 right-0 w-96 h-96 bg-[#4E3F33]/30 rounded-full glow-soft pointer-events-none" />
 
       <div className="max-w-4xl mx-auto">
         <SectionHeading
@@ -292,12 +292,13 @@ export function Experience() {
           title="Career Progression"
           subtitle="From learning the fundamentals to shipping a live store for a real client, and what I'm working on now."
           align="center"
+          titleClassName="font-editorial !font-normal !text-5xl sm:!text-6xl md:!text-[5.25rem] tracking-[-0.01em] leading-[0.95]"
         />
 
         {/* Timeline */}
         <div className="relative mt-14 sm:mt-20">
           {/* Track */}
-          <div className="absolute left-4 sm:left-6 top-2 bottom-2 w-[2px] -translate-x-1/2 bg-white/[0.08]" />
+          <div className="absolute left-4 sm:left-6 top-2 bottom-2 w-[2px] -translate-x-1/2 bg-[#4E3F33]/25" />
           {/* Animated fill */}
           <div className="absolute left-4 sm:left-6 top-2 bottom-2 w-[2px] -translate-x-1/2 overflow-hidden pointer-events-none">
             <motion.div
@@ -315,7 +316,7 @@ export function Experience() {
                   {/* Node */}
                   <div
                     className={cn(
-                      "absolute left-4 sm:left-6 -translate-x-1/2 z-10 flex items-center justify-center rounded-full bg-[#162032]",
+                      "absolute left-4 sm:left-6 -translate-x-1/2 z-10 flex items-center justify-center rounded-full bg-[#3F3227]",
                       featured
                         ? "top-6 w-9 h-9 border-2 border-[#B23A5B] shadow-glow"
                         : "top-5 w-5 h-5 border-2 border-white/20"
@@ -333,7 +334,7 @@ export function Experience() {
                   </div>
 
                   {/* Kind tag */}
-                  <span className="block font-mono text-[10px] font-bold tracking-[0.2em] text-muted mb-2">
+                  <span className="block font-mono text-[10px] font-bold tracking-[0.2em] text-[#5C4636] mb-2">
                     {meta.tag}
                   </span>
 
@@ -359,14 +360,14 @@ export function Experience() {
 
         {/* What I bring */}
         <div className="mt-16 sm:mt-20">
-          <h3 className="font-mono text-xs uppercase tracking-wider text-muted font-semibold mb-4 text-center">
+          <h3 className="font-mono text-xs uppercase tracking-wider text-[#5C4636] font-semibold mb-4 text-center">
             What I bring to a team
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {strengthsData.map((strength) => (
               <div
                 key={strength.title}
-                className="p-4 rounded-xl border-2 border-[#E8D5C4]/20 bg-[#3a3229] shadow-[4px_4px_0px_#000000]"
+                className="p-4 rounded-xl border border-[#F5EBE0]/[0.16] bg-[#4E3F33] shadow-[0_12px_28px_-16px_rgba(58,40,26,0.55)]"
               >
                 <div className="flex items-center gap-2 mb-1.5">
                   <CheckCircle2 className="w-4 h-4 text-[#D45476]" />
@@ -374,7 +375,7 @@ export function Experience() {
                     {strength.title}
                   </h4>
                 </div>
-                <p className="text-xs sm:text-[13px] text-slate-300 leading-relaxed font-sans">
+                <p className="text-xs sm:text-[13px] text-[#D9C9B8] leading-relaxed font-sans">
                   {strength.detail}
                 </p>
               </div>

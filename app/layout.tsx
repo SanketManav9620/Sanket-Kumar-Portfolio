@@ -1,9 +1,19 @@
 import type { Metadata, Viewport } from "next";
 import dynamic from "next/dynamic";
-import { Sora, Inter, JetBrains_Mono } from "next/font/google";
+import {
+  Bricolage_Grotesque,
+  JetBrains_Mono,
+  Bowlby_One_SC,
+  Fraunces,
+  Syne,
+  Instrument_Serif,
+  Bungee,
+  Permanent_Marker,
+} from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { Navbar } from "@/components/sections/Navbar";
+import { DragResetButton } from "@/components/ui/Draggable";
 import { profileData } from "@/data/profile";
 
 // Dynamically import client-only interactive overlays
@@ -17,19 +27,12 @@ const IntroLoader = dynamic(
   { ssr: false }
 );
 
-const sora = Sora({
-  subsets: ["latin"],
-  variable: "--font-heading",
-  display: "swap",
-  weight: ["400", "600", "700", "800"],
-  preload: true,
-});
-
-const inter = Inter({
+// Body and UI headings: a grotesque with some character.
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
-  weight: ["300", "400", "500", "600", "700"],
+  axes: ["wdth", "opsz"],
   preload: true,
 });
 
@@ -40,6 +43,45 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500", "600"],
   preload: true,
 });
+
+// One display face per section, each matched to what the section is.
+// Hero: chunky poster lettering, like the stickers around it.
+const bowlby = Bowlby_One_SC({ subsets: ["latin"], weight: "400", variable: "--font-poster", display: "swap" });
+// About: a soft, slightly wonky serif for the personal story.
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["SOFT", "WONK", "opsz"],
+  variable: "--font-story",
+  display: "swap",
+  preload: false,
+});
+// Projects: wide, engineered sans for the work gallery.
+const syne = Syne({ subsets: ["latin"], weight: ["700", "800"], variable: "--font-gallery", display: "swap", preload: false });
+// Experience: editorial serif, like a printed CV.
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-editorial",
+  display: "swap",
+  preload: false,
+});
+// Skills: signage lettering for the toolbox.
+const bungee = Bungee({ subsets: ["latin"], weight: "400", variable: "--font-sign", display: "swap", preload: false });
+// Contact: a handwritten sign-off.
+const marker = Permanent_Marker({ subsets: ["latin"], weight: "400", variable: "--font-marker", display: "swap", preload: false });
+
+const fontVariables = [
+  bricolage.variable,
+  jetbrainsMono.variable,
+  bowlby.variable,
+  fraunces.variable,
+  syne.variable,
+  instrumentSerif.variable,
+  bungee.variable,
+  marker.variable,
+].join(" ");
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sanketkumar.dev"),
@@ -119,7 +161,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#162032",
+  themeColor: "#DCC9AE",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -180,12 +222,12 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${sora.variable} ${inter.variable} ${jetbrainsMono.variable} font-sans bg-[#162032] text-[#FAF5EE] antialiased selection:bg-primary/30 selection:text-white`}
+        className={`${fontVariables} font-sans bg-[#DCC9AE] text-[#2B1E16] antialiased selection:bg-primary/30 selection:text-white`}
       >
         {/* Skip to main content accessibility link */}
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 z-[100000] px-4 py-2.5 rounded-lg bg-primary text-[#162032] font-mono text-xs font-bold shadow-glow outline-none ring-2 ring-white transition-all"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 z-[100000] px-4 py-2.5 rounded-lg bg-primary text-[#1E1611] font-mono text-xs font-bold shadow-glow outline-none ring-2 ring-white transition-all"
         >
           Skip to main content
         </a>
@@ -203,6 +245,7 @@ export default function RootLayout({
 
           {/* Glassmorphism Navbar with scroll spy & hide/show */}
           <Navbar />
+          <DragResetButton />
 
           {/* Content with main-content target */}
           <main id="main-content" tabIndex={-1} className="relative z-10 flex min-h-screen flex-col outline-none">

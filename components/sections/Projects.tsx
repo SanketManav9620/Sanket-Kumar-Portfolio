@@ -183,11 +183,11 @@ export function Projects() {
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setIsFocusWithin(false);
       }}
-      className="relative py-24 sm:py-32 px-4 sm:px-6 md:px-12 overflow-hidden bg-[#162032]"
+      className="relative py-24 sm:py-32 px-4 sm:px-6 md:px-12 overflow-hidden bg-[#DCC9AE]"
     >
       {/* Background ambient lighting */}
       <div className="absolute top-1/4 right-0 w-[550px] h-[550px] rounded-full glow-soft bg-[#B23A5B]/[0.05] pointer-events-none" />
-      <div className="absolute bottom-10 left-10 w-[500px] h-[500px] bg-[#3a3229]/25 rounded-full glow-soft pointer-events-none" />
+      <div className="absolute bottom-10 left-10 w-[500px] h-[500px] bg-[#4E3F33]/25 rounded-full glow-soft pointer-events-none" />
 
       {/* Header Container */}
       <div className="max-w-7xl mx-auto relative z-10 mb-10">
@@ -197,11 +197,12 @@ export function Projects() {
             title="Things I've Built"
             subtitle="From a live client storefront to a recoverable job queue. Open any card for the problem, the design decisions, and what I'm building next."
             className="mb-0 lg:mb-0"
+            titleClassName="font-gallery !font-extrabold uppercase !text-4xl sm:!text-5xl md:!text-[3.75rem] tracking-[-0.02em] leading-[0.95]"
           />
 
           {/* Filter Pills with Sliding Active Indicator & Counter */}
           <div className="flex items-center gap-3 self-start lg:self-auto">
-            <div className="inline-flex items-center gap-1.5 p-1 rounded-full border-2 border-[#F5EBE0]/20 bg-[#3a3229] shadow-brutal-black">
+            <div className="inline-flex items-center gap-1.5 p-1 rounded-full border border-[#F5EBE0]/[0.16] bg-[#4E3F33] shadow-[0_12px_28px_-16px_rgba(58,40,26,0.55)]">
               {FILTER_CATEGORIES.map((tab) => {
                 const isActive = activeFilter === tab.id;
                 return (
@@ -258,8 +259,8 @@ export function Projects() {
         </button>
 
         {/* Subtle Edge Gradient Masks */}
-        <div className="absolute left-0 top-0 bottom-0 w-8 sm:w-16 bg-gradient-to-r from-[#162032] to-transparent pointer-events-none z-20" />
-        <div className="absolute right-0 top-0 bottom-0 w-8 sm:w-16 bg-gradient-to-l from-[#162032] to-transparent pointer-events-none z-20" />
+        <div className="absolute left-0 top-0 bottom-0 w-8 sm:w-16 bg-gradient-to-r from-[#DCC9AE] to-transparent pointer-events-none z-20" />
+        <div className="absolute right-0 top-0 bottom-0 w-8 sm:w-16 bg-gradient-to-l from-[#DCC9AE] to-transparent pointer-events-none z-20" />
 
         {/* Carousel Sliding Track */}
         <div
@@ -326,7 +327,7 @@ export function Projects() {
                       spotlightColor={`${project.accentColor}25`}
                       size={480}
                       className={cn(
-                        "h-full flex flex-col justify-between p-6 sm:p-7 bg-[#3a3229] border-2 transition-all duration-300 rounded-2xl relative overflow-hidden shadow-brutal-black hover:shadow-brutal-burgundy",
+                        "h-full flex flex-col justify-between p-6 sm:p-7 bg-[#4E3F33] border transition-all duration-300 rounded-2xl relative overflow-hidden hover:shadow-[0_18px_36px_-16px_rgba(58,40,26,0.6)] shadow-[0_12px_28px_-16px_rgba(58,40,26,0.55)]",
                         isCenterProject
                           ? "border-[#D45476] shadow-[6px_6px_0px_#4A0E17]"
                           : "border-[#E8D5C4]/25 hover:border-[#F5EBE0]/40"
@@ -348,9 +349,9 @@ export function Projects() {
                           <div
                             className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs font-mono font-semibold"
                             style={{
-                              borderColor: `${project.accentColor}40`,
-                              color: project.accentColor,
-                              backgroundColor: `${project.accentColor}12`,
+                              borderColor: `${project.accentColor}66`,
+                              color: "#F5EBE0",
+                              backgroundColor: `${project.accentColor}26`,
                             }}
                           >
                             <Zap className="w-3.5 h-3.5" />
@@ -359,7 +360,7 @@ export function Projects() {
                         </div>
 
                         {/* Project Image Snapshot with Reveal & Zoom */}
-                        <div className="relative w-full aspect-[16/10] overflow-hidden rounded-2xl border border-[#E8D5C4]/20 bg-[#162032] mb-5 flex items-center justify-center group/img">
+                        <div className="relative w-full aspect-[16/10] overflow-hidden rounded-2xl border border-[#E8D5C4]/20 bg-[#3F3227] mb-5 flex items-center justify-center group/img">
                           <Image
                             src={project.image}
                             alt={`${project.title} - ${project.subtitle}`}
@@ -382,7 +383,7 @@ export function Projects() {
                         </div>
 
                         {/* Title & Tagline */}
-                        <h3 className="font-heading text-xl sm:text-2xl font-black text-[#F5EBE0] group-hover:text-[#D45476] transition-colors mb-1">
+                        <h3 className="font-gallery text-xl sm:text-2xl font-extrabold tracking-[-0.01em] text-[#F5EBE0] group-hover:text-[#D45476] transition-colors mb-1">
                           {project.title}
                         </h3>
                         <p className="font-mono text-xs text-[#E8D5C4] mb-3 font-bold flex items-center gap-1.5">
@@ -399,7 +400,7 @@ export function Projects() {
                           {project.techStack.slice(0, 4).map((tech) => (
                             <span
                               key={tech}
-                              className="px-2 py-0.5 rounded text-[11px] font-mono border border-[#E8D5C4]/25 bg-[#162032] text-[#E8D5C4] hover:border-[#B23A5B] hover:text-[#F5EBE0]"
+                              className="px-2 py-0.5 rounded text-[11px] font-mono border border-[#E8D5C4]/25 bg-[#3F3227] text-[#E8D5C4] hover:border-[#B23A5B] hover:text-[#F5EBE0]"
                             >
                               {tech}
                             </span>
@@ -479,7 +480,7 @@ export function Projects() {
         </div>
 
         {/* Informative Hint */}
-        <div className="flex items-center gap-3 text-xs font-mono text-muted">
+        <div className="flex items-center gap-3 text-xs font-mono text-[#5C4636]">
           <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
           <span>Auto-sliding active • Hover over any card to pause</span>
         </div>
@@ -559,7 +560,7 @@ export function Projects() {
               </p>
 
               {/* Full Image Banner */}
-              <div className="relative w-full aspect-[16/10] overflow-hidden rounded-2xl border border-[#E8D5C4]/25 bg-[#162032] mb-3 flex items-center justify-center">
+              <div className="relative w-full aspect-[16/10] overflow-hidden rounded-2xl border border-[#E8D5C4]/25 bg-[#3F3227] mb-3 flex items-center justify-center">
                 <Image
                   // Keyed by src so switching gallery views fades the new image in
                   key={activeModalImage || selectedProject.image}
@@ -626,7 +627,7 @@ export function Projects() {
                   <h4 className="font-mono text-xs uppercase tracking-wider text-primary-light font-semibold mb-1.5">
                     The Problem
                   </h4>
-                  <p className="text-sm sm:text-[15px] text-slate-300 font-sans leading-relaxed">
+                  <p className="text-sm sm:text-[15px] text-[#D9C9B8] font-sans leading-relaxed">
                     {selectedProject.problem}
                   </p>
                 </div>
@@ -634,7 +635,7 @@ export function Projects() {
                   <h4 className="font-mono text-xs uppercase tracking-wider text-primary-light font-semibold mb-1.5">
                     What I Built
                   </h4>
-                  <p className="text-sm sm:text-[15px] text-slate-200 font-sans leading-relaxed">
+                  <p className="text-sm sm:text-[15px] text-[#EFE3D6] font-sans leading-relaxed">
                     {selectedProject.description}
                   </p>
                 </div>
@@ -661,7 +662,7 @@ export function Projects() {
                       <h5 className="font-heading text-sm sm:text-[15px] font-bold text-white leading-snug mb-1.5">
                         {highlight.title}
                       </h5>
-                      <p className="text-xs sm:text-[13px] text-slate-300 font-sans leading-relaxed">
+                      <p className="text-xs sm:text-[13px] text-[#D9C9B8] font-sans leading-relaxed">
                         {highlight.detail}
                       </p>
                     </div>
@@ -689,7 +690,7 @@ export function Projects() {
                         className="w-4 h-4 shrink-0 mt-0.5"
                         style={{ color: selectedProject.accentColor }}
                       />
-                      <span className="text-xs sm:text-sm text-slate-200 leading-relaxed font-sans">
+                      <span className="text-xs sm:text-sm text-[#EFE3D6] leading-relaxed font-sans">
                         {bullet}
                       </span>
                     </li>
@@ -712,7 +713,7 @@ export function Projects() {
                       {building.map((item, idx) => (
                         <li
                           key={idx}
-                          className="flex items-start gap-2.5 text-xs text-slate-400 leading-relaxed font-sans"
+                          className="flex items-start gap-2.5 text-xs text-[#BFAE9C] leading-relaxed font-sans"
                         >
                           <ArrowRight className="w-3.5 h-3.5 shrink-0 mt-0.5 text-muted" />
                           <span>{item.text}</span>

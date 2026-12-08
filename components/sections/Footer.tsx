@@ -30,7 +30,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="relative pt-20 pb-12 px-4 sm:px-6 md:px-12 border-t border-[#E8D5C4]/15 bg-[#121927] border-t border-[#F5EBE0]/10 overflow-hidden">
+    <footer className="relative pt-20 pb-12 px-4 sm:px-6 md:px-12 border-t border-[#E8D5C4]/15 bg-[#4E3F33] border-t border-[#F5EBE0]/10 overflow-hidden">
       {/* Subtle top edge glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-[1px] bg-gradient-to-r from-transparent via-[#B23A5B]/40 to-transparent" />
 
@@ -39,7 +39,7 @@ export function Footer() {
         <div className="flex flex-col md:flex-row items-center justify-between gap-8 pb-8 border-b border-white/[0.05]">
           {/* Brand & Tagline */}
           <div className="flex items-center gap-3">
-            <div className="btn-funky-tactile -rotate-2 w-9 h-9 rounded-md bg-[#3a3229] border-2 border-[#B23A5B] flex items-center justify-center text-[#F5EBE0] font-mono text-xs font-black shadow-brutal-black">
+            <div className="btn-funky-tactile -rotate-2 w-9 h-9 rounded-md bg-[#4E3F33] border-2 border-[#B23A5B] flex items-center justify-center text-[#F5EBE0] font-mono text-xs font-black shadow-brutal-black">
               SK
             </div>
             <div>

@@ -12,18 +12,18 @@ const config: Config = {
     extend: {
       colors: {
         // Sophisticated Funky Palette:
-        // Darker shade of grey (#162032, #18191f), Warm Beige (#F5EBE0, #E8D5C4), Lighter Burgundy (#B23A5B, #D45476)
-        background: "#162032",
-        foreground: "#F5EBE0",
+        // Espresso brown (#1E1611, #17110D), Warm Beige (#F5EBE0, #E8D5C4), Lighter Burgundy (#B23A5B, #D45476)
+        background: "#DCC9AE",
+        foreground: "#2B1E16",
         card: {
-          DEFAULT: "#3a3229", // 30% lighter warm dark beige
+          DEFAULT: "#4E3F33", // box brown
           hover: "#463d33",
           subtle: "#302922",
         },
         surface: {
-          DEFAULT: "#18191f",
-          dark: "#162032",
-          grey: "#23252e",
+          DEFAULT: "#17110D",
+          dark: "#1E1611",
+          grey: "#2A201A",
           beige: "#F5EBE0",
           burgundy: "#B23A5B",
         },
@@ -37,10 +37,10 @@ const config: Config = {
           DEFAULT: "#E8D5C4", // Warm Beige
           light: "#FAF5EE",   // Cream
           dark: "#C9B39F",    // Muted Sand
-          foreground: "#162032",
+          foreground: "#1E1611",
         },
         darkbeige: {
-          DEFAULT: "#3a3229", // 30% lighter warm dark beige
+          DEFAULT: "#4E3F33", // box brown
           card: "#362f26",
           hover: "#463d33",
           border: "#54473b",
@@ -64,15 +64,15 @@ const config: Config = {
           glow: "rgba(212, 84, 118, 0.35)",
         },
         darkgrey: {
-          DEFAULT: "#18191f",
-          dark: "#162032",
-          light: "#23252e",
-          border: "#2d303b",
+          DEFAULT: "#17110D",
+          dark: "#1E1611",
+          light: "#2A201A",
+          border: "#3A2D24",
         },
         muted: {
-          DEFAULT: "#A09A92",
-          foreground: "#8A857D",
-          dark: "#23252e",
+          DEFAULT: "#CFC1B1",
+          foreground: "#BEAE9C",
+          dark: "#2A201A",
         },
         border: {
           DEFAULT: "rgba(245, 235, 224, 0.12)",
@@ -81,7 +81,13 @@ const config: Config = {
         },
       },
       fontFamily: {
-        heading: ["var(--font-heading)", "sans-serif"],
+        heading: ["var(--font-sans)", "sans-serif"],
+        poster: ["var(--font-poster)", "var(--font-sans)", "sans-serif"],
+        story: ["var(--font-story)", "Georgia", "serif"],
+        gallery: ["var(--font-gallery)", "var(--font-sans)", "sans-serif"],
+        editorial: ["var(--font-editorial)", "Georgia", "serif"],
+        sign: ["var(--font-sign)", "var(--font-sans)", "sans-serif"],
+        marker: ["var(--font-marker)", "cursive"],
         sans: ["var(--font-sans)", "sans-serif"],
         mono: ["var(--font-mono)", "monospace"],
       },
@@ -89,7 +95,7 @@ const config: Config = {
         glow: "0 0 50px -10px rgba(178, 58, 91, 0.45)",
         "glow-warm": "0 0 40px -10px rgba(245, 235, 224, 0.25)",
         "glow-burgundy": "0 0 40px -10px rgba(178, 58, 91, 0.4)",
-        glass: "0 8px 32px 0 rgba(10, 11, 14, 0.75)",
+        glass: "0 8px 32px 0 rgba(14, 9, 6, 0.75)",
       },
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",

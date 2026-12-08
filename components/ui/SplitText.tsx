@@ -66,7 +66,7 @@ export function SplitText({
       {items.map((item, index) => (
         <span
           key={index}
-          className="inline-block overflow-hidden py-0.5 leading-[1.15]"
+          className="inline-block overflow-hidden pt-0.5 pb-[0.14em] pr-[0.08em] -mr-[0.08em] leading-[1.15]"
         >
           <motion.span
             variants={itemVariants}

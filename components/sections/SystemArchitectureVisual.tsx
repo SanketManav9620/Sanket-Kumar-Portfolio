@@ -223,7 +223,7 @@ export function SystemArchitectureVisual() {
         transition={{ duration: 0.8, ease: EASE, delay: 0.08 }}
         className="relative z-10 w-20 h-20 rounded-2xl p-0.5 bg-gradient-to-br from-primary via-[#E8D5C4] to-secondary shadow-glow flex items-center justify-center group"
       >
-        <div className="w-full h-full rounded-[14px] bg-[#3a3229] flex flex-col items-center justify-center p-1.5 text-center transition-all duration-300 group-hover:bg-[#D45476]">
+        <div className="w-full h-full rounded-[14px] bg-[#4E3F33] flex flex-col items-center justify-center p-1.5 text-center transition-all duration-300 group-hover:bg-[#D45476] shadow-[0_12px_28px_-16px_rgba(58,40,26,0.55)]">
           <span className="font-heading text-xl font-black tracking-tight text-white flex items-center gap-0.5">
             SK
             <span className="w-1.5 h-1.5 rounded-full bg-secondary inline-block animate-ping motion-reduce:animate-none" />
@@ -265,7 +265,7 @@ export function SystemArchitectureVisual() {
               }}
             >
               <div
-                className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-[#3a3229] border transition-all duration-300 shadow-md card-hover-lift"
+                className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-[#4E3F33] border transition-all duration-300 card-hover-lift shadow-[0_12px_28px_-16px_rgba(58,40,26,0.55)]"
                 style={{
                   borderColor: isHovered ? node.color : "rgba(245, 235, 224, 0.15)",
                   boxShadow: isHovered ? `0 0 25px -5px ${node.color}` : "none",
@@ -275,7 +275,7 @@ export function SystemArchitectureVisual() {
                   className="w-8 h-8 rounded-lg flex items-center justify-center transition-transform duration-300 group-hover:scale-110 icon-hover-lift"
                   style={{
                     backgroundColor: isHovered ? node.color : node.bgGlow,
-                    color: isHovered ? "#162032" : node.color,
+                    color: isHovered ? "#1E1611" : node.color,
                   }}
                 >
                   <IconComponent className="w-4 h-4" />

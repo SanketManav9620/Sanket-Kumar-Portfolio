@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { Draggable } from "@/components/ui/Draggable";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { Reveal } from "@/components/ui/Reveal";
@@ -37,7 +38,7 @@ function MarqueeCard({ item }: { item: TechItem }) {
           "--brand-color": item.color,
         } as React.CSSProperties
       }
-      className="group relative flex items-center gap-3 px-4 py-2.5 rounded-xl btn-funky-tactile border-2 border-[#E8D5C4]/25 bg-[#3a3229] shadow-[3px_3px_0px_#4A0E17] hover:shadow-[5px_5px_0px_#D45476] hover:border-[#D45476] shrink-0"
+      className="group relative flex items-center gap-3 px-4 py-2.5 rounded-xl text-[#F5EBE0] btn-funky-tactile border border-[#F5EBE0]/[0.16] bg-[#4E3F33] hover:shadow-[0_18px_36px_-16px_rgba(58,40,26,0.6)] hover:border-[#D45476] shrink-0 shadow-[0_12px_28px_-16px_rgba(58,40,26,0.55)]"
     >
       <div className="w-6 h-6 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110">
         <IconComponent className="w-5 h-5" />
@@ -57,7 +58,7 @@ function MarqueeCard({ item }: { item: TechItem }) {
 
 export function TechStack() {
   return (
-    <section id="skills" className="relative py-24 sm:py-32 px-4 sm:px-6 md:px-12 overflow-hidden bg-[#162032]">
+    <section id="skills" className="relative py-24 sm:py-32 px-4 sm:px-6 md:px-12 overflow-hidden bg-[#DCC9AE]">
       {/* Background ambient lighting */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-[#B23A5B]/[0.05] rounded-full glow-soft pointer-events-none" />
 
@@ -68,6 +69,7 @@ export function TechStack() {
           title="Tools of the Craft"
           subtitle="What I use day to day, grouped by area, with the projects where each one is used."
           align="center"
+          titleClassName="font-sign !font-normal uppercase !text-[2rem] sm:!text-[2.75rem] md:!text-[3.25rem] tracking-[0.01em] leading-none"
         />
 
         {/* Infinite Marquee Rows with Edge Fade Masks */}
@@ -98,14 +100,14 @@ export function TechStack() {
         {/* Categorized Skills Grid with SpotlightCard */}
         <div className="mt-20">
           <Reveal delay={0.1} width="100%">
-            <div className="flex items-center justify-between mb-8 pb-3 border-b border-white/[0.06]">
+            <div className="flex items-center justify-between mb-8 pb-3 border-b border-[#3a3229]/15">
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-secondary" />
-                <h3 className="font-heading text-xl font-bold text-[#F5EBE0] tracking-tight font-black">
+                <h3 className="font-heading text-xl font-bold text-[#2B1E16] tracking-tight font-black">
                   By Area
                 </h3>
               </div>
-              <span className="font-mono text-xs text-muted uppercase tracking-wider">
+              <span className="font-mono text-xs text-[#5C4636] uppercase tracking-wider">
                 {skillsData.length} areas · ✓ = used most
               </span>
             </div>
@@ -124,7 +126,7 @@ export function TechStack() {
                 >
                   <SpotlightCard
                     spotlightColor={cat.spotlightColor}
-                    className="h-full flex flex-col p-6 bg-[#3a3229] border-2 border-[#E8D5C4]/25 hover:border-[#B23A5B] rounded-2xl shadow-[5px_5px_0px_#4A0E17] hover:shadow-[7px_7px_0px_#D45476] transition-all duration-300 card-hover-lift group"
+                    className="h-full flex flex-col p-6 text-[#F5EBE0] bg-[#4E3F33] border border-[#F5EBE0]/[0.16] hover:border-[#B23A5B] rounded-2xl hover:shadow-[0_18px_36px_-16px_rgba(58,40,26,0.6)] transition-all duration-300 card-hover-lift group shadow-[0_12px_28px_-16px_rgba(58,40,26,0.55)]"
                   >
                     <div>
                       {/* Card Header */}
@@ -142,16 +144,16 @@ export function TechStack() {
                         <span
                           className="font-mono text-[10px] px-2.5 py-0.5 rounded-full border"
                           style={{
-                            borderColor: `${cat.accentColor}30`,
-                            color: cat.accentColor,
-                            backgroundColor: `${cat.accentColor}0c`,
+                            borderColor: `${cat.accentColor}55`,
+                            color: "#F5EBE0",
+                            backgroundColor: `${cat.accentColor}1f`,
                           }}
                         >
                           {cat.skills.length} skills
                         </span>
                       </div>
 
-                      <h4 className="font-heading text-lg font-bold text-[#F5EBE0] tracking-tight font-black mb-1">
+                      <h4 className="font-sign text-[15px] font-normal uppercase text-[#F5EBE0] tracking-[0.02em] leading-tight mb-1.5">
                         {cat.title}
                       </h4>
                       <p className="text-xs text-[#C4B4A5] leading-relaxed mb-6 font-sans">
@@ -162,9 +164,9 @@ export function TechStack() {
                     {/* Skill Tags */}
                     <div className="flex flex-wrap gap-2 pt-2 mb-4 border-t border-white/[0.05]">
                       {cat.skills.map((skill) => (
+                        <Draggable key={skill.name} snapBack tilt={-4}>
                         <span
-                          key={skill.name}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono font-medium border transition-all duration-200 btn-funky-tactile bg-[#162032] border border-[#E8D5C4]/25 text-[#E8D5C4] hover:border-[#D45476] hover:text-[#F28EA9] shadow-[2px_2px_0px_#4A0E17] hover:-translate-y-0.5 cursor-default select-none"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono font-medium border transition-all duration-200 btn-funky-tactile bg-[#3F3227] border border-[#E8D5C4]/25 text-[#E8D5C4] hover:border-[#D45476] hover:text-[#F28EA9] shadow-[2px_2px_0px_#4A0E17] select-none"
                         >
                           {skill.highlight && (
                             <CheckCircle2
@@ -174,6 +176,7 @@ export function TechStack() {
                           )}
                           <span>{skill.name}</span>
                         </span>
+                        </Draggable>
                       ))}
                     </div>
 

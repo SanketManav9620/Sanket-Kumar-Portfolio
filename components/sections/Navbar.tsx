@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { motion, useScroll, useMotionValueEvent, AnimatePresence } from "framer-motion";
 import { EASE, DURATIONS, STAGGER } from "@/lib/motion";
 import { cn } from "@/lib/utils";
+import { Draggable } from "@/components/ui/Draggable";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useLenis } from "@/components/motion/SmoothScroll";
 import { useScrollLock } from "@/hooks/useScrollLock";
@@ -126,18 +127,20 @@ export function Navbar() {
           )}
         >
           {/* Funky Skewed Brand Logo */}
+          <Draggable id="nav-logo" bounds="viewport" tilt={-6}>
           <a
             href="#"
             onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); smoothScrollTo(0); }}
             className="btn-funky-tactile -rotate-2 inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#4A0E17] text-[#F28EA9] font-mono text-xs font-black uppercase tracking-wider border-2 border-[#D45476] shadow-[4px_4px_0px_#7A172B] hover:border-[#F28EA9] hover:rotate-0 transition-transform select-none focus:outline-none"
             aria-label="Sanket Kumar Portfolio Home"
           >
-            <span className="text-[#B23A5B] font-black">&lt;SK/&gt;</span>
+            <span className="text-[#F28EA9] font-black">&lt;SK/&gt;</span>
             <span className="text-[#F5EBE0]">SANKET</span>
           </a>
+          </Draggable>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden md:flex items-center gap-1 bg-[#162032]/80 p-1.5 rounded-full border border-[#F5EBE0]/10">
+          <nav className="hidden md:flex items-center gap-1 bg-[#3F3227]/80 p-1.5 rounded-full border border-[#F5EBE0]/10">
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.href.replace("#", "");
               return (
@@ -164,6 +167,7 @@ export function Navbar() {
 
           {/* Hire Me CTA Button & Mobile Toggle */}
           <div className="flex items-center gap-3">
+            <Draggable id="nav-hire" bounds="viewport" tilt={6} className="hidden sm:block">
             <button
               onClick={() => {
                 const contactEl = document.getElementById("contact");
@@ -173,11 +177,12 @@ export function Navbar() {
                   window.location.href = "mailto:0sanket0kumar@gmail.com";
                 }
               }}
-              className="btn-funky-tactile rotate-2 hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 bg-gradient-to-r from-[#7A172B] to-[#D45476] text-white font-mono text-xs font-black tracking-wider border-2 border-black shadow-[4px_4px_0px_#4A0E17] hover:rotate-0 hover:from-[#D45476] hover:to-[#F28EA9] hover:text-black hover:shadow-[5px_5px_0px_#4A0E17] transition-all cursor-pointer select-none"
+              className="btn-funky-tactile rotate-2 inline-flex items-center gap-1.5 px-4 py-1.5 bg-gradient-to-r from-[#7A172B] to-[#D45476] text-white font-mono text-xs font-black tracking-wider border-2 border-black shadow-[4px_4px_0px_#4A0E17] hover:rotate-0 hover:from-[#D45476] hover:to-[#F28EA9] hover:text-black hover:shadow-[5px_5px_0px_#4A0E17] transition-all cursor-pointer select-none"
             >
               <span>⚡ HIRE ME</span>
               <ArrowUpRight className="w-3.5 h-3.5 stroke-[3]" />
             </button>
+            </Draggable>
 
             {/* Mobile Menu Button - Persona 5 Styled MENU Badge */}
             <button
@@ -213,7 +218,7 @@ export function Navbar() {
             transition={{ duration: 0.3, ease: EASE }}
             id="mobile-menu"
             data-lenis-prevent
-            className="fixed inset-0 z-40 bg-[#162032]/[0.98] flex flex-col justify-between gap-8 p-8 md:hidden select-none overflow-y-auto overscroll-contain"
+            className="fixed inset-0 z-40 bg-[#3F3227]/[0.98] flex flex-col justify-between gap-8 p-8 md:hidden select-none overflow-y-auto overscroll-contain"
           >
             {/* Background ambient accents */}
             <div className="absolute top-1/4 -left-20 w-72 h-72 rounded-full bg-primary/10 glow-soft pointer-events-none" />

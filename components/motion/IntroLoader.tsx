@@ -64,7 +64,7 @@ export function IntroLoader() {
             clipPath: "inset(0% 0% 100% 0%)",
             transition: { duration: 0.45, ease: EASE },
           }}
-          className="fixed inset-0 z-[99999] flex flex-col items-center justify-center bg-[#162032] text-[#F5EBE0] select-none"
+          className="fixed inset-0 z-[99999] flex flex-col items-center justify-center bg-[#3F3227] text-[#F5EBE0] select-none"
         >
           {/* Subtle background glow */}
           <div className="absolute w-96 h-96 bg-[#B23A5B]/15 rounded-full glow-soft pointer-events-none" />

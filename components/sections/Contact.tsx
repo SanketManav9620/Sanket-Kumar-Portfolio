@@ -1,5 +1,6 @@
 "use client";
 
+import { Draggable } from "@/components/ui/Draggable";
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { SplitText } from "@/components/ui/SplitText";
@@ -151,30 +152,32 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="relative py-32 px-4 sm:px-6 md:px-12 overflow-hidden bg-[#162032]">
+    <section id="contact" className="relative py-32 px-4 sm:px-6 md:px-12 overflow-hidden bg-[#DCC9AE]">
       {/* Background ambient glows in REFIRE palette */}
       <div className="absolute top-1/4 -right-40 w-[600px] h-[600px] bg-[#B23A5B]/[0.05] rounded-full glow-soft pointer-events-none" />
-      <div className="absolute bottom-10 -left-40 w-[600px] h-[600px] bg-[#3a3229]/30 rounded-full glow-soft pointer-events-none" />
+      <div className="absolute bottom-10 -left-40 w-[600px] h-[600px] bg-[#4E3F33]/30 rounded-full glow-soft pointer-events-none" />
 
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Section Pill Badge */}
         <Reveal delay={0.1}>
+          <Draggable id="label-contact" bounds="section" className="inline-block" tilt={-5}>
           <div className="btn-funky-tactile -rotate-1 inline-flex items-center gap-2 px-3.5 py-1 mb-6 rounded-md border-2 border-[#D45476] bg-[#4A0E17] text-xs font-mono font-black uppercase tracking-widest text-[#F28EA9] shadow-[4px_4px_0px_#7A172B]">
             <span className="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse" />
             <span>{"// CONTACT"}</span>
           </div>
+          </Draggable>
         </Reveal>
 
         {/* Huge SplitText Headline */}
         <div className="mb-6 max-w-4xl">
-          <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-heading font-extrabold tracking-tight text-[#F5EBE0] leading-[1.05]">
+          <h2 className="text-5xl sm:text-7xl md:text-[5.5rem] lg:text-[6.5rem] font-marker font-normal tracking-normal text-[#2B1E16] leading-[1.05] -rotate-1 origin-left">
             <SplitText text="Let's build something together" mode="words" delay={0.15} />
           </h2>
         </div>
 
         {/* Subtitle */}
         <Reveal delay={0.25} yOffset={16}>
-          <p className="max-w-2xl text-base sm:text-lg text-[#C4B4A5] font-sans leading-relaxed mb-16">
+          <p className="max-w-2xl text-base sm:text-lg text-[#5C4636] font-sans leading-relaxed mb-16">
             Hiring for an SDE or full-stack role, or building something I could help with? I&apos;d like to hear about it.
             Email me directly or use the form, and I&apos;ll reply within a day.
           </p>
@@ -185,8 +188,8 @@ export function Contact() {
           {/* Left Column: Direct Links & Info (5 cols) */}
           <div className="lg:col-span-5 flex flex-col gap-6">
             {/* Email Direct Card with Copy-to-Clipboard & Tooltip */}
-            <div className="p-6 sm:p-7 rounded-2xl border-2 border-[#E8D5C4]/25 bg-[#3a3229] shadow-[5px_5px_0px_#4A0E17] hover:border-[#D45476] hover:shadow-[7px_7px_0px_#D45476] relative overflow-hidden group">
-              <div className="flex items-center gap-2.5 mb-2 text-xs font-mono uppercase tracking-wider text-[#B23A5B]-light">
+            <div className="p-6 sm:p-7 rounded-2xl border border-[#F5EBE0]/[0.16] bg-[#4E3F33] hover:border-[#D45476] hover:shadow-[0_18px_36px_-16px_rgba(58,40,26,0.6)] relative overflow-hidden group shadow-[0_12px_28px_-16px_rgba(58,40,26,0.55)]">
+              <div className="flex items-center gap-2.5 mb-2 text-xs font-mono uppercase tracking-wider text-[#F28EA9]">
                 <Mail className="w-4 h-4 text-[#B23A5B]" />
                 <span>Email</span>
               </div>
@@ -237,7 +240,7 @@ export function Contact() {
             </div>
 
             {/* Social Channels via MagneticButtons */}
-            <div className="p-6 sm:p-7 rounded-2xl border-2 border-[#E8D5C4]/25 bg-[#3a3229] shadow-brutal-black">
+            <div className="p-6 sm:p-7 rounded-2xl border border-[#F5EBE0]/[0.16] bg-[#4E3F33] shadow-[0_12px_28px_-16px_rgba(58,40,26,0.55)]">
               <div className="flex items-center gap-2 mb-4 text-xs font-mono uppercase tracking-wider text-muted">
                 <Sparkles className="w-3.5 h-3.5 text-secondary" />
                 <span>Profiles, Code &amp; Resume</span>
@@ -249,7 +252,7 @@ export function Contact() {
                   href={profileData.socials.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-funky-tactile w-full flex items-center justify-center gap-2 py-3 px-4 rounded-md border-2 border-[#F5EBE0]/20 bg-[#162032] hover:border-[#B23A5B] text-[#F5EBE0] font-mono text-xs font-black shadow-brutal-black group"
+                  className="btn-funky-tactile w-full flex items-center justify-center gap-2 py-3 px-4 rounded-md border-2 border-[#F5EBE0]/20 bg-[#3F3227] hover:border-[#B23A5B] text-[#F5EBE0] font-mono text-xs font-black shadow-brutal-black group"
                 >
                   <LinkedinIcon className="w-4 h-4 text-[#F5EBE0] group-hover:text-[#B23A5B] transition-colors icon-hover-rotate" />
                   <span className="link-draw-underline pb-0.5">LinkedIn</span>
@@ -260,7 +263,7 @@ export function Contact() {
                   href={profileData.socials.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-funky-tactile w-full flex items-center justify-center gap-2 py-3 px-4 rounded-md border-2 border-[#F5EBE0]/20 bg-[#162032] hover:border-[#B23A5B] text-[#F5EBE0] font-mono text-xs font-black shadow-brutal-black group"
+                  className="btn-funky-tactile w-full flex items-center justify-center gap-2 py-3 px-4 rounded-md border-2 border-[#F5EBE0]/20 bg-[#3F3227] hover:border-[#B23A5B] text-[#F5EBE0] font-mono text-xs font-black shadow-brutal-black group"
                 >
                   <GithubIcon className="w-4 h-4 text-[#F5EBE0] group-hover:text-[#B23A5B] transition-colors icon-hover-rotate" />
                   <span className="link-draw-underline pb-0.5">GitHub</span>
@@ -271,7 +274,7 @@ export function Contact() {
                   href={profileData.socials.leetcode}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-funky-tactile w-full flex items-center justify-center gap-2 py-3 px-4 rounded-md border-2 border-[#F5EBE0]/20 bg-[#162032] hover:border-[#B23A5B] text-[#F5EBE0] font-mono text-xs font-black shadow-brutal-black group"
+                  className="btn-funky-tactile w-full flex items-center justify-center gap-2 py-3 px-4 rounded-md border-2 border-[#F5EBE0]/20 bg-[#3F3227] hover:border-[#B23A5B] text-[#F5EBE0] font-mono text-xs font-black shadow-brutal-black group"
                 >
                   <LeetcodeIcon className="w-4 h-4 text-[#e07e68] group-hover:text-secondary transition-colors icon-hover-rotate" />
                   <span className="link-draw-underline pb-0.5">LeetCode</span>
@@ -291,7 +294,7 @@ export function Contact() {
             </div>
 
             {/* Quick Status Pill */}
-            <div className="p-5 rounded-xl border-2 border-[#E8D5C4]/25 bg-[#3a3229] shadow-brutal-black flex items-center gap-4">
+            <div className="p-5 rounded-xl border border-[#F5EBE0]/[0.16] bg-[#4E3F33] flex items-center gap-4 shadow-[0_12px_28px_-16px_rgba(58,40,26,0.55)]">
               <span className="relative flex h-3 w-3 shrink-0">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75 motion-reduce:animate-none" />
                 <span className="relative inline-flex rounded-full h-3 w-3 bg-secondary" />
@@ -310,7 +313,7 @@ export function Contact() {
 
           {/* Right Column: Interactive Form with Floating Labels & PathLength Checkmark (7 cols) */}
           <div className="lg:col-span-7">
-            <div className="p-7 sm:p-9 rounded-2xl border-2 border-[#F5EBE0]/20 bg-[#3a3229] shadow-[6px_6px_0px_#B23A5B] relative overflow-hidden">
+            <div className="p-7 sm:p-9 rounded-2xl border border-[#F5EBE0]/[0.16] bg-[#4E3F33] relative overflow-hidden shadow-[0_12px_28px_-16px_rgba(58,40,26,0.55)]">
               <AnimatePresence mode="wait">
                 {status === "success" ? (
                   /* Animated Success State with SVG pathLength checkmark */
@@ -356,7 +359,7 @@ export function Contact() {
                       Message sent
                     </h3>
 
-                    <p className="text-sm text-slate-300 font-sans max-w-md leading-relaxed mb-8">
+                    <p className="text-sm text-[#D9C9B8] font-sans max-w-md leading-relaxed mb-8">
                       Thanks for reaching out, <span className="text-[#F28EA9] font-medium">{formData.name}</span>. Your message is in my inbox, and I&apos;ll reply to the email you gave within a day.
                     </p>
 
@@ -426,7 +429,7 @@ export function Contact() {
                           className={`absolute left-4 top-4 origin-left pointer-events-none transition-transform duration-200 font-mono text-xs ${
                             focusedField === "name" || formData.name
                               ? "-translate-y-2.5 scale-[0.82] text-[#B23A5B] font-semibold tracking-wider uppercase"
-                              : "translate-y-0 scale-100 text-slate-300"
+                              : "translate-y-0 scale-100 text-[#D9C9B8]"
                           }`}
                         >
                           Your Name
@@ -464,7 +467,7 @@ export function Contact() {
                           className={`absolute left-4 top-4 origin-left pointer-events-none transition-transform duration-200 font-mono text-xs ${
                             focusedField === "email" || formData.email
                               ? "-translate-y-2.5 scale-[0.82] text-[#B23A5B] font-semibold tracking-wider uppercase"
-                              : "translate-y-0 scale-100 text-slate-300"
+                              : "translate-y-0 scale-100 text-[#D9C9B8]"
                           }`}
                         >
                           Email Address
@@ -502,7 +505,7 @@ export function Contact() {
                           className={`absolute left-4 top-4 origin-left pointer-events-none transition-transform duration-200 font-mono text-xs ${
                             focusedField === "message" || formData.message
                               ? "-translate-y-2.5 scale-[0.82] text-[#B23A5B] font-semibold tracking-wider uppercase"
-                              : "translate-y-0 scale-100 text-slate-300"
+                              : "translate-y-0 scale-100 text-[#D9C9B8]"
                           }`}
                         >
                           Your message
@@ -537,7 +540,7 @@ export function Contact() {
                       </MagneticButton>
                     </div>
 
-                    <p className="text-[11px] text-slate-300 text-center font-mono mt-1">
+                    <p className="text-[11px] text-[#D9C9B8] text-center font-mono mt-1">
                       Your details are only used to reply to you.
                     </p>
                   </motion.form>

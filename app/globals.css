@@ -3,15 +3,15 @@
 @tailwind utilities;
 
 :root {
-  --bg-color: #162032;
-  --text-primary: #F5EBE0;
-  --text-muted: #A09A92;
+  --bg-color: #DCC9AE;
+  --text-primary: #2B1E16;
+  --text-muted: #CFC1B1;
   --primary: #B23A5B;
   --secondary: #E8D5C4;
   --accent-burgundy: #B23A5B;
   --accent-burgundy-light: #D45476;
   --accent-beige: #F5EBE0;
-  --accent-darkgrey: #18191f;
+  --accent-darkgrey: #17110D;
 }
 
 html {
@@ -117,7 +117,7 @@ html.lenis body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #162032;
+  background: #CFBB9E;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -131,7 +131,7 @@ html.lenis body {
 
 /* Glassmorphism utility */
 .glass-panel {
-  background: rgba(24, 25, 31, 0.88);
+  background: rgba(23, 17, 13, 0.88);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(245, 235, 224, 0.15);
@@ -295,7 +295,7 @@ html.lenis body {
 
 /* ==========================================================
    FUNKY & PERSONA-INSPIRED COMIC / NEO-BRUTALIST STYLING
-   PALETTE: DARK CHARCOAL GREY (#162032), WARM BEIGE (#F5EBE0), LIGHTER BURGUNDY (#B23A5B)
+   PALETTE: DARK CHARCOAL GREY (#1E1611), WARM BEIGE (#F5EBE0), LIGHTER BURGUNDY (#B23A5B)
    ========================================================== */
 
 /* Halftone Ben-Day Dot Patterns */
@@ -337,7 +337,7 @@ html.lenis body {
 }
 
 .shadow-brutal-grey {
-  box-shadow: 6px 6px 0px #23252e;
+  box-shadow: 6px 6px 0px #2A201A;
 }
 
 
@@ -373,6 +373,12 @@ html.lenis body {
     3px 3px 0px #D45476,
     6px 6px 0px #7A172B,
     9px 9px 0px #4A0E17;
+}
+
+/* Hero name: one short burgundy offset. The old 3-layer, 9px extrusion
+   ran into the neighbouring letters. */
+.text-pop-hero {
+  text-shadow: 3px 3px 0 #B23A5B;
 }
 
 .badge-funky-tape {
@@ -411,14 +417,14 @@ html.lenis body {
 .text-pop-3d {
   text-shadow: 
     3px 3px 0px #B23A5B,
-    6px 6px 0px #23252e,
+    6px 6px 0px #2A201A,
     9px 9px 0px #000000;
 }
 
 .text-pop-3d-burgundy {
   text-shadow: 
     3px 3px 0px #D45476,
-    6px 6px 0px #18191f,
+    6px 6px 0px #17110D,
     9px 9px 0px #000000;
 }
 
@@ -431,7 +437,7 @@ html.lenis body {
 .text-pop-3d-rust {
   text-shadow: 
     3px 3px 0px #D8C3B0,
-    6px 6px 0px #23252e,
+    6px 6px 0px #2A201A,
     9px 9px 0px #000000;
 }
 

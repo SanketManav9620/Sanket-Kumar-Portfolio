@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { Draggable } from "@/components/ui/Draggable";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -35,7 +36,7 @@ function StoryParagraph({ paragraph }: { paragraph: string }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -10% 0px" }}
       transition={{ duration: 0.45, ease: "easeOut" }}
-      className="text-[13px] sm:text-sm text-slate-200 font-sans leading-relaxed tracking-normal"
+      className="font-story text-[15px] sm:text-base text-[#EFE3D6] leading-[1.7] tracking-normal [font-variation-settings:'SOFT'_50]"
     >
       {paragraph}
     </motion.p>
@@ -44,7 +45,7 @@ function StoryParagraph({ paragraph }: { paragraph: string }) {
 
 export function About() {
   return (
-    <section id="about" className="relative py-10 sm:py-14 md:py-14 px-4 sm:px-6 md:px-12 overflow-hidden bg-[#162032]">
+    <section id="about" className="relative py-10 sm:py-14 md:py-14 px-4 sm:px-6 md:px-12 overflow-hidden bg-[#DCC9AE]">
       {/* Background ambient lighting */}
       <div className="absolute top-1/3 left-0 w-[450px] h-[450px] bg-primary/[0.04] rounded-full glow-soft pointer-events-none" />
       <div className="absolute bottom-10 right-10 w-[450px] h-[450px] bg-secondary/[0.03] rounded-full glow-soft pointer-events-none" />
@@ -56,8 +57,8 @@ export function About() {
           title="Curiosity, Code & Craft"
           subtitle="Who I am, where I've worked, and what I build on my own."
           className="mb-5 md:mb-6"
-          titleClassName="!text-2xl sm:!text-3xl md:!text-3xl tracking-tight"
-          subtitleClassName="!mt-1.5 !text-xs sm:!text-[13px] text-muted max-w-2xl"
+          titleClassName="font-story italic !font-semibold !text-4xl sm:!text-5xl md:!text-6xl tracking-tight [font-variation-settings:'SOFT'_100,'WONK'_1]"
+          subtitleClassName="!mt-1.5 !text-xs sm:!text-[13px] !text-[#5C4636] max-w-2xl"
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
@@ -81,7 +82,7 @@ export function About() {
                     className="absolute -inset-[100%] animate-[spin_8s_linear_infinite] motion-reduce:animate-none"
                     style={{
                       background:
-                        "conic-gradient(from 0deg at 50% 50%, #B23A5B 0deg, #F5EBE0 120deg, #D45476 240deg, #18191f 300deg, #B23A5B 360deg)",
+                        "conic-gradient(from 0deg at 50% 50%, #B23A5B 0deg, #F5EBE0 120deg, #D45476 240deg, #17110D 300deg, #B23A5B 360deg)",
                     }}
                     aria-hidden="true"
                   />
@@ -91,13 +92,13 @@ export function About() {
                     className="absolute -inset-2 opacity-40 blur-lg"
                     style={{
                       background:
-                        "conic-gradient(from 0deg at 50% 50%, #B23A5B 0deg, #F5EBE0 120deg, #D45476 240deg, #18191f 300deg, #B23A5B 360deg)",
+                        "conic-gradient(from 0deg at 50% 50%, #B23A5B 0deg, #F5EBE0 120deg, #D45476 240deg, #17110D 300deg, #B23A5B 360deg)",
                     }}
                     aria-hidden="true"
                   />
 
                   {/* Inner Photo Wrapper */}
-                  <div className="relative rounded-[14px] overflow-hidden bg-[#18191f] z-10">
+                  <div className="relative rounded-[14px] overflow-hidden bg-[#17110D] z-10">
                     <div className="relative w-full aspect-[4/5] overflow-hidden">
                       <Image
                         src="/profile.jpg"
@@ -109,10 +110,10 @@ export function About() {
                       />
 
                       {/* Vignette bottom gradient */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#3a3229]/90 via-transparent to-transparent pointer-events-none" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#4E3F33]/90 via-transparent to-transparent pointer-events-none" />
 
                       {/* Floating Location & Role Pill */}
-                      <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-1.5 p-2 rounded-lg bg-[#3a3229]/95 border border-[#E8D5C4]/30 text-[10px] font-mono">
+                      <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-1.5 p-2 rounded-lg bg-[#4E3F33]/95 border border-[#E8D5C4]/30 text-[10px] font-mono shadow-[0_12px_28px_-16px_rgba(58,40,26,0.55)]">
                         <div className="flex items-center gap-1.5 text-white/90">
                           <span className="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse motion-reduce:animate-none" />
                           <span>Rohini, Delhi</span>
@@ -137,7 +138,7 @@ export function About() {
             {/* 2. B.Tech in CSE Education Card (Positioned directly below Image) */}
             <SpotlightCard
               spotlightColor="rgba(178, 58, 91, 0.25)"
-              className="p-3.5 sm:p-4 rounded-xl border-2 border-[#E8D5C4]/25 bg-[#3a3229] hover:border-[#B23A5B] transition-all shadow-brutal-black card-hover-lift group"
+              className="p-3.5 sm:p-4 rounded-xl border border-[#F5EBE0]/[0.16] bg-[#4E3F33] hover:border-[#B23A5B] transition-all card-hover-lift group shadow-[0_12px_28px_-16px_rgba(58,40,26,0.55)]"
             >
               <div className="flex flex-col gap-2 pb-2.5 mb-2.5 border-b border-white/[0.06]">
                 <div className="flex items-start justify-between gap-2">
@@ -167,7 +168,7 @@ export function About() {
               </div>
 
               {/* Education Details Grid */}
-              <div className="grid grid-cols-2 gap-2 pt-0.5 text-[11px] font-mono text-slate-300">
+              <div className="grid grid-cols-2 gap-2 pt-0.5 text-[11px] font-mono text-[#D9C9B8]">
                 <div className="flex items-center gap-1.5">
                   <Calendar className="w-3 h-3 text-muted" />
                   <span>2023 – 2027</span>
@@ -194,7 +195,7 @@ export function About() {
                 ].map((course) => (
                   <span
                     key={course}
-                    className="px-1.5 py-0.5 rounded text-[10px] font-mono border border-white/[0.07] bg-white/[0.02] text-slate-300 hover:border-white/25 hover:text-white transition-colors"
+                    className="px-1.5 py-0.5 rounded text-[10px] font-mono border border-white/[0.07] bg-white/[0.02] text-[#D9C9B8] hover:border-white/25 hover:text-white transition-colors"
                   >
                     {course}
                   </span>
@@ -218,7 +219,7 @@ export function About() {
                 return (
                 <div
                   key={index}
-                  className="p-3.5 sm:p-4 rounded-xl border-2 border-[#E8D5C4]/25 bg-[#3a3229] shadow-brutal-black text-[#F5EBE0] relative group hover:border-[#D45476] transition-all"
+                  className="p-3.5 sm:p-4 rounded-xl border border-[#F5EBE0]/[0.16] bg-[#4E3F33] text-[#F5EBE0] relative group hover:border-[#D45476] transition-all shadow-[0_12px_28px_-16px_rgba(58,40,26,0.55)]"
                 >
                   <div className="flex items-center justify-between mb-2 pb-1.5 border-b border-white/[0.06]">
                     <span className={`font-mono text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-sm bg-[#4A0E17] border ${badgeBorders[index]} ${badgeColors[index]} shadow-[2px_2px_0px_#000000]`}>
@@ -235,15 +236,16 @@ export function About() {
             <div>
               <div className="flex items-center gap-2 mb-2.5">
                 <Sparkles className="w-3.5 h-3.5 text-secondary" />
-                <h3 className="font-mono text-xs uppercase tracking-wider text-muted font-semibold">
+                <h3 className="font-mono text-xs uppercase tracking-wider text-[#5C4636] font-semibold">
                   At a Glance
                 </h3>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {/* 1. 400+ DSA Problems */}
+                <Draggable snapBack finePointerOnly tilt={-2} className="h-full">
                 <SpotlightCard
                   spotlightColor="rgba(178, 58, 91, 0.25)"
-                  className="p-3.5 sm:p-4 rounded-xl border-2 border-[#E8D5C4]/25 bg-[#3a3229] shadow-brutal-black hover:border-primary/50 transition-all flex flex-col justify-between card-hover-lift"
+                  className="p-3.5 sm:p-4 rounded-xl border border-[#F5EBE0]/[0.16] bg-[#4E3F33] hover:border-primary/50 transition-all flex flex-col justify-between card-hover-lift h-full shadow-[0_12px_28px_-16px_rgba(58,40,26,0.55)]"
                 >
                   <div className="flex items-center justify-between mb-2">
                     <Code2 className="w-4 h-4 text-primary" />
@@ -261,11 +263,13 @@ export function About() {
                     </p>
                   </div>
                 </SpotlightCard>
+                </Draggable>
 
                 {/* 2. 90.07% Academic Score */}
+                <Draggable snapBack finePointerOnly tilt={-2} className="h-full">
                 <SpotlightCard
                   spotlightColor="rgba(245, 235, 224, 0.2)"
-                  className="p-3.5 sm:p-4 rounded-xl border-2 border-[#E8D5C4]/25 bg-[#3a3229] shadow-brutal-black hover:border-[#B23A5B] transition-all flex flex-col justify-between card-hover-lift"
+                  className="p-3.5 sm:p-4 rounded-xl border border-[#F5EBE0]/[0.16] bg-[#4E3F33] hover:border-[#B23A5B] transition-all flex flex-col justify-between card-hover-lift h-full shadow-[0_12px_28px_-16px_rgba(58,40,26,0.55)]"
                 >
                   <div className="flex items-center justify-between mb-2">
                     <Award className="w-4 h-4 text-[#E8D5C4]" />
@@ -283,11 +287,13 @@ export function About() {
                     </p>
                   </div>
                 </SpotlightCard>
+                </Draggable>
 
                 {/* 3. Order-processing efficiency at NK Enterprises */}
+                <Draggable snapBack finePointerOnly tilt={-2} className="h-full">
                 <SpotlightCard
                   spotlightColor="rgba(212, 84, 118, 0.25)"
-                  className="p-3.5 sm:p-4 rounded-xl border-2 border-[#E8D5C4]/25 bg-[#3a3229] shadow-brutal-black hover:border-primary/50 transition-all flex flex-col justify-between card-hover-lift"
+                  className="p-3.5 sm:p-4 rounded-xl border border-[#F5EBE0]/[0.16] bg-[#4E3F33] hover:border-primary/50 transition-all flex flex-col justify-between card-hover-lift h-full shadow-[0_12px_28px_-16px_rgba(58,40,26,0.55)]"
                 >
                   <div className="flex items-center justify-between mb-2">
                     <Layers className="w-4 h-4 text-primary" />
@@ -297,7 +303,7 @@ export function About() {
                     <div className="font-heading font-extrabold text-2xl sm:text-3xl text-[#F5EBE0] tracking-tight">
                       <CountUp to={40} suffix="%" duration={1.8} />
                     </div>
-                    <p className="font-mono text-xs text-[#D45476] mt-0.5 font-bold">
+                    <p className="font-mono text-xs text-[#F28EA9] mt-0.5 font-bold">
                       Order-Processing Gain
                     </p>
                     <p className="text-[11px] text-muted/70 mt-1 leading-snug">
@@ -305,6 +311,7 @@ export function About() {
                     </p>
                   </div>
                 </SpotlightCard>
+                </Draggable>
               </div>
             </div>
           </div>
