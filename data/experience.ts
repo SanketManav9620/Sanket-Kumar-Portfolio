@@ -51,7 +51,7 @@ export const experienceData: TimelineEntry[] = [
     org: "Bhagwan Parshuram Institute of Technology",
     orgNote: "Open to SDE & full-stack roles · 2027",
     summary:
-      "Finishing my degree while taking my projects further: production-grade failure handling and metrics for OutSkill, schema-validated AI output for ProResume AI, and ordering for Reel Food.",
+      "Finishing my degree while taking my projects further: a dead-letter queue and Prometheus metrics for OutSkill, schema-validated AI output for ProResume AI, and cart and checkout for Reel Food.",
   },
   {
     id: "nk-enterprises",

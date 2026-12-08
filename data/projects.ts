@@ -65,7 +65,7 @@ export const projectsData: ProjectItem[] = [
       "OutSkill moves all sending into the background. A Next.js dashboard lets users upload a recipient list and schedule a campaign. An Express API stores each email in PostgreSQL and queues it in Redis, and a standalone BullMQ worker delivers it. Because the API never sends mail itself, it stays fast, and the API and worker can be scaled separately.",
     category: "Backend",
     filterCategories: ["Backend", "Full-Stack"],
-    metric: "1,000+ Jobs",
+    metric: "1,000 Jobs",
     metricLabel: "Load-tested at 15 concurrency",
     keyHighlights: [
       {
@@ -144,9 +144,9 @@ export const projectsData: ProjectItem[] = [
     metricLabel: "5 weighted categories",
     keyHighlights: [
       {
-        title: "Deterministic scoring on an LLM",
+        title: "Rubric-based scoring",
         detail:
-          "Gemini rates each area; code then scales those ratings into a fixed rubric (Skills 25, Experience 25, Achievements 20, Format 15, Education 15). The headline number is computed, not written by the model.",
+          "Gemini rates each area; code then scales those ratings into a fixed rubric (Skills 25, Experience 25, Achievements 20, Format 15, Education 15). The headline number is computed by code, not written by the model, so scores stay comparable between resumes.",
       },
       {
         title: "Survives AI rate limits",
@@ -204,11 +204,11 @@ export const projectsData: ProjectItem[] = [
     problem:
       "Menus are static text and stock photos, so diners can't see what they're actually ordering. Small kitchens have no simple way to show their food the way short-video apps do.",
     description:
-      "Reel Food is a two-sided MERN app. Diners scroll a vertical video feed, like and save dishes, and open a kitchen's store page. Restaurant partners have their own accounts and upload dish videos linked to menu items. Visitors can browse without signing up and are asked to log in only when they like, save, or order.",
+      "Reel Food is a two-sided MERN app. Diners scroll a vertical video feed, like and save dishes, and open a kitchen's store page. Restaurant partners have their own accounts and upload dish videos linked to menu items. Visitors can browse without signing up and are asked to log in only when they like or save a dish.",
     category: "Full-Stack",
     filterCategories: ["Full-Stack"],
-    metric: "60 FPS",
-    metricLabel: "Scroll-snap reels feed",
+    metric: "17 APIs",
+    metricLabel: "REST endpoints, 2 user roles",
     keyHighlights: [
       {
         title: "Smooth mobile reels feed",
@@ -229,7 +229,7 @@ export const projectsData: ProjectItem[] = [
     bullets: [
       "17 REST endpoints on Express 5 + MongoDB (Mongoose) covering auth, the feed, partner menus, and like/save interactions.",
       "Helmet security headers, request logging, and environment-based API configuration for local and cloud deployments.",
-      "Guest-first UX: the feed and store pages are public, and a contextual sign-in prompt appears only when a visitor tries to like, save, or order.",
+      "Guest-first UX: the feed and store pages are public, and a contextual sign-in prompt appears only when a visitor tries to like or save.",
       "Dedicated Liked and Saved collections so diners can come back to dishes later.",
     ],
     roadmap: [
@@ -356,7 +356,7 @@ export const projectsData: ProjectItem[] = [
       {
         title: "Bayesian tuning with Optuna",
         detail:
-          "Moved from GridSearchCV to Optuna's Bayesian search, which finds strong hyperparameters in far fewer trials than an exhaustive grid.",
+          "Moved from GridSearchCV to Optuna's Bayesian search, which steers each trial using the results of earlier ones instead of trying every combination.",
       },
     ],
     bullets: [

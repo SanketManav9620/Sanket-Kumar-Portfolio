@@ -43,7 +43,7 @@ export const profileData: Profile = {
     ],
   },
   summary:
-    "Final-year Computer Science student (BPIT, Delhi — 9.05 CGPA) who builds full-stack and AI-powered applications with React, Next.js, Node.js, Express, PostgreSQL, MongoDB, and Redis. Shipped a MERN e-commerce platform for a retail client, trained and deployed ML forecasting models, and built a BullMQ job-queue service with retries and rate limiting. 400+ DSA problems solved, with a solid grounding in OOP, DBMS, operating systems, and backend design.",
+    "Final-year Computer Science student (BPIT, Delhi — 9.05 CGPA) who builds full-stack and AI-powered applications with React, Next.js, Node.js, Express, PostgreSQL, MongoDB, and Redis. Shipped a MERN e-commerce platform for a retail client, built a BullMQ job-queue service with retries and rate limiting, and tuned ML regression models with Optuna. 400+ DSA problems solved, with a solid grounding in OOP, DBMS, operating systems, and backend design.",
   socials: {
     github: "https://github.com/SanketManav9620",
     linkedin: "https://www.linkedin.com/in/sanket-manav-325b23279/",

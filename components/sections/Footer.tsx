@@ -95,9 +95,7 @@ export function Footer() {
           <p>© {new Date().getFullYear()} Sanket Kumar. All rights reserved.</p>
 
           <div className="flex items-center gap-2">
-            <span>Engineered with Next.js 14 & Framer Motion</span>
-            <span>•</span>
-            <span className="text-primary-light font-medium">REFIRE Aesthetic</span>
+            <span>Built with Next.js 14, Tailwind & Framer Motion</span>
           </div>
 
           <div className="flex items-center gap-2">

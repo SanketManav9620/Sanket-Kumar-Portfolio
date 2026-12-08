@@ -18,9 +18,9 @@ import {
 } from "lucide-react";
 
 const STORY_PARAGRAPHS = [
-  "I'm a final-year B.Tech CSE student at BPIT, Delhi (9.05 CGPA, graduating 2027). I build web applications end to end: React and Next.js on the frontend, Node.js and Express APIs in TypeScript or JavaScript, and PostgreSQL, MongoDB and Redis underneath, with Python for ML work. The part I enjoy most is what users never see: how a request fails, retries and recovers.",
-  "As a full-stack intern at NK Enterprises (Jun–Aug 2026), I built and launched nkenterprises.store, the client's first online store. It has Razorpay payments verified on the server, an admin panel that improved order processing by 40%, a 1.5s initial load, and Jest/Vitest suites that run in GitHub Actions on every push. Before that, I completed an AI/ML training programme at Winovation Services, which is where my Python and model-tuning foundations come from.",
-  "Outside work, I build projects to learn how systems behave under load and failure. OutSkill is a BullMQ + Redis email queue that survives restarts and enforces per-sender rate limits. ProResume AI turns Gemini output into a deterministic 100-point resume score. Reel Food is a short-video food discovery app with separate diner and restaurant roles. I've also solved 400+ DSA problems on LeetCode and GeeksforGeeks.",
+  "I'm a final-year Computer Science student at BPIT, Delhi, graduating in 2027. I build web applications end to end: React and Next.js on the frontend, Node.js and Express APIs in TypeScript, and PostgreSQL, MongoDB and Redis underneath, with Python for ML work. The part I enjoy most is what users never see: how a request fails, retries and recovers.",
+  "My internship at NK Enterprises (Jun–Aug 2026) was my first time building for a real client. I took a local baby-care shop online with nkenterprises.store, which now takes its orders and payments. Owning it from the first commit to production taught me what a demo skips: verifying payments on the server, keeping stock correct, and writing tests so a change never breaks checkout. Before that, an AI/ML training programme at Winovation Services gave me my Python and model-tuning foundations.",
+  "On my own, I build projects to learn how systems behave under load and failure. OutSkill is a BullMQ + Redis email queue that survives restarts and enforces per-sender rate limits. ProResume AI turns Gemini's ratings into a rubric-based 100-point resume score. Reel Food is a short-video food discovery app with separate diner and restaurant roles.",
 ];
 
 /**

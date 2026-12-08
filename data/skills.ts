@@ -57,7 +57,6 @@ export const skillsData: SkillCategory[] = [
       { name: "React Router" },
       { name: "Framer Motion" },
       { name: "SWR" },
-      { name: "Shadcn UI" },
     ],
     usedIn: ["NK Enterprises", "ProResume AI", "Reel Food", "This site"],
   },
@@ -107,7 +106,7 @@ export const skillsData: SkillCategory[] = [
     accentColor: "#F5EBE0",
     spotlightColor: "rgba(245, 235, 224, 0.2)",
     description:
-      "LLMs behind deterministic logic for reliable product features, plus classical ML for regression and forecasting.",
+      "LLM output wrapped in code-side scoring and fallbacks so product features stay reliable, plus classical ML for regression.",
     skills: [
       { name: "LLM APIs (Gemini, OpenAI)", highlight: true },
       { name: "Structured JSON prompting", highlight: true },
@@ -131,7 +130,7 @@ export const skillsData: SkillCategory[] = [
       { name: "Jest", highlight: true },
       { name: "Vitest", highlight: true },
       { name: "GitHub Actions CI", highlight: true },
-      { name: "Docker & Compose", highlight: true },
+      { name: "Docker Compose" },
       { name: "Supertest" },
       { name: "Git & GitHub" },
       { name: "Vercel & Render" },

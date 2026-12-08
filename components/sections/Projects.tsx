@@ -195,7 +195,7 @@ export function Projects() {
           <SectionHeading
             label="// FEATURED PROJECTS"
             title="Things I've Built"
-            subtitle="From a live client storefront to a recoverable job queue. Hover to pause the carousel, then open any card for the full technical breakdown."
+            subtitle="From a live client storefront to a recoverable job queue. Open any card for the problem, the design decisions, and what I'm building next."
             className="mb-0 lg:mb-0"
           />
 
