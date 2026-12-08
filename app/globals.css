@@ -143,6 +143,20 @@ html.lenis body {
   color: #ffffff;
 }
 
+/* Alternating section "rooms": every other section sits on a slightly deeper
+   beige that fades in and out at its edges, so sections separate without
+   hard lines or boxes. */
+.section-alt {
+  background-color: #D2BB9B;
+  background-image: linear-gradient(
+    to bottom,
+    #DCC9AE 0,
+    rgba(220, 201, 174, 0) 160px,
+    rgba(220, 201, 174, 0) calc(100% - 160px),
+    #DCC9AE 100%
+  );
+}
+
 /* Respect prefers-reduced-motion: disable parallax, tilt, magnetic, marquee, and loaders */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -168,6 +182,35 @@ html.lenis body {
     animation: none !important;
     transform: none !important;
   }
+}
+
+/* Same calm-down, switched on from the footer's motion toggle */
+html[data-motion="reduced"] {
+  scroll-behavior: auto !important;
+}
+
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] ::before,
+html[data-motion="reduced"] ::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-motion="reduced"] .sticker-wiggle:hover {
+  animation: none !important;
+}
+
+html[data-motion="reduced"] .animate-marquee-left,
+html[data-motion="reduced"] .animate-marquee-right,
+html[data-motion="reduced"] .animate-blob-1,
+html[data-motion="reduced"] .animate-blob-2,
+html[data-motion="reduced"] .animate-spin,
+html[data-motion="reduced"] .animate-ping,
+html[data-motion="reduced"] .animate-pulse {
+  animation: none !important;
+  transform: none !important;
 }
 
 /* Micro-interaction: Interactive link underline drawing from left */

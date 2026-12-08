@@ -45,7 +45,7 @@ function StoryParagraph({ paragraph }: { paragraph: string }) {
 
 export function About() {
   return (
-    <section id="about" className="relative py-10 sm:py-14 md:py-14 px-4 sm:px-6 md:px-12 overflow-hidden bg-[#DCC9AE]">
+    <section id="about" className="relative py-10 sm:py-14 md:py-14 px-4 sm:px-6 md:px-12 overflow-hidden section-alt">
       {/* Background ambient lighting */}
       <div className="absolute top-1/3 left-0 w-[450px] h-[450px] bg-primary/[0.04] rounded-full glow-soft pointer-events-none" />
       <div className="absolute bottom-10 right-10 w-[450px] h-[450px] bg-secondary/[0.03] rounded-full glow-soft pointer-events-none" />

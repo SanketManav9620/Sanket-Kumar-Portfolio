@@ -3,7 +3,7 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import type Lenis from "lenis";
 import { MotionConfig } from "framer-motion";
-import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { useReducedMotion, useUserReducedMotion } from "@/hooks/useReducedMotion";
 
 interface LenisContextType {
   lenis: Lenis | null;
@@ -16,6 +16,7 @@ export const useLenis = () => useContext(LenisContext);
 export function SmoothScroll({ children }: { children: React.ReactNode }) {
   const [lenisInstance, setLenisInstance] = useState<Lenis | null>(null);
   const shouldReduceMotion = useReducedMotion();
+  const userReducedMotion = useUserReducedMotion();
 
   useEffect(() => {
     // If reduced motion is preferred, do not enable smooth inertial scrolling
@@ -91,7 +92,7 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
     <LenisContext.Provider value={{ lenis: lenisInstance }}>
       {/* Honour the OS "reduce motion" setting for every framer-motion animation:
           transform/layout animations become instant, opacity fades are kept. */}
-      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+      <MotionConfig reducedMotion={userReducedMotion ? "always" : "user"}>{children}</MotionConfig>
     </LenisContext.Provider>
   );
 }

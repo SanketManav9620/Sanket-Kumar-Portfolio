@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useCallback, useRef } from "react";
+import React, { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence, useInView } from "framer-motion";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -29,6 +29,109 @@ const markImageLoaded = (e: React.SyntheticEvent<HTMLImageElement>) => {
   e.currentTarget.dataset.loaded = "true";
 };
 
+/** Pulsing green dot for anything that is deployed and reachable. */
+function LiveDot({ className }: { className?: string }) {
+  return (
+    <span className={cn("relative inline-flex w-2 h-2 shrink-0", className)} aria-hidden>
+      <span className="absolute inset-0 rounded-full bg-[#4ADE80] opacity-75 animate-ping motion-reduce:animate-none" />
+      <span className="relative inline-flex w-2 h-2 rounded-full bg-[#4ADE80] shadow-[0_0_6px_#4ADE80]" />
+    </span>
+  );
+}
+
+const hostOf = (url: string) => {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+};
+
+/**
+ * Card thumbnail that flips through the project's screenshots while the card
+ * is hovered, so visitors see there is more inside before they click.
+ */
+function CardGalleryPreview({ project, active }: { project: ProjectItem; active: boolean }) {
+  const shots =
+    project.gallery && project.gallery.length > 1
+      ? project.gallery
+      : [{ src: project.image, label: project.title, fit: project.imageFit }];
+  const [index, setIndex] = useState(0);
+  // The extra screenshots are only mounted after the first hover, so cards
+  // nobody points at never download them.
+  const [warm, setWarm] = useState(false);
+
+  useEffect(() => {
+    if (!active || shots.length < 2) {
+      setIndex(0);
+      return;
+    }
+    setWarm(true);
+    let timer: number;
+    const step = (delay: number) => {
+      timer = window.setTimeout(() => {
+        setIndex((i) => (i + 1) % shots.length);
+        step(1400);
+      }, delay);
+    };
+    step(550);
+    return () => window.clearTimeout(timer);
+  }, [active, shots.length]);
+
+  return (
+    <>
+      {shots.map((shot, i) =>
+        i === 0 || warm ? (
+          <span
+            key={shot.src}
+            className={cn(
+              "absolute inset-0 transition-opacity duration-500 ease-out",
+              i === index ? "opacity-100" : "opacity-0"
+            )}
+          >
+            <Image
+              src={shot.src}
+              alt={i === 0 ? `${project.title} - ${project.subtitle}` : ""}
+              fill
+              sizes="(max-width: 640px) 86vw, (max-width: 1024px) 420px, 480px"
+              loading="lazy"
+              onLoad={markImageLoaded}
+              className={cn(
+                "img-fade group-hover/img:scale-105",
+                shot.fit === "contain" ? "object-contain p-3" : "object-cover object-top"
+              )}
+            />
+          </span>
+        ) : null
+      )}
+
+      {shots.length > 1 && (
+        <div className="absolute bottom-2.5 left-3 right-3 z-10 flex items-center justify-between gap-2 pointer-events-none">
+          <span
+            className={cn(
+              "px-2 py-0.5 rounded bg-black/70 font-mono text-[10px] text-[#F5EBE0] transition-opacity duration-300",
+              active ? "opacity-100" : "opacity-0"
+            )}
+          >
+            {shots[index].label}
+          </span>
+          <span className="flex items-center gap-1">
+            {shots.map((shot, i) => (
+              <span
+                key={shot.src}
+                className={cn(
+                  "h-1.5 rounded-full transition-all duration-300",
+                  i === index ? "w-4 bg-[#F5EBE0]" : "w-1.5 bg-[#F5EBE0]/45"
+                )}
+              />
+            ))}
+          </span>
+        </div>
+      )}
+    </>
+  );
+}
+
 const FILTER_CATEGORIES: { id: ProjectCategory; label: string }[] = [
   { id: "All", label: "All Projects" },
   { id: "Full-Stack", label: "Full-Stack" },
@@ -44,6 +147,7 @@ export function Projects() {
   const [isPausedByHover, setIsPausedByHover] = useState(false);
   const [cardStepWidth, setCardStepWidth] = useState(484); // card width + gap
   const [isFocusWithin, setIsFocusWithin] = useState(false);
+  const [hoveredCard, setHoveredCard] = useState<string | null>(null);
   const trackContainerRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
@@ -67,6 +171,38 @@ export function Projects() {
 
   const isModalOpen = selectedProject !== null;
   useScrollLock(isModalOpen);
+
+  const modalGallery = useMemo(() => selectedProject?.gallery ?? [], [selectedProject]);
+  const modalImageSrc = activeModalImage || selectedProject?.image || "";
+  const modalImageIndex = Math.max(
+    0,
+    modalGallery.findIndex((shot) => shot.src === modalImageSrc)
+  );
+
+  const stepModalImage = useCallback(
+    (dir: 1 | -1) => {
+      if (modalGallery.length < 2) return;
+      const next = (modalImageIndex + dir + modalGallery.length) % modalGallery.length;
+      setActiveModalImage(modalGallery[next].src);
+    },
+    [modalGallery, modalImageIndex]
+  );
+
+  // Left / right arrow keys flip through the screenshots while the dialog is open
+  useEffect(() => {
+    if (!isModalOpen || modalGallery.length < 2) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        stepModalImage(1);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        stepModalImage(-1);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isModalOpen, modalGallery.length, stepModalImage]);
 
   useEffect(() => {
     if (!isModalOpen) return;
@@ -296,6 +432,8 @@ export function Projects() {
               return (
                 <div
                   key={`${project.id}-instance-${idx}`}
+                  onMouseEnter={() => setHoveredCard(`${project.id}-${idx}`)}
+                  onMouseLeave={() => setHoveredCard(null)}
                   className={cn(
                     "shrink-0 transition-opacity duration-300 cursor-pointer group",
                     "w-[86vw] sm:w-[420px] md:w-[460px] lg:w-[480px]"
@@ -361,22 +499,18 @@ export function Projects() {
 
                         {/* Project Image Snapshot with Reveal & Zoom */}
                         <div className="relative w-full aspect-[16/10] overflow-hidden rounded-2xl border border-[#E8D5C4]/20 bg-[#3F3227] mb-5 flex items-center justify-center group/img">
-                          <Image
-                            src={project.image}
-                            alt={`${project.title} - ${project.subtitle}`}
-                            fill
-                            sizes="(max-width: 640px) 86vw, (max-width: 1024px) 420px, 480px"
-                            loading="lazy"
-                            onLoad={markImageLoaded}
-                            className={cn(
-                              "img-fade group-hover/img:scale-105",
-                              project.imageFit === "contain"
-                                ? "object-contain p-3"
-                                : "object-cover object-top"
-                            )}
+                          <CardGalleryPreview
+                            project={project}
+                            active={hoveredCard === `${project.id}-${idx}` && !shouldReduceMotion}
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-[#24201c]/80 via-transparent to-transparent pointer-events-none" />
-                          <div className="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/80 border border-white/10 text-[11px] font-mono text-white/90 flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                          {project.links.live && (
+                            <span className="absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-black/75 border border-[#4ADE80]/30 font-mono text-[10px] font-bold uppercase tracking-wider text-[#B9F6C9]">
+                              <LiveDot />
+                              Live
+                            </span>
+                          )}
+                          <div className="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-lg bg-black/80 border border-white/10 text-[11px] font-mono text-white/90 flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
                             <Maximize2 className="w-3 h-3 text-secondary" />
                             <span>Inspect</span>
                           </div>
@@ -424,7 +558,8 @@ export function Projects() {
                               className="btn-funky-tactile -rotate-1 group/btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md border-2 border-black bg-[#B23A5B] text-xs font-mono font-black text-white hover:bg-[#D45476] shadow-brutal-black"
                               onClick={(e) => e.stopPropagation()}
                             >
-                              <span className="link-draw-underline pb-0.5">Demo</span>
+                              <LiveDot />
+                              <span className="link-draw-underline pb-0.5">Live</span>
                               <ExternalLink className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform duration-200" />
                             </a>
                           )}
@@ -546,6 +681,17 @@ export function Projects() {
                 <span className="font-mono text-xs text-[#E8D5C4]">
                   {selectedProject.context}
                 </span>
+                {selectedProject.links.live && (
+                  <a
+                    href={selectedProject.links.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[#4ADE80]/35 bg-[#4ADE80]/10 font-mono text-[11px] text-[#B9F6C9] hover:bg-[#4ADE80]/20 transition-colors"
+                  >
+                    <LiveDot />
+                    <span>Live at {hostOf(selectedProject.links.live)}</span>
+                  </a>
+                )}
               </div>
 
               {/* Title & Subtitle */}
@@ -559,66 +705,143 @@ export function Projects() {
                 {selectedProject.subtitle}
               </p>
 
-              {/* Full Image Banner */}
-              <div className="relative w-full aspect-[16/10] overflow-hidden rounded-2xl border border-[#E8D5C4]/25 bg-[#3F3227] mb-3 flex items-center justify-center">
-                <Image
-                  // Keyed by src so switching gallery views fades the new image in
-                  key={activeModalImage || selectedProject.image}
-                  src={activeModalImage || selectedProject.image}
-                  alt={`${selectedProject.title} Interface & Architecture`}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 768px"
-                  onLoad={markImageLoaded}
-                  className={cn(
-                    "img-fade",
-                    (activeModalImage || selectedProject.image).includes("mobile")
-                      ? "object-contain p-3"
-                      : "object-cover object-top"
-                  )}
-                />
+              {/* Full Image Banner: swipe on touch, arrow keys or the side buttons elsewhere */}
+              <div className="relative w-full aspect-[16/10] overflow-hidden rounded-2xl border border-[#E8D5C4]/25 bg-[#3F3227] mb-3 group/hero">
+                <motion.div
+                  className="absolute inset-0"
+                  style={{ touchAction: "pan-y" }}
+                  drag={modalGallery.length > 1 ? "x" : false}
+                  dragConstraints={{ left: 0, right: 0 }}
+                  dragElastic={0.35}
+                  dragSnapToOrigin
+                  onDragEnd={(_, { offset, velocity }) => {
+                    if (offset.x < -50 || velocity.x < -400) stepModalImage(1);
+                    else if (offset.x > 50 || velocity.x > 400) stepModalImage(-1);
+                  }}
+                >
+                  <Image
+                    // Keyed by src so switching gallery views fades the new image in
+                    key={modalImageSrc}
+                    src={modalImageSrc}
+                    alt={`${selectedProject.title}: ${modalGallery[modalImageIndex]?.label ?? "interface"}`}
+                    fill
+                    draggable={false}
+                    sizes="(max-width: 768px) 100vw, 768px"
+                    onLoad={markImageLoaded}
+                    className={cn(
+                      "img-fade pointer-events-none",
+                      modalGallery[modalImageIndex]?.fit === "contain"
+                        ? "object-contain p-3"
+                        : "object-cover object-top"
+                    )}
+                  />
+                </motion.div>
+
+                {modalGallery.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => stepModalImage(-1)}
+                      aria-label="Previous screenshot"
+                      className="absolute left-2.5 top-1/2 -translate-y-1/2 z-10 grid place-items-center w-9 h-9 rounded-full bg-black/65 border border-white/15 text-[#F5EBE0] hover:bg-black/85 transition-[opacity,background-color] sm:opacity-0 sm:group-hover/hero:opacity-100 focus-visible:opacity-100"
+                    >
+                      <ChevronLeft className="w-5 h-5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => stepModalImage(1)}
+                      aria-label="Next screenshot"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 z-10 grid place-items-center w-9 h-9 rounded-full bg-black/65 border border-white/15 text-[#F5EBE0] hover:bg-black/85 transition-[opacity,background-color] sm:opacity-0 sm:group-hover/hero:opacity-100 focus-visible:opacity-100"
+                    >
+                      <ChevronRight className="w-5 h-5" />
+                    </button>
+                    <span className="absolute top-2.5 right-2.5 z-10 px-2 py-0.5 rounded-md bg-black/70 font-mono text-[10px] text-[#F5EBE0] pointer-events-none">
+                      {modalImageIndex + 1} / {modalGallery.length}
+                    </span>
+                  </>
+                )}
               </div>
 
-              {/* Gallery Image Switcher (for projects with multiple views) */}
-              {selectedProject.gallery && selectedProject.gallery.length > 1 && (
-                <div className="flex flex-wrap items-center gap-2 mb-6">
-                  {selectedProject.gallery.map((imgSrc, gIdx) => {
-                    const currentActive = activeModalImage || selectedProject.image;
-                    const isSelected = currentActive === imgSrc;
-                    const isMobileImg = imgSrc.includes("mobile");
-                    const label = isMobileImg
-                      ? "Mobile Reels Feed View"
-                      : imgSrc.includes("modeling")
-                      ? "Model Comparison"
-                      : imgSrc.includes("stats") || imgSrc.includes("yes-bank.png")
-                      ? "EDA & Box Plots"
-                      : "Web Portal Platform";
-
-                    return (
-                      <button
-                        key={gIdx}
-                        type="button"
-                        onClick={() => setActiveModalImage(imgSrc)}
-                        aria-pressed={isSelected}
-                        className={cn(
-                          "px-3 py-1.5 rounded-lg text-xs font-mono transition-all flex items-center gap-2 border",
-                          isSelected
-                            ? "bg-primary/20 border-primary text-white font-semibold shadow-glow"
-                            : "bg-white/[0.03] border-white/10 text-muted hover:text-white hover:border-white/20"
-                        )}
-                      >
-                        <span
-                          className="w-2 h-2 rounded-full transition-colors"
-                          style={{
-                            backgroundColor: isSelected
-                              ? selectedProject.accentColor
-                              : "rgba(255,255,255,0.3)",
-                          }}
+              {modalGallery.length > 1 && (
+                <>
+                  {/* Phones: label + dots (thumbnails would be too small to read) */}
+                  <div className="flex sm:hidden items-center justify-between gap-3 mb-6">
+                    <span className="font-mono text-[11px] text-[#F5EBE0]">
+                      {modalGallery[modalImageIndex]?.label}
+                      <span className="text-[#CFC1B1]"> · swipe</span>
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      {modalGallery.map((shot, i) => (
+                        <button
+                          key={shot.src}
+                          type="button"
+                          onClick={() => setActiveModalImage(shot.src)}
+                          aria-label={`Show ${shot.label}`}
+                          aria-pressed={i === modalImageIndex}
+                          className={cn(
+                            "relative h-2 rounded-full transition-all after:absolute after:-inset-2.5 after:content-['']",
+                            i === modalImageIndex ? "w-5 bg-[#F5EBE0]" : "w-2 bg-[#F5EBE0]/35"
+                          )}
                         />
-                        <span>{label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
+                      ))}
+                    </span>
+                  </div>
+
+                  {/* Larger screens: labelled thumbnails */}
+                  <div className="hidden sm:grid grid-cols-3 gap-3 mb-2">
+                    {modalGallery.map((shot, i) => {
+                      const isSelected = i === modalImageIndex;
+                      return (
+                        <button
+                          key={shot.src}
+                          type="button"
+                          onClick={() => setActiveModalImage(shot.src)}
+                          aria-pressed={isSelected}
+                          aria-label={`Show ${shot.label}`}
+                          className={cn(
+                            "group/thumb flex flex-col gap-1.5 rounded-xl p-1.5 text-left transition-all border",
+                            isSelected
+                              ? "bg-[#3F3227] border-[#E8D5C4]/50"
+                              : "bg-transparent border-[#E8D5C4]/15 hover:border-[#E8D5C4]/35"
+                          )}
+                        >
+                          <span className="relative block w-full aspect-[16/10] overflow-hidden rounded-lg bg-[#3F3227]">
+                            <Image
+                              src={shot.src}
+                              alt=""
+                              fill
+                              sizes="200px"
+                              className={cn(
+                                "transition-opacity",
+                                shot.fit === "contain" ? "object-contain p-1" : "object-cover object-top",
+                                isSelected ? "opacity-100" : "opacity-60 group-hover/thumb:opacity-90"
+                              )}
+                            />
+                          </span>
+                          <span
+                            className={cn(
+                              "flex items-center gap-1.5 px-0.5 font-mono text-[11px] leading-tight",
+                              isSelected ? "text-[#F5EBE0] font-semibold" : "text-[#CFC1B1]"
+                            )}
+                          >
+                            <span
+                              className="w-1.5 h-1.5 shrink-0 rounded-full"
+                              style={{
+                                backgroundColor: isSelected
+                                  ? selectedProject.accentColor
+                                  : "rgba(245,235,224,0.3)",
+                              }}
+                            />
+                            {shot.label}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <p className="hidden sm:block mb-6 font-mono text-[10px] text-[#CFC1B1]/80">
+                    Tip: use the ← → keys to flip through screenshots
+                  </p>
+                </>
               )}
 
               {/* Problem & Overview */}
@@ -754,7 +977,8 @@ export function Projects() {
                       rel="noopener noreferrer"
                       className="group/modal-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-mono text-xs font-semibold text-white bg-[#B23A5B] hover:bg-[#D45476] shadow-glow transition-all"
                     >
-                      <span className="link-draw-underline pb-0.5">Launch Live Demo</span>
+                      <LiveDot />
+                      <span className="link-draw-underline pb-0.5">Open the live site</span>
                       <ExternalLink className="w-4 h-4 group-hover/modal-btn:translate-x-0.5 group-hover/modal-btn:-translate-y-0.5 transition-transform" />
                     </a>
                   )}

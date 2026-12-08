@@ -13,7 +13,7 @@ import {
 import "./globals.css";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { Navbar } from "@/components/sections/Navbar";
-import { DragResetButton } from "@/components/ui/Draggable";
+import { DragResetButton, DragRewardToast } from "@/components/ui/Draggable";
 import { profileData } from "@/data/profile";
 
 // Dynamically import client-only interactive overlays
@@ -121,21 +121,14 @@ export const metadata: Metadata = {
     description:
       "Full-stack developer and final-year CSE student. MERN e-commerce, BullMQ job queues, LLM resume analysis, and ML forecasting. 9.05 CGPA | 400+ DSA.",
     siteName: "Sanket Kumar Portfolio",
-    images: [
-      {
-        url: "/profile.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Sanket Kumar - Full-Stack Developer",
-      },
-    ],
+    // Image comes from app/opengraph-image.tsx
   },
   twitter: {
     card: "summary_large_image",
     title: "Sanket Kumar | Full-Stack Developer",
     description:
       "Full-stack developer and final-year CSE student. MERN e-commerce, BullMQ job queues, LLM resume analysis, and ML forecasting. 9.05 CGPA | 400+ DSA.",
-    images: ["/profile.jpg"],
+    // X falls back to the og:image from app/opengraph-image.tsx
   },
   robots: {
     index: true,
@@ -214,8 +207,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark scroll-smooth">
+    <html lang="en" className="dark scroll-smooth" suppressHydrationWarning>
       <head>
+        {/* Apply the saved motion preference before first paint, so animations never flash */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("motion-preference")==="reduced")document.documentElement.dataset.motion="reduced"}catch(e){}`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
@@ -246,6 +245,7 @@ export default function RootLayout({
           {/* Glassmorphism Navbar with scroll spy & hide/show */}
           <Navbar />
           <DragResetButton />
+          <DragRewardToast />
 
           {/* Content with main-content target */}
           <main id="main-content" tabIndex={-1} className="relative z-10 flex min-h-screen flex-col outline-none">

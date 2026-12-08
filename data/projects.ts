@@ -20,6 +20,13 @@ export interface KeyHighlight {
   detail: string;
 }
 
+export interface GalleryImage {
+  src: string;
+  label: string;
+  /** "contain" for tall or phone-sized shots that must not be cropped. */
+  fit?: "cover" | "contain";
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
@@ -41,7 +48,8 @@ export interface ProjectItem {
   techStack: string[];
   roadmap?: RoadmapItem[];
   image: string;
-  gallery?: string[];
+  /** Screenshots for the modal's image switcher; the first should match `image`. */
+  gallery?: GalleryImage[];
   imageFit?: "cover" | "contain";
   links: {
     live?: string;
@@ -118,7 +126,12 @@ export const projectsData: ProjectItem[] = [
       "Zod",
       "Docker Compose",
     ],
-    image: "/projects/outskill.png",
+    image: "/projects/outskill-landing.png",
+    gallery: [
+      { src: "/projects/outskill-landing.png", label: "Landing & live queue" },
+      { src: "/projects/outskill-workflow.png", label: "Draft to delivered" },
+      { src: "/projects/outskill-rate-limits.png", label: "Per-sender rate limits" },
+    ],
     imageFit: "cover",
     links: {
       live: "https://outskill-app-frontend.vercel.app/",
@@ -185,7 +198,12 @@ export const projectsData: ProjectItem[] = [
       "Multer",
       "Tailwind CSS",
     ],
-    image: "/projects/proresume-ai.png",
+    image: "/projects/proresume-score.png",
+    gallery: [
+      { src: "/projects/proresume-score.png", label: "Score breakdown" },
+      { src: "/projects/proresume-ats-salary.png", label: "ATS, salary & fixes" },
+      { src: "/projects/proresume-upload.png", label: "Resume upload" },
+    ],
     imageFit: "cover",
     links: {
       live: "https://proresume-ai-wine.vercel.app/",
@@ -253,8 +271,12 @@ export const projectsData: ProjectItem[] = [
       "Bcrypt",
       "ImageKit",
     ],
-    image: "/projects/reel-food.png",
-    gallery: ["/projects/reel-food.png", "/projects/reel-food-mobile.png"],
+    image: "/projects/reel-food-home.png",
+    gallery: [
+      { src: "/projects/reel-food-home.png", label: "Landing page" },
+      { src: "/projects/reel-food-feed.png", label: "Reels feed" },
+      { src: "/projects/reel-food-store.png", label: "Kitchen menu page" },
+    ],
     imageFit: "cover",
     links: {
       live: "https://reel-style-foodordering-app.vercel.app/",
@@ -319,6 +341,11 @@ export const projectsData: ProjectItem[] = [
       "GitHub Actions",
     ],
     image: "/projects/nk-enterprises.png",
+    gallery: [
+      { src: "/projects/nk-enterprises.png", label: "Storefront & cart" },
+      { src: "/projects/nk-enterprises-catalog.png", label: "Catalog & filters" },
+      { src: "/projects/nk-enterprises-product.png", label: "Product page" },
+    ],
     imageFit: "cover",
     links: {
       live: "https://nkenterprises.store",
@@ -380,7 +407,10 @@ export const projectsData: ProjectItem[] = [
       "Matplotlib",
     ],
     image: "/projects/yes-bank.png",
-    gallery: ["/projects/yes-bank.png", "/projects/yes-bank-modeling.png"],
+    gallery: [
+      { src: "/projects/yes-bank.png", label: "EDA & box plots" },
+      { src: "/projects/yes-bank-modeling.png", label: "Model comparison" },
+    ],
     imageFit: "cover",
     links: {
       github: "https://github.com/SanketManav9620/YESBANK_project",

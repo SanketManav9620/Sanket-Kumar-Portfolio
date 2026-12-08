@@ -9,8 +9,8 @@ import React, {
   useState,
   useSyncExternalStore,
 } from "react";
-import { animate, motion, useMotionValue } from "framer-motion";
-import { Hand, RotateCcw } from "lucide-react";
+import { AnimatePresence, animate, motion, useMotionValue } from "framer-motion";
+import { Hand, RotateCcw, Sparkles } from "lucide-react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { cn } from "@/lib/utils";
 
@@ -68,6 +68,64 @@ export function DragResetButton() {
       <RotateCcw className="w-3.5 h-3.5" />
       Put stickers back
     </button>
+  );
+}
+
+/* ------------------------------------------------------------------
+   Reward toast
+   A one-time pat on the back once three different boxes have been moved.
+   ------------------------------------------------------------------ */
+
+const REWARD_AT = 3;
+let rewardShown = false;
+
+export function DragRewardToast() {
+  const movedCount = useMovedCount();
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    if (rewardShown || movedCount < REWARD_AT) return;
+    rewardShown = true;
+    setVisible(true);
+    const timer = window.setTimeout(() => setVisible(false), 5000);
+    return () => window.clearTimeout(timer);
+  }, [movedCount]);
+
+  return (
+    <div
+      aria-live="polite"
+      className="fixed inset-x-0 bottom-20 sm:bottom-6 z-[95] flex justify-center px-4 pointer-events-none"
+    >
+      <AnimatePresence>
+        {visible && (
+          <motion.div
+            initial={{ opacity: 0, y: 24, scale: 0.9, rotate: -2 }}
+            animate={{ opacity: 1, y: 0, scale: 1, rotate: -1 }}
+            exit={{ opacity: 0, y: 16, scale: 0.95 }}
+            transition={{ type: "spring", stiffness: 420, damping: 24 }}
+            className="pointer-events-auto flex items-center gap-3 max-w-sm px-4 py-3 rounded-lg bg-[#F5EBE0] text-[#2B1E16] border-2 border-black shadow-[5px_5px_0px_#B23A5B]"
+          >
+            <span className="shrink-0 grid place-items-center w-9 h-9 rounded-md bg-[#B23A5B] border-2 border-black text-white">
+              <Sparkles className="w-4 h-4" />
+            </span>
+            <span className="text-sm leading-snug">
+              <strong className="font-heading font-black">You found the playground.</strong>{" "}
+              <span className="text-[#5C4636]">
+                Most visitors never drag a thing. Put them back with the button in the corner.
+              </span>
+            </span>
+            <button
+              type="button"
+              onClick={() => setVisible(false)}
+              aria-label="Dismiss"
+              className="shrink-0 self-start -mr-1 -mt-1 px-1.5 font-mono text-xs text-[#5C4636] hover:text-black"
+            >
+              ✕
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }
 
@@ -155,7 +213,15 @@ interface DraggableProps {
    * the visible screen, for boxes in the fixed navbar.
    */
   bounds?: Bounds;
+  /**
+   * Wiggle once, with a "drag me" tag, after the visitor has been idle for a
+   * few seconds and nothing has been moved yet. Use on one box per page.
+   */
+  nudge?: boolean;
 }
+
+const NUDGE_IDLE_MS = 3000;
+const ACTIVITY_EVENTS = ["pointermove", "pointerdown", "keydown", "wheel", "touchstart", "scroll"] as const;
 
 export function Draggable({
   id,
@@ -166,6 +232,7 @@ export function Draggable({
   finePointerOnly = false,
   tilt = -3,
   bounds = "playground",
+  nudge = false,
 }: DraggableProps) {
   const ctx = useContext(PlaygroundContext);
   const reduceMotion = useReducedMotion();
@@ -175,6 +242,8 @@ export function Draggable({
   const selfRef = useRef<HTMLDivElement>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
+  const rotate = useMotionValue(0);
+  const [showNudge, setShowNudge] = useState(false);
   const didDrag = useRef(false);
   const [boxConstraints, setBoxConstraints] = useState<BoxConstraints | undefined>(undefined);
 
@@ -194,6 +263,43 @@ export function Draggable({
       resetters.delete(id);
     };
   }, [free, id, returnHome]);
+
+  // Idle nudge: once per page load, only while the box is on screen and the
+  // visitor hasn't discovered dragging yet.
+  useEffect(() => {
+    if (!nudge || !enabled || reduceMotion) return;
+    let idleTimer: number | undefined;
+    let hideTimer: number | undefined;
+    let done = false;
+
+    const stop = () => {
+      done = true;
+      window.clearTimeout(idleTimer);
+      ACTIVITY_EVENTS.forEach((ev) => window.removeEventListener(ev, onActivity));
+    };
+    const fire = () => {
+      if (done) return;
+      if (movedIds.size > 0) return stop();
+      const r = selfRef.current?.getBoundingClientRect();
+      const onScreen = !!r && r.bottom > 0 && r.top < window.innerHeight && r.width > 0;
+      if (!onScreen) return; // try again after the next bit of activity
+      stop();
+      setShowNudge(true);
+      animate(rotate, [0, -14, 11, -8, 5, -2, 0], { duration: 1.1, ease: "easeInOut" });
+      hideTimer = window.setTimeout(() => setShowNudge(false), 3200);
+    };
+    function onActivity() {
+      window.clearTimeout(idleTimer);
+      idleTimer = window.setTimeout(fire, NUDGE_IDLE_MS);
+    }
+
+    ACTIVITY_EVENTS.forEach((ev) => window.addEventListener(ev, onActivity, { passive: true }));
+    onActivity();
+    return () => {
+      stop();
+      window.clearTimeout(hideTimer);
+    };
+  }, [nudge, enabled, reduceMotion, rotate]);
 
   // Section / viewport bounds are measured when the pointer goes down, as
   // offsets from the box's resting slot.
@@ -224,7 +330,7 @@ export function Draggable({
         enabled && "cursor-grab active:cursor-grabbing touch-none",
         className
       )}
-      style={{ x, y, ...style }}
+      style={{ x, y, rotate, ...style }}
       drag={enabled}
       dragConstraints={snapBack ? undefined : usesPlayground ? ctx?.constraintsRef : boxConstraints}
       dragSnapToOrigin={snapBack}
@@ -238,6 +344,7 @@ export function Draggable({
       }
       onPointerDownCapture={() => {
         didDrag.current = false;
+        setShowNudge(false);
         measureBounds();
       }}
       onDragStart={() => {
@@ -255,6 +362,20 @@ export function Draggable({
       }}
     >
       {children}
+      <AnimatePresence>
+        {showNudge && (
+          <motion.span
+            aria-hidden
+            initial={{ opacity: 0, y: 6, scale: 0.8 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 4, scale: 0.9 }}
+            transition={{ type: "spring", stiffness: 500, damping: 26 }}
+            className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-full mt-2 whitespace-nowrap px-2 py-1 rounded bg-[#2B1E16] text-[#F5EBE0] font-mono text-[10px] font-bold shadow-[2px_2px_0px_#B23A5B] before:absolute before:left-1/2 before:-translate-x-1/2 before:-top-1 before:w-2 before:h-2 before:rotate-45 before:bg-[#2B1E16] before:content-['']"
+          >
+            psst, drag me
+          </motion.span>
+        )}
+      </AnimatePresence>
     </motion.div>
   );
 }

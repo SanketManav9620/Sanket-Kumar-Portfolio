@@ -280,7 +280,7 @@ export function Experience() {
     <section
       id="experience"
       ref={containerRef}
-      className="relative py-24 sm:py-28 px-4 sm:px-6 md:px-12 overflow-hidden bg-[#DCC9AE]"
+      className="relative py-24 sm:py-28 px-4 sm:px-6 md:px-12 overflow-hidden section-alt"
     >
       {/* Background ambient glows */}
       <div className="absolute top-1/3 left-0 w-96 h-96 bg-[#B23A5B]/[0.04] rounded-full glow-soft pointer-events-none" />

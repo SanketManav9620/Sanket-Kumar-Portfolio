@@ -152,7 +152,7 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="relative py-32 px-4 sm:px-6 md:px-12 overflow-hidden bg-[#DCC9AE]">
+    <section id="contact" className="relative py-32 px-4 sm:px-6 md:px-12 overflow-hidden section-alt">
       {/* Background ambient glows in REFIRE palette */}
       <div className="absolute top-1/4 -right-40 w-[600px] h-[600px] bg-[#B23A5B]/[0.05] rounded-full glow-soft pointer-events-none" />
       <div className="absolute bottom-10 -left-40 w-[600px] h-[600px] bg-[#4E3F33]/30 rounded-full glow-soft pointer-events-none" />

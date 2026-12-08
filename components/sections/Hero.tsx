@@ -394,7 +394,7 @@ export function Hero() {
             className="relative w-full max-w-[460px]"
           >
             {/* Floating Sticker 1: 9.05 CGPA in Warm Beige */}
-            <Draggable id="cgpa-sticker" className="absolute -top-4 -left-3 sm:-left-6 z-30 select-none" tilt={-8}>
+            <Draggable id="cgpa-sticker" nudge className="absolute -top-4 -left-3 sm:-left-6 z-30 select-none" tilt={-8}>
             <div
               className="sticker-wiggle"
               style={{ "--base-rotate": "-6deg" } as React.CSSProperties}

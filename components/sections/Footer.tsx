@@ -6,6 +6,47 @@ import { useLenis } from "@/components/motion/SmoothScroll";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { EASE } from "@/lib/motion";
 import { ArrowUp } from "lucide-react";
+import { cn } from "@/lib/utils";
+import {
+  setUserReducedMotion,
+  useSystemReducedMotion,
+  useUserReducedMotion,
+} from "@/hooks/useReducedMotion";
+
+/** Lets visitors calm the page down without changing their system settings. */
+function MotionToggle() {
+  const system = useSystemReducedMotion();
+  const user = useUserReducedMotion();
+  const reduced = system || user;
+
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={reduced}
+      disabled={system}
+      onClick={() => setUserReducedMotion(!user)}
+      title={system ? "Your device is set to reduce motion" : "Turn animations down across the site"}
+      className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full border border-[#F5EBE0]/20 text-[#E8D5C4] hover:border-[#F5EBE0]/45 hover:text-[#F5EBE0] transition-colors disabled:cursor-not-allowed disabled:hover:border-[#F5EBE0]/20"
+    >
+      <span
+        aria-hidden
+        className={cn(
+          "relative inline-block w-7 h-4 rounded-full transition-colors",
+          reduced ? "bg-[#B23A5B]" : "bg-[#F5EBE0]/25"
+        )}
+      >
+        <span
+          className={cn(
+            "absolute top-0.5 left-0.5 w-3 h-3 rounded-full bg-[#F5EBE0] transition-transform",
+            reduced && "translate-x-3"
+          )}
+        />
+      </span>
+      <span>{system ? "Motion reduced (device setting)" : "Reduce motion"}</span>
+    </button>
+  );
+}
 
 export function Footer() {
   const { lenis } = useLenis();
@@ -94,8 +135,9 @@ export function Footer() {
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-muted/70 pt-2">
           <p>© {new Date().getFullYear()} Sanket Kumar. All rights reserved.</p>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
             <span>Built with Next.js 14, Tailwind & Framer Motion</span>
+            <MotionToggle />
           </div>
 
           <div className="flex items-center gap-2">
