@@ -88,8 +88,21 @@ export async function POST(req: Request) {
       });
     }
 
-    // 3. Fallback / Dev environment simulation
-    // Allows seamless testing and previewing when keys aren't provisioned yet
+    // 3. No delivery provider configured.
+    // In production, fail loudly so a visitor is told to email directly instead
+    // of seeing a fake "sent" while the message is silently dropped.
+    if (process.env.NODE_ENV === "production") {
+      console.error("Contact form: no RESEND_API_KEY or FORMSPREE_KEY configured.");
+      return NextResponse.json(
+        {
+          error:
+            "The contact form is temporarily unavailable. Please email me directly at 0sanket0kumar@gmail.com.",
+        },
+        { status: 503 }
+      );
+    }
+
+    // Local development: simulate a successful send so the UI can be previewed.
     await new Promise((resolve) => setTimeout(resolve, 800));
 
     return NextResponse.json({

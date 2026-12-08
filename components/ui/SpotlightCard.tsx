@@ -20,17 +20,16 @@ export function SpotlightCard({
 }: SpotlightCardProps) {
   const divRef = useRef<HTMLDivElement>(null);
   const isTouch = useIsTouch();
-  const [position, setPosition] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const [opacity, setOpacity] = useState<number>(0);
 
+  // Pointer position is written to CSS variables directly, so tracking the
+  // mouse doesn't re-render the card (and all its children) on every move.
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (isTouch || !divRef.current) return;
 
     const rect = divRef.current.getBoundingClientRect();
-    setPosition({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    });
+    divRef.current.style.setProperty("--spot-x", `${e.clientX - rect.left}px`);
+    divRef.current.style.setProperty("--spot-y", `${e.clientY - rect.top}px`);
   };
 
   const handleMouseEnter = () => {
@@ -58,7 +57,7 @@ export function SpotlightCard({
           className="pointer-events-none absolute -inset-px transition-opacity duration-300"
           style={{
             opacity,
-            background: `radial-gradient(${size}px circle at ${position.x}px ${position.y}px, ${spotlightColor}, transparent 80%)`,
+            background: `radial-gradient(${size}px circle at var(--spot-x, 0px) var(--spot-y, 0px), ${spotlightColor}, transparent 80%)`,
           }}
           aria-hidden="true"
         />

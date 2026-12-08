@@ -18,6 +18,31 @@ html {
   background-color: var(--bg-color);
   color: var(--text-primary);
   color-scheme: dark;
+  /* Keep anchor targets clear of the fixed navbar (native / reduced-motion scrolling) */
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Remove the 300ms double-tap-zoom delay on interactive elements */
+a,
+button,
+[role="button"],
+input,
+textarea,
+select,
+label {
+  touch-action: manipulation;
+}
+
+/* Smooth fade-in for lazily loaded images (toggled via data-loaded in onLoad) */
+.img-fade {
+  opacity: 0;
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s ease-out;
+}
+.img-fade[data-loaded="true"] {
+  opacity: 1;
 }
 
 body {
@@ -69,18 +94,11 @@ html.lenis body {
   pointer-events: none;
 }
 
-/* Subtle Noise Texture Overlay */
-.noise-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  content: "";
-  opacity: 0.024;
-  pointer-events: none;
-  z-index: 9999;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+/* Soft ambient glow: a radial mask instead of a huge CSS blur filter.
+   Looks the same, but costs almost nothing to paint while scrolling. */
+.glow-soft {
+  -webkit-mask-image: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 100%);
 }
 
 /* Faint Grid Background */
@@ -136,6 +154,10 @@ html.lenis body {
     scroll-behavior: auto !important;
   }
 
+  .sticker-wiggle:hover {
+    animation: none !important;
+  }
+
   .animate-marquee-left,
   .animate-marquee-right,
   .animate-blob-1,
@@ -166,33 +188,44 @@ html.lenis body {
   transform-origin: left;
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.link-draw-underline:hover::after {
+.link-draw-underline:focus-visible::after {
   transform: scaleX(1);
+}
+@media (hover: hover) {
+  .link-draw-underline:hover::after {
+    transform: scaleX(1);
+  }
 }
 
 /* Micro-interaction: Cards lift 4px on hover */
 .card-hover-lift {
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
 }
-.card-hover-lift:hover {
-  transform: translateY(-4px);
+@media (hover: hover) {
+  .card-hover-lift:hover {
+    transform: translateY(-4px);
+  }
 }
 
 /* Micro-interaction: Icons lift or rotate on hover */
 .icon-hover-lift {
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.group:hover .icon-hover-lift,
-.icon-hover-lift:hover {
-  transform: translateY(-2px) scale(1.06);
+@media (hover: hover) {
+  .group:hover .icon-hover-lift,
+  .icon-hover-lift:hover {
+    transform: translateY(-2px) scale(1.06);
+  }
 }
 
 .icon-hover-rotate {
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.group:hover .icon-hover-rotate,
-.icon-hover-rotate:hover {
-  transform: rotate(6deg) scale(1.08);
+@media (hover: hover) {
+  .group:hover .icon-hover-rotate,
+  .icon-hover-rotate:hover {
+    transform: rotate(6deg) scale(1.08);
+  }
 }
 
 @keyframes blobFloat1 {
@@ -407,8 +440,11 @@ html.lenis body {
   transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.btn-funky-tactile:hover {
-  transform: translate(-3px, -3px) rotate(var(--tw-rotate, 0deg));
+/* Hover lift only on real pointers, so taps on phones don't leave buttons "stuck" raised */
+@media (hover: hover) {
+  .btn-funky-tactile:hover {
+    transform: translate(-3px, -3px) rotate(var(--tw-rotate, 0deg));
+  }
 }
 
 .btn-funky-tactile:active {
@@ -430,8 +466,10 @@ html.lenis body {
   75% { transform: rotate(calc(var(--base-rotate, 0deg) + 4deg)) scale(1.05); }
 }
 
-.sticker-wiggle:hover {
-  animation: stickerWiggle 0.45s ease-in-out infinite;
+@media (hover: hover) {
+  .sticker-wiggle:hover {
+    animation: stickerWiggle 0.45s ease-in-out infinite;
+  }
 }
 
 /* Speed Lines Background Overlay */

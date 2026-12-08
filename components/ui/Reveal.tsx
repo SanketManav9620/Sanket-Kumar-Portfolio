@@ -19,7 +19,7 @@ export function Reveal({
   children,
   delay = 0,
   duration = DURATIONS.reveal,
-  yOffset = 24,
+  yOffset = 16,
   className,
   width = "fit-content",
   ...props
@@ -38,7 +38,9 @@ export function Reveal({
           ? { opacity: 1 }
           : { opacity: 1, y: 0 }
       }
-      viewport={{ once: true, amount: 0.2 }}
+      // Start a little before the element is fully on screen so content is
+      // already settled by the time the reader looks at it.
+      viewport={{ once: true, amount: 0, margin: "0px 0px -8% 0px" }}
       transition={{
         duration: shouldReduceMotion ? 0.3 : duration,
         delay,

@@ -21,9 +21,9 @@ interface NodeData {
 const NODES: NodeData[] = [
   {
     id: "frontend",
-    title: "Client Layer",
+    title: "Frontend",
     badge: "React & Next.js",
-    metric: "60 FPS UI",
+    metric: "60 FPS reels feed",
     icon: Layout,
     color: "#F5EBE0", bgGlow: "rgba(245, 235, 224, 0.25)",
     x: 50,
@@ -31,9 +31,9 @@ const NODES: NodeData[] = [
   },
   {
     id: "backend",
-    title: "Distributed Core",
+    title: "Backend & Queues",
     badge: "Node & BullMQ",
-    metric: "1k+ jobs/min",
+    metric: "1,000-job load test",
     icon: Server,
     color: "#B23A5B", bgGlow: "rgba(178, 58, 91, 0.25)",
     x: 90,
@@ -41,9 +41,9 @@ const NODES: NodeData[] = [
   },
   {
     id: "database",
-    title: "Storage Tier",
-    badge: "Postgres & Redis",
-    metric: "Failover Ready",
+    title: "Data Layer",
+    badge: "Postgres, Mongo, Redis",
+    metric: "Elasticsearch + PG fallback",
     icon: Database,
     color: "#E8D5C4", bgGlow: "rgba(232, 213, 196, 0.2)",
     x: 50,
@@ -51,9 +51,9 @@ const NODES: NodeData[] = [
   },
   {
     id: "ai",
-    title: "Intelligence",
+    title: "Applied AI / ML",
     badge: "OpenAI & Optuna",
-    metric: "+41.7% R²",
+    metric: "+41.7% R² over baseline",
     icon: Sparkles,
     color: "#D45476", bgGlow: "rgba(212, 84, 118, 0.25)",
     x: 10,
@@ -68,8 +68,8 @@ export function SystemArchitectureVisual() {
   return (
     <div className="relative w-full aspect-square max-w-[500px] mx-auto select-none flex items-center justify-center">
       {/* Background radial gradient halos */}
-      <div className="absolute inset-0 bg-primary/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute inset-10 bg-secondary/10 rounded-full blur-2xl pointer-events-none" />
+      <div className="absolute inset-0 bg-primary/15 rounded-full glow-soft pointer-events-none" />
+      <div className="absolute inset-10 bg-secondary/10 rounded-full glow-soft pointer-events-none" />
 
       {/* Orbit Rings */}
       <div className="absolute inset-12 rounded-full border border-[#E8D5C4]/15 pointer-events-none" />
@@ -229,7 +229,7 @@ export function SystemArchitectureVisual() {
             <span className="w-1.5 h-1.5 rounded-full bg-secondary inline-block animate-ping motion-reduce:animate-none" />
           </span>
           <span className="font-mono text-[8px] uppercase tracking-wider text-[#E8D5C4] mt-0.5">
-            Architect
+            Builder
           </span>
         </div>
 
@@ -265,7 +265,7 @@ export function SystemArchitectureVisual() {
               }}
             >
               <div
-                className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-[#3a3229]/95 border transition-all duration-300 shadow-md backdrop-blur-md card-hover-lift"
+                className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-[#3a3229] border transition-all duration-300 shadow-md card-hover-lift"
                 style={{
                   borderColor: isHovered ? node.color : "rgba(245, 235, 224, 0.15)",
                   boxShadow: isHovered ? `0 0 25px -5px ${node.color}` : "none",

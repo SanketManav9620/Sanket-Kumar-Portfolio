@@ -4,7 +4,7 @@ export const EASE = [0.22, 1, 0.36, 1] as const;
 
 export const DURATIONS = {
   hover: 0.25,
-  reveal: 0.8,
+  reveal: 0.5,
   fast: 0.4,
   slow: 1.2,
 } as const;

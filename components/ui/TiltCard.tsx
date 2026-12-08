@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import { motion, useMotionValue, useSpring, useTransform, HTMLMotionProps } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform, useMotionTemplate, HTMLMotionProps } from "framer-motion";
 import { useIsTouch } from "@/hooks/useIsTouch";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { cn } from "@/lib/utils";
@@ -42,6 +42,8 @@ export function TiltCard({
   // Glare position
   const glareX = useTransform(smoothX, [0, 1], [0, 100]);
   const glareY = useTransform(smoothY, [0, 1], [0, 100]);
+  // Reactive gradient so the glare actually follows the pointer (a .get() in render is frozen)
+  const glareBackground = useMotionTemplate`radial-gradient(circle 350px at ${glareX}% ${glareY}%, rgba(255,255,255,0.8), transparent 70%)`;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (disabled || !cardRef.current) return;
@@ -80,7 +82,7 @@ export function TiltCard({
           transformStyle: "preserve-3d",
         }}
         className={cn(
-          "relative overflow-hidden rounded-2xl border-2 border-[#E8D5C4]/25 bg-[#3a3229] card-hover-lift",
+          "relative overflow-hidden rounded-2xl border-2 border-[#E8D5C4]/25 bg-[#3a3229]",
           className
         )}
         {...props}
@@ -91,7 +93,7 @@ export function TiltCard({
             className="pointer-events-none absolute -inset-px rounded-2xl z-20 transition-opacity duration-300"
             style={{
               opacity: isHovered ? 0.12 : 0,
-              background: `radial-gradient(circle 350px at ${glareX.get()}% ${glareY.get()}%, rgba(255,255,255,0.8), transparent 70%)`,
+              background: glareBackground,
             }}
             aria-hidden="true"
           />

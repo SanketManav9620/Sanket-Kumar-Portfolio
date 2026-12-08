@@ -67,7 +67,7 @@ export function Hero() {
       {/* Interactive mouse follow glow */}
       {!isTouch && !shouldReduceMotion && (
         <motion.div
-          className="pointer-events-none absolute -inset-px -z-10 rounded-full w-[420px] h-[420px] blur-3xl opacity-25"
+          className="pointer-events-none absolute -inset-px -z-10 rounded-full w-[420px] h-[420px] glow-soft opacity-25"
           style={{
             x: smoothMouseX,
             y: smoothMouseY,
@@ -97,8 +97,8 @@ export function Hero() {
       </div>
 
       {/* 4. Ambient Energy Blobs in Burgundy & Warm Beige */}
-      <div className="absolute top-1/4 -left-20 w-80 h-80 rounded-full bg-[#B23A5B]/15 blur-[120px] pointer-events-none -z-10 animate-blob-1" />
-      <div className="absolute bottom-1/4 right-0 w-96 h-96 rounded-full bg-[#F5EBE0]/10 blur-[130px] pointer-events-none -z-10 animate-blob-2" />
+      <div className="absolute top-1/4 -left-20 w-80 h-80 rounded-full bg-[#B23A5B]/15 glow-soft pointer-events-none -z-10 animate-blob-1" />
+      <div className="absolute bottom-1/4 right-0 w-96 h-96 rounded-full bg-[#F5EBE0]/10 glow-soft pointer-events-none -z-10 animate-blob-2" />
 
       {/* ==========================================================
           MAIN HERO PARALLAX WRAPPER
@@ -122,7 +122,7 @@ export function Hero() {
               initial={{ opacity: 0, scale: 0.85, rotate: -14 }}
               animate={{ opacity: 1, scale: 1, rotate: -8 }}
               transition={{ duration: 0.5, delay: 0.1, ease: EASE }}
-              className="px-3 py-1 comic-stamp-box bg-[#3a3229]/90 backdrop-blur-sm -rotate-6 hover:rotate-0 transition-transform duration-200 cursor-default"
+              className="px-3 py-1 comic-stamp-box bg-[#3a3229]/95 -rotate-6 hover:rotate-0 transition-transform duration-200 cursor-default"
               title="Persona 5 homage stamp"
             >
               <span className="font-mono text-[11px] sm:text-xs font-black uppercase tracking-[0.22em] text-[#F5EBE0]/90">
@@ -152,7 +152,7 @@ export function Hero() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#B23A5B] opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#B23A5B]" />
               </span>
-              <span>OPEN TO ROLES</span>
+              <span>OPEN TO SDE ROLES &apos;27</span>
             </motion.div>
           </div>
 
@@ -170,7 +170,7 @@ export function Hero() {
             {/* Sub-headline / Specialty Bar in Burgundy & Beige */}
             <div className="mt-2.5 flex items-center gap-2 font-mono text-sm sm:text-base text-[#E8D5C4] font-bold">
               <span className="text-[#B23A5B] font-black">&gt;&gt;</span>
-              <span>FULL-STACK &bull; DISTRIBUTED SYSTEMS &bull; AI</span>
+              <span>FULL-STACK &bull; BACKEND &bull; APPLIED AI</span>
             </div>
           </motion.div>
 
@@ -230,7 +230,7 @@ export function Hero() {
             </div>
 
             {/* Main Comic Bio Card in Dark Slate Grey with Beige Border & Burgundy Shadow */}
-            <div className="relative pt-6 pb-5 px-5 sm:px-6 bg-[#3a3229]/95 rounded-lg border-2 border-[#E8D5C4] shadow-[6px_6px_0px_#4A0E17] hover:shadow-[8px_8px_0px_#D45476] backdrop-blur-md transition-shadow hover:shadow-[8px_8px_0px_#D45476]">
+            <div className="relative pt-6 pb-5 px-5 sm:px-6 bg-[#3a3229]/95 rounded-lg border-2 border-[#E8D5C4] shadow-[6px_6px_0px_#4A0E17] hover:shadow-[8px_8px_0px_#D45476] transition-shadow">
               {/* Corner Screws / Accents */}
               <div className="absolute top-2 left-2 w-1.5 h-1.5 rounded-full bg-[#F5EBE0]/50" />
               <div className="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-[#F5EBE0]/50" />
@@ -238,7 +238,7 @@ export function Hero() {
               <div className="absolute bottom-2 right-2 w-1.5 h-1.5 rounded-full bg-[#F5EBE0]/50" />
 
               <p className="text-sm sm:text-base text-[#F5EBE0] font-sans leading-relaxed font-medium">
-                Software Developer focused on building <strong className="text-white underline decoration-[#B23A5B] decoration-2 underline-offset-2">reliable & scalable systems</strong>, specializing in Backend Architectures, High-Throughput Distributed Queues, and AI Applications.
+                Final-year CSE student who builds <strong className="text-white underline decoration-[#B23A5B] decoration-2 underline-offset-2">full-stack products end to end</strong>: React and Next.js frontends, Node.js APIs, Redis-backed job queues, and LLM-powered features. Recently shipped a MERN storefront with Razorpay payments for a retail client.
               </p>
 
               {/* Fast Facts / Academic Punchline */}
@@ -250,8 +250,8 @@ export function Hero() {
                 </div>
                 <div className="flex items-center gap-1.5 text-[#F5EBE0] font-semibold">
                   <Flame className="w-3.5 h-3.5 text-[#B23A5B]" />
-                  <span>300+ DSA Solved</span>
-                  <span className="text-[#A09A92] font-normal">&bull; LeetCode</span>
+                  <span>400+ DSA Solved</span>
+                  <span className="text-[#A09A92] font-normal">&bull; LeetCode &amp; GFG</span>
                 </div>
               </div>
             </div>
@@ -305,7 +305,7 @@ export function Hero() {
               ) : (
                 <>
                   <Terminal className="w-3.5 h-3.5 text-[#B23A5B]" />
-                  <span>0sanket0kumar@gmail.com</span>
+                  <span>{profileData.email}</span>
                 </>
               )}
             </button>
@@ -352,7 +352,7 @@ export function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               className="btn-funky-tactile -rotate-2 p-2.5 bg-[#3a3229] text-[#F5EBE0] border-2 border-[#F5EBE0] shadow-brutal-beige hover:bg-[#B23A5B] hover:text-white hover:border-black transition-all"
-              aria-label="LeetCode Profile (300+ Problems Solved)"
+              aria-label="LeetCode Profile (400+ Problems Solved)"
             >
               <LeetcodeIcon className="w-4 h-4" />
             </a>
@@ -384,7 +384,7 @@ export function Hero() {
               </div>
             </div>
 
-            {/* Floating Sticker 2: 300+ DSA in Lighter Burgundy */}
+            {/* Floating Sticker 2: 400+ DSA in Lighter Burgundy */}
             <div
               className="absolute -top-3 -right-2 sm:-right-4 z-30 sticker-wiggle select-none pointer-events-auto"
               style={{ "--base-rotate": "5deg" } as React.CSSProperties}
@@ -392,22 +392,22 @@ export function Hero() {
               <div className="px-3 py-1.5 bg-[#B23A5B] text-white font-heading font-black text-xs uppercase tracking-wider border-2 border-black shadow-brutal-black rotate-6">
                 <span className="flex items-center gap-1">
                   <span>🔥</span>
-                  <span>300+ DSA</span>
+                  <span>400+ DSA</span>
                 </span>
               </div>
             </div>
 
             {/* Cockpit HUD Frame for the Architecture Visual in Dark Charcoal */}
-            <div className="relative p-3 sm:p-5 rounded-2xl bg-[#3a3229]/90 border-2 border-[#F5EBE0]/20 shadow-2xl backdrop-blur-xl">
+            <div className="relative p-3 sm:p-5 rounded-2xl bg-[#3a3229]/95 border-2 border-[#F5EBE0]/20 shadow-2xl">
               {/* HUD Header Bar */}
               <div className="flex items-center justify-between pb-3 mb-2 border-b border-white/10 font-mono text-[11px] text-[#A09A92] select-none">
                 <div className="flex items-center gap-2">
                   <div className="w-2.5 h-2.5 rounded-full bg-[#B23A5B] animate-pulse" />
-                  <span className="text-[#F5EBE0] font-bold tracking-wider">SYSTEM ARCHITECTURE</span>
+                  <span className="text-[#F5EBE0] font-bold tracking-wider">HOW I BUILD</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="px-1.5 py-0.5 rounded bg-black/60 text-[#E8D5C4] text-[10px]">
-                    LIVE CORE
+                    CORE STACK
                   </span>
                 </div>
               </div>

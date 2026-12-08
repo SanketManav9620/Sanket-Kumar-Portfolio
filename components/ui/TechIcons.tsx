@@ -155,7 +155,6 @@ export const MARQUEE_ROW_2: TechItem[] = [
   { name: "Redis", category: "Databases", color: "#DC382D", glow: "rgba(220, 56, 45, 0.35)", icon: TechIcons.Redis },
   { name: "Elasticsearch", category: "Databases", color: "#FEC514", glow: "rgba(254, 197, 20, 0.35)", icon: TechIcons.Elasticsearch },
   { name: "Docker", category: "Tools", color: "#2496ED", glow: "rgba(36, 150, 237, 0.35)", icon: TechIcons.Docker },
-  { name: "Azure", category: "Tools", color: "#0078D4", glow: "rgba(0, 120, 212, 0.35)", icon: TechIcons.Azure },
   { name: "Git", category: "Tools", color: "#F05032", glow: "rgba(240, 80, 50, 0.35)", icon: TechIcons.Git },
   { name: "GitHub", category: "Tools", color: "#F0F6FC", glow: "rgba(240, 246, 252, 0.35)", icon: TechIcons.GitHub },
   { name: "Python", category: "Languages", color: "#3776AB", glow: "rgba(55, 118, 171, 0.35)", icon: TechIcons.Python },

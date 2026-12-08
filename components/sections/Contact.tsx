@@ -17,6 +17,7 @@ import {
   MapPin,
   Sparkles,
   MessageSquare,
+  FileText,
 } from "lucide-react";
 
 interface FormState {
@@ -152,15 +153,15 @@ export function Contact() {
   return (
     <section id="contact" className="relative py-32 px-4 sm:px-6 md:px-12 overflow-hidden bg-[#162032]">
       {/* Background ambient glows in REFIRE palette */}
-      <div className="absolute top-1/4 -right-40 w-[600px] h-[600px] bg-[#B23A5B]/[0.05] rounded-full blur-[180px] pointer-events-none" />
-      <div className="absolute bottom-10 -left-40 w-[600px] h-[600px] bg-[#3a3229]/30 rounded-full blur-[180px] pointer-events-none" />
+      <div className="absolute top-1/4 -right-40 w-[600px] h-[600px] bg-[#B23A5B]/[0.05] rounded-full glow-soft pointer-events-none" />
+      <div className="absolute bottom-10 -left-40 w-[600px] h-[600px] bg-[#3a3229]/30 rounded-full glow-soft pointer-events-none" />
 
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Section Pill Badge */}
         <Reveal delay={0.1}>
           <div className="btn-funky-tactile -rotate-1 inline-flex items-center gap-2 px-3.5 py-1 mb-6 rounded-md border-2 border-[#D45476] bg-[#4A0E17] text-xs font-mono font-black uppercase tracking-widest text-[#F28EA9] shadow-[4px_4px_0px_#7A172B]">
             <span className="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse" />
-            <span>{"// Contact & Collaboration"}</span>
+            <span>{"// CONTACT"}</span>
           </div>
         </Reveal>
 
@@ -174,8 +175,8 @@ export function Contact() {
         {/* Subtitle */}
         <Reveal delay={0.25} yOffset={16}>
           <p className="max-w-2xl text-base sm:text-lg text-[#C4B4A5] font-sans leading-relaxed mb-16">
-            Have a high-throughput backend to scale, an AI project to engineer, or a full-time engineering opportunity?
-            Send me a message or connect directly through my communication channels.
+            Hiring for an SDE or full-stack role, or building something I could help with? I&apos;d like to hear about it.
+            Email me directly or use the form, and I&apos;ll reply within a day.
           </p>
         </Reveal>
 
@@ -187,7 +188,7 @@ export function Contact() {
             <div className="p-6 sm:p-7 rounded-2xl border-2 border-[#E8D5C4]/25 bg-[#3a3229] shadow-[5px_5px_0px_#4A0E17] hover:border-[#D45476] hover:shadow-[7px_7px_0px_#D45476] relative overflow-hidden group">
               <div className="flex items-center gap-2.5 mb-2 text-xs font-mono uppercase tracking-wider text-[#B23A5B]-light">
                 <Mail className="w-4 h-4 text-[#B23A5B]" />
-                <span>Direct Email Inquiry</span>
+                <span>Email</span>
               </div>
 
               <div className="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -231,7 +232,7 @@ export function Contact() {
               </div>
 
               <p className="mt-3 text-xs text-muted leading-relaxed">
-                Response typically within 24 hours. For urgent inquiries, mention [Urgent] in your subject line.
+                The fastest way to reach me. I usually reply within 24 hours.
               </p>
             </div>
 
@@ -239,10 +240,10 @@ export function Contact() {
             <div className="p-6 sm:p-7 rounded-2xl border-2 border-[#E8D5C4]/25 bg-[#3a3229] shadow-brutal-black">
               <div className="flex items-center gap-2 mb-4 text-xs font-mono uppercase tracking-wider text-muted">
                 <Sparkles className="w-3.5 h-3.5 text-secondary" />
-                <span>Professional Profiles & Code</span>
+                <span>Profiles, Code &amp; Resume</span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="grid grid-cols-2 gap-3">
                 {/* LinkedIn */}
                 <MagneticButton
                   href={profileData.socials.linkedin}
@@ -275,6 +276,17 @@ export function Contact() {
                   <LeetcodeIcon className="w-4 h-4 text-[#e07e68] group-hover:text-secondary transition-colors icon-hover-rotate" />
                   <span className="link-draw-underline pb-0.5">LeetCode</span>
                 </MagneticButton>
+
+                {/* Resume */}
+                <MagneticButton
+                  href="/resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-funky-tactile w-full flex items-center justify-center gap-2 py-3 px-4 rounded-md border-2 border-[#D45476]/60 bg-[#4A0E17] hover:border-[#F28EA9] text-[#F5EBE0] font-mono text-xs font-black shadow-brutal-black group"
+                >
+                  <FileText className="w-4 h-4 text-[#F28EA9] transition-colors icon-hover-rotate" />
+                  <span className="link-draw-underline pb-0.5">Resume</span>
+                </MagneticButton>
               </div>
             </div>
 
@@ -286,11 +298,11 @@ export function Contact() {
               </span>
               <div>
                 <p className="text-xs font-mono font-semibold text-white">
-                  Available for Full-Time Roles
+                  Open to SDE &amp; full-stack roles · Graduating 2027
                 </p>
                 <div className="flex items-center gap-1.5 text-[11px] font-mono text-muted/80 mt-0.5">
                   <MapPin className="w-3 h-3 text-[#B23A5B]-light" />
-                  <span>Rohini, Delhi, India (IST • UTC +05:30)</span>
+                  <span>Delhi, India · IST (UTC +5:30)</span>
                 </div>
               </div>
             </div>
@@ -341,11 +353,11 @@ export function Contact() {
                     </div>
 
                     <h3 className="font-heading font-extrabold text-2xl sm:text-3xl text-white mb-2 tracking-tight">
-                      Message Dispatched!
+                      Message sent
                     </h3>
 
                     <p className="text-sm text-slate-300 font-sans max-w-md leading-relaxed mb-8">
-                      Thank you for reaching out, <span className="text-[#B23A5B] font-medium">{formData.name}</span>. Your message has been routed to my personal inbox. I will review it and follow up promptly.
+                      Thanks for reaching out, <span className="text-[#F28EA9] font-medium">{formData.name}</span>. Your message is in my inbox, and I&apos;ll reply to the email you gave within a day.
                     </p>
 
                     <MagneticButton
@@ -369,7 +381,7 @@ export function Contact() {
                     <div className="flex items-center gap-2 mb-2 pb-3 border-b border-white/[0.06]">
                       <MessageSquare className="w-4 h-4 text-[#B23A5B]" />
                       <h3 className="font-heading text-lg font-black text-[#F5EBE0] tracking-tight">
-                        Send a Message
+                        Send a message
                       </h3>
                     </div>
 
@@ -493,7 +505,7 @@ export function Contact() {
                               : "translate-y-0 scale-100 text-slate-300"
                           }`}
                         >
-                          Your Message / Project Details
+                          Your message
                         </label>
                       </div>
                       {touched.message && errors.message && (
@@ -514,7 +526,7 @@ export function Contact() {
                         {status === "loading" ? (
                           <>
                             <Loader2 className="w-4 h-4 animate-spin motion-reduce:animate-none text-white" />
-                            <span>Transmitting Message...</span>
+                            <span>Sending...</span>
                           </>
                         ) : (
                           <>
@@ -526,7 +538,7 @@ export function Contact() {
                     </div>
 
                     <p className="text-[11px] text-slate-300 text-center font-mono mt-1">
-                      Protected by server validation • Delivered via Resend
+                      Your details are only used to reply to you.
                     </p>
                   </motion.form>
                 )}

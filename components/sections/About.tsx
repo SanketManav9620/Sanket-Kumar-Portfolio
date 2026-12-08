@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useRef } from "react";
+import React from "react";
 import Image from "next/image";
-import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
+import { motion } from "framer-motion";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { TiltCard } from "@/components/ui/TiltCard";
@@ -18,62 +18,27 @@ import {
 } from "lucide-react";
 
 const STORY_PARAGRAPHS = [
-  "I am a Computer Science undergraduate at BPIT, Delhi, obsessed with building resilient, production-grade distributed architectures and high-impact web products. My path blends algorithmic precision with deep hands-on full-stack development, moving from clean UI layers down into background queues, cache tiers, and containerized backends.",
-  "At Winovation Services and NK Enterprises, I transformed complex business bottlenecks into performant code: engineering automated email workflows, cutting page load latencies to 1.5s with debounced caching, and implementing end-to-end payment integrations. I build software that stays solid under concurrent loads.",
-  "Beyond production systems, I continuously sharpen my problem-solving depth across 400+ Data Structures & Algorithms challenges. I focus on high-throughput backend services, ML-assisted recommendation workflows, and modern cloud deployment patterns—always writing maintainable, rigorously tested code engineered for real-world impact.",
+  "I'm a final-year B.Tech CSE student at BPIT, Delhi (9.05 CGPA, graduating 2027). I build web applications end to end: React and Next.js on the frontend, Node.js and Express APIs in TypeScript or JavaScript, and PostgreSQL, MongoDB and Redis underneath, with Python for ML work. The part I enjoy most is what users never see: how a request fails, retries and recovers.",
+  "As a full-stack intern at NK Enterprises (Jun–Aug 2026), I built and launched nkenterprises.store, the client's first online store. It has Razorpay payments verified on the server, an admin panel that improved order processing by 40%, a 1.5s initial load, and Jest/Vitest suites that run in GitHub Actions on every push. Before that, I completed an AI/ML training programme at Winovation Services, which is where my Python and model-tuning foundations come from.",
+  "Outside work, I build projects to learn how systems behave under load and failure. OutSkill is a BullMQ + Redis email queue that survives restarts and enforces per-sender rate limits. ProResume AI turns Gemini output into a deterministic 100-point resume score. Reel Food is a short-video food discovery app with separate diner and restaurant roles. I've also solved 400+ DSA problems on LeetCode and GeeksforGeeks.",
 ];
 
-function ScrollWordParagraph({ paragraph }: { paragraph: string }) {
-  const containerRef = useRef<HTMLParagraphElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start 92%", "end 55%"],
-  });
-
-  const words = paragraph.split(" ");
-
+/**
+ * Story paragraph that fades in once when it enters the viewport.
+ * (Replaces a per-word scroll animation that recalculated ~250 elements
+ * on every scroll frame and kept text dim until scrolled past.)
+ */
+function StoryParagraph({ paragraph }: { paragraph: string }) {
   return (
-    <p
-      ref={containerRef}
-      className="text-xs sm:text-[12.5px] text-slate-300 font-sans leading-relaxed tracking-normal"
+    <motion.p
+      initial={{ opacity: 0, y: 8 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+      transition={{ duration: 0.45, ease: "easeOut" }}
+      className="text-[13px] sm:text-sm text-slate-200 font-sans leading-relaxed tracking-normal"
     >
-      {words.map((word, i) => {
-        const start = i / words.length;
-        const end = start + 1 / words.length;
-        return (
-          <React.Fragment key={i}>
-            <Word word={word} range={[start, end]} progress={scrollYProgress} />
-            {i < words.length - 1 && " "}
-          </React.Fragment>
-        );
-      })}
-    </p>
-  );
-}
-
-function Word({
-  word,
-  range,
-  progress,
-}: {
-  word: string;
-  range: [number, number];
-  progress: MotionValue<number>;
-}) {
-  const opacity = useTransform(progress, range, [0.25, 1]);
-  const color = useTransform(
-    progress,
-    range,
-    ["rgba(148, 163, 184, 0.25)", "rgba(248, 250, 252, 1)"]
-  );
-
-  return (
-    <motion.span
-      style={{ opacity, color }}
-      className="inline-block transition-colors duration-75"
-    >
-      {word}
-    </motion.span>
+      {paragraph}
+    </motion.p>
   );
 }
 
@@ -81,15 +46,15 @@ export function About() {
   return (
     <section id="about" className="relative py-10 sm:py-14 md:py-14 px-4 sm:px-6 md:px-12 overflow-hidden bg-[#162032]">
       {/* Background ambient lighting */}
-      <div className="absolute top-1/3 left-0 w-[450px] h-[450px] bg-primary/[0.04] rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-[450px] h-[450px] bg-secondary/[0.03] rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/3 left-0 w-[450px] h-[450px] bg-primary/[0.04] rounded-full glow-soft pointer-events-none" />
+      <div className="absolute bottom-10 right-10 w-[450px] h-[450px] bg-secondary/[0.03] rounded-full glow-soft pointer-events-none" />
 
       <div className="max-w-6xl mx-auto">
         {/* Section Heading with 33% reduced title & subtitle */}
         <SectionHeading
           label="// ABOUT ME"
-          title="Curiosity, Code & Concurrency"
-          subtitle="A glimpse into my background, engineering philosophy, and the drive to build resilient distributed software."
+          title="Curiosity, Code & Craft"
+          subtitle="Who I am, where I've worked, and what I build on my own."
           className="mb-5 md:mb-6"
           titleClassName="!text-2xl sm:!text-3xl md:!text-3xl tracking-tight"
           subtitleClassName="!mt-1.5 !text-xs sm:!text-[13px] text-muted max-w-2xl"
@@ -123,7 +88,7 @@ export function About() {
 
                   {/* Ambient Glow Halo */}
                   <div
-                    className="absolute -inset-2 opacity-50 blur-lg animate-[spin_8s_linear_infinite] motion-reduce:animate-none"
+                    className="absolute -inset-2 opacity-40 blur-lg"
                     style={{
                       background:
                         "conic-gradient(from 0deg at 50% 50%, #B23A5B 0deg, #F5EBE0 120deg, #D45476 240deg, #18191f 300deg, #B23A5B 360deg)",
@@ -136,10 +101,9 @@ export function About() {
                     <div className="relative w-full aspect-[4/5] overflow-hidden">
                       <Image
                         src="/profile.jpg"
-                        alt="Sanket Kumar Portrait - Full-Stack and Systems Engineer"
+                        alt="Portrait of Sanket Kumar"
                         fill
-                        priority
-                        unoptimized
+                        loading="lazy"
                         sizes="(max-width: 768px) 240px, 250px"
                         className="object-cover object-top filter contrast-[1.03] transition-transform duration-700 ease-out group-hover/portrait:scale-105"
                       />
@@ -148,7 +112,7 @@ export function About() {
                       <div className="absolute inset-0 bg-gradient-to-t from-[#3a3229]/90 via-transparent to-transparent pointer-events-none" />
 
                       {/* Floating Location & Role Pill */}
-                      <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-1.5 p-2 rounded-lg bg-[#3a3229]/95 backdrop-blur-md border border-[#E8D5C4]/30 text-[10px] font-mono">
+                      <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-1.5 p-2 rounded-lg bg-[#3a3229]/95 border border-[#E8D5C4]/30 text-[10px] font-mono">
                         <div className="flex items-center gap-1.5 text-white/90">
                           <span className="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse motion-reduce:animate-none" />
                           <span>Rohini, Delhi</span>
@@ -164,9 +128,9 @@ export function About() {
               <div className="mt-2.5 btn-funky-tactile -rotate-1 p-2 rounded-md border-2 border-[#D45476] bg-[#4A0E17] shadow-[4px_4px_0px_#000000] flex items-center justify-between gap-2 text-[11px] font-mono text-[#F28EA9]">
                 <div className="flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping motion-reduce:animate-none" />
-                  <span className="text-white/90 font-medium">Open to Roles</span>
+                  <span className="text-white/90 font-medium">Open to SDE Roles</span>
                 </div>
-                <span className="text-primary-light font-semibold">Full-Stack & Backend</span>
+                <span className="text-primary-light font-semibold">2027 Graduate</span>
               </div>
             </div>
 
@@ -222,11 +186,11 @@ export function About() {
               <div className="mt-2.5 pt-2.5 border-t border-white/[0.04] flex flex-wrap gap-1">
                 {[
                   "Data Structures & Algorithms",
-                  "Operating Systems",
-                  "Concurrency",
+                  "Object-Oriented Programming",
                   "DBMS & SQL",
+                  "Operating Systems",
                   "Computer Networks",
-                  "Distributed Systems",
+                  "Machine Learning",
                 ].map((course) => (
                   <span
                     key={course}
@@ -245,9 +209,9 @@ export function About() {
             <div className="flex flex-col gap-2.5 sm:gap-3">
               {STORY_PARAGRAPHS.map((paragraph, index) => {
                 const stepLabels = [
-                  "// 01 ARCHITECTURE & SCALABILITY",
-                  "// 02 PRODUCTION PERFORMANCE & CACHING",
-                  "// 03 ALGORITHMIC MASTERY (400+ DSA)"
+                  "// 01 WHO I AM",
+                  "// 02 INDUSTRY EXPERIENCE",
+                  "// 03 PROJECTS & PROBLEM SOLVING"
                 ];
                 const badgeBorders = ["border-[#D45476]", "border-[#B23A5B]", "border-[#7A172B]"];
                 const badgeColors = ["text-[#F28EA9]", "text-[#FAF5EE]", "text-[#FBD5DF]"];
@@ -261,7 +225,7 @@ export function About() {
                       {stepLabels[index]}
                     </span>
                   </div>
-                  <ScrollWordParagraph paragraph={paragraph} />
+                  <StoryParagraph paragraph={paragraph} />
                 </div>
                 );
               })}
@@ -272,7 +236,7 @@ export function About() {
               <div className="flex items-center gap-2 mb-2.5">
                 <Sparkles className="w-3.5 h-3.5 text-secondary" />
                 <h3 className="font-mono text-xs uppercase tracking-wider text-muted font-semibold">
-                  Quantified Engineering Metrics
+                  At a Glance
                 </h3>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -293,7 +257,7 @@ export function About() {
                       DSA Problems
                     </p>
                     <p className="text-[11px] text-muted/70 mt-1 leading-snug">
-                      Solved with optimized algorithms
+                      On LeetCode & GeeksforGeeks
                     </p>
                   </div>
                 </SpotlightCard>
@@ -315,29 +279,29 @@ export function About() {
                       Academic Score
                     </p>
                     <p className="text-[11px] text-muted/70 mt-1 leading-snug">
-                      Consistent top-tier academic rank
+                      Equivalent of 9.05 / 10 CGPA
                     </p>
                   </div>
                 </SpotlightCard>
 
-                {/* 3. 10+ Live Projects */}
+                {/* 3. Order-processing efficiency at NK Enterprises */}
                 <SpotlightCard
                   spotlightColor="rgba(212, 84, 118, 0.25)"
                   className="p-3.5 sm:p-4 rounded-xl border-2 border-[#E8D5C4]/25 bg-[#3a3229] shadow-brutal-black hover:border-primary/50 transition-all flex flex-col justify-between card-hover-lift"
                 >
                   <div className="flex items-center justify-between mb-2">
                     <Layers className="w-4 h-4 text-primary" />
-                    <span className="text-[10px] font-mono text-muted/80">Deployed</span>
+                    <span className="text-[10px] font-mono text-muted/80">NK Enterprises</span>
                   </div>
                   <div>
                     <div className="font-heading font-extrabold text-2xl sm:text-3xl text-[#F5EBE0] tracking-tight">
-                      <CountUp to={10} suffix="+" duration={1.8} />
+                      <CountUp to={40} suffix="%" duration={1.8} />
                     </div>
                     <p className="font-mono text-xs text-[#D45476] mt-0.5 font-bold">
-                      Live Projects
+                      Order-Processing Gain
                     </p>
                     <p className="text-[11px] text-muted/70 mt-1 leading-snug">
-                      Deployed & production-tested apps
+                      From Razorpay checkout & an admin dashboard
                     </p>
                   </div>
                 </SpotlightCard>

@@ -4,6 +4,7 @@ import { Sora, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { Navbar } from "@/components/sections/Navbar";
+import { profileData } from "@/data/profile";
 
 // Dynamically import client-only interactive overlays
 const Cursor = dynamic(
@@ -43,11 +44,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://sanketkumar.dev"),
   title: {
-    default: "Sanket Kumar | Full-Stack & Systems Engineer",
+    default: "Sanket Kumar | Full-Stack Developer",
     template: "%s | Sanket Kumar",
   },
   description:
-    "Portfolio of Sanket Kumar. Computer Science Engineer specializing in scalable full-stack applications, distributed queue architectures, and AI evaluation systems. 9.05 CGPA | 300+ DSA.",
+    "Sanket Kumar is a final-year CSE student at BPIT, Delhi (9.05 CGPA) building full-stack and AI-powered web apps with React, Next.js, Node.js, PostgreSQL, MongoDB, and Redis. 400+ DSA problems solved.",
   applicationName: "Sanket Kumar Portfolio",
   keywords: [
     "Sanket Kumar",
@@ -59,10 +60,9 @@ export const metadata: Metadata = {
     "PostgreSQL",
     "BullMQ",
     "Redis",
-    "AI Engineer",
     "Delhi",
     "Portfolio",
-    "Distributed Systems",
+    "MERN",
     "BPIT",
   ],
   authors: [{ name: "Sanket Kumar", url: "https://sanketkumar.dev" }],
@@ -75,25 +75,24 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://sanketkumar.dev",
-    title: "Sanket Kumar | Full-Stack & Systems Engineer",
+    title: "Sanket Kumar | Full-Stack Developer",
     description:
-      "Engineering resilient distributed queues, high-frame-rate web applications, and AI evaluation engines. 9.05 CGPA | 300+ DSA.",
+      "Full-stack developer and final-year CSE student. MERN e-commerce, BullMQ job queues, LLM resume analysis, and ML forecasting. 9.05 CGPA | 400+ DSA.",
     siteName: "Sanket Kumar Portfolio",
     images: [
       {
         url: "/profile.jpg",
         width: 1200,
         height: 630,
-        alt: "Sanket Kumar - Full-Stack & Systems Engineer",
+        alt: "Sanket Kumar - Full-Stack Developer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sanket Kumar | Full-Stack & Systems Engineer",
+    title: "Sanket Kumar | Full-Stack Developer",
     description:
-      "Engineering resilient distributed queues, high-frame-rate web applications, and AI evaluation engines. 9.05 CGPA | 300+ DSA.",
-    creator: "@sanketkumar",
+      "Full-stack developer and final-year CSE student. MERN e-commerce, BullMQ job queues, LLM resume analysis, and ML forecasting. 9.05 CGPA | 400+ DSA.",
     images: ["/profile.jpg"],
   },
   robots: {
@@ -134,7 +133,7 @@ const personJsonLd = {
   familyName: "Kumar",
   url: "https://sanketkumar.dev",
   image: "https://sanketkumar.dev/profile.jpg",
-  jobTitle: "Full-Stack & Systems Engineer",
+  jobTitle: "Full-Stack Developer",
   email: "mailto:0sanket0kumar@gmail.com",
   gender: "Male",
   nationality: "Indian",
@@ -149,13 +148,13 @@ const personJsonLd = {
     url: "http://www.bpitindia.com/",
   },
   sameAs: [
-    "https://github.com/SanketManav9620",
-    "https://www.linkedin.com/in/sanket-kumar-292275291",
-    "https://leetcode.com/u/SanketManav/",
+    profileData.socials.github,
+    profileData.socials.linkedin,
+    profileData.socials.leetcode,
   ],
   knowsAbout: [
     "Full-Stack Web Development",
-    "Distributed Queue Architectures",
+    "Job Queues & Background Processing",
     "Next.js & React",
     "Node.js & Express",
     "BullMQ & Redis",
@@ -164,7 +163,7 @@ const personJsonLd = {
     "Algorithms & Data Structures",
   ],
   description:
-    "Full-Stack and Systems Engineer with 9.05 CGPA and 300+ solved algorithmic problems, specializing in scalable distributed architectures and production web applications.",
+    "Sanket Kumar is a final-year CSE student at BPIT, Delhi (9.05 CGPA) building full-stack and AI-powered web apps with React, Next.js, Node.js, PostgreSQL, MongoDB, and Redis. 400+ DSA problems solved.",
 };
 
 export default function RootLayout({
@@ -190,9 +189,6 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-
-        {/* Subtle SVG Noise Texture */}
-        <div className="noise-overlay" aria-hidden="true" />
 
         {/* Faint Grid Background */}
         <div className="fixed inset-0 bg-grid-pattern pointer-events-none -z-10" />

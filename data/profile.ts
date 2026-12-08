@@ -24,8 +24,9 @@ export interface Profile {
 
 export const profileData: Profile = {
   name: "Sanket Kumar",
-  role: "Full-Stack & Systems Engineer",
-  tagline: "Engineering resilient distributed queues, high-frame-rate web applications, and AI evaluation engines.",
+  role: "Full-Stack Developer",
+  tagline:
+    "Final-year CSE student building full-stack and AI-powered web apps — from React frontends to Node.js APIs, Redis-backed job queues, and SQL/NoSQL data layers.",
   location: "Rohini, Delhi, India 110085",
   email: "0sanket0kumar@gmail.com",
   phone: "+91-93899-99620",
@@ -36,17 +37,17 @@ export const profileData: Profile = {
     period: "2023 – 2027",
     cgpa: "9.05 / 10",
     highlights: [
-      "Consistent academic top-tier performance with 9.05 CGPA",
-      "Solved 300+ Data Structures & Algorithms problems across LeetCode & GeeksforGeeks",
-      "Specialized in scalable distributed backends and AI-powered full-stack systems",
+      "9.05 / 10 cumulative CGPA",
+      "400+ Data Structures & Algorithms problems solved on LeetCode & GeeksforGeeks",
+      "Coursework in DSA, OOP, DBMS, Operating Systems, and Computer Networks",
     ],
   },
   summary:
-    "B.Tech Computer Science student with a 9.05 CGPA and 300+ DSA problems solved across LeetCode and GeeksforGeeks. Skilled in developing high-throughput full-stack and AI-powered applications with React, Next.js, Node.js, Express, Redis, PostgreSQL, and MongoDB. Strong background in operating systems, concurrency, OOP, DBMS, database design, and resilient microservice architectures.",
+    "Final-year Computer Science student (BPIT, Delhi — 9.05 CGPA) who builds full-stack and AI-powered applications with React, Next.js, Node.js, Express, PostgreSQL, MongoDB, and Redis. Shipped a MERN e-commerce platform for a retail client, trained and deployed ML forecasting models, and built a BullMQ job-queue service with retries and rate limiting. 400+ DSA problems solved, with a solid grounding in OOP, DBMS, operating systems, and backend design.",
   socials: {
     github: "https://github.com/SanketManav9620",
     linkedin: "https://www.linkedin.com/in/sanket-manav-325b23279/",
     leetcode: "https://leetcode.com/u/Sanket_kumar_/",
   },
-  availability: "Open to Full-Stack & Backend Engineering Roles",
+  availability: "Open to SDE & Full-Stack roles (2027 graduate)",
 };

@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useState } from "react";
 import type Lenis from "lenis";
+import { MotionConfig } from "framer-motion";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 interface LenisContextType {
@@ -24,51 +25,27 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
 
     let isDestroyed = false;
     let localLenis: Lenis | null = null;
-    let cleanupTicker: (() => void) | null = null;
     let cleanupAnchor: (() => void) | null = null;
 
-    // Dynamically load Lenis & GSAP to optimize initial bundle performance
-    Promise.all([
-      import("lenis"),
-      import("gsap"),
-      import("gsap/ScrollTrigger"),
-    ]).then(([LenisModule, gsapModule, scrollTriggerModule]) => {
+    // Load Lenis lazily so it never blocks the first paint.
+    import("lenis").then((LenisModule) => {
       if (isDestroyed) return;
 
       const LenisClass = LenisModule.default;
-      const gsap = gsapModule.default || gsapModule;
-      const { ScrollTrigger } = scrollTriggerModule;
-
-      gsap.registerPlugin(ScrollTrigger);
-
       const easeOutQuart = (t: number) => 1 - Math.pow(1 - t, 4);
 
+      // lerp-based smoothing follows the wheel closely (no floaty lag), and
+      // autoRaf lets Lenis run its own single animation loop.
       const lenis = new LenisClass({
-        duration: 1.2,
-        easing: easeOutQuart,
-        orientation: "vertical",
-        gestureOrientation: "vertical",
+        lerp: 0.12,
         smoothWheel: true,
-        touchMultiplier: 1.5,
+        wheelMultiplier: 1,
+        touchMultiplier: 1.2,
+        autoRaf: true,
       });
 
       localLenis = lenis;
       setLenisInstance(lenis);
-
-      // Synchronize GSAP ScrollTrigger with Lenis
-      lenis.on("scroll", ScrollTrigger.update);
-
-      const handleGsapTicker = (time: number) => {
-        lenis.raf(time * 1000);
-      };
-
-      gsap.ticker.add(handleGsapTicker);
-      gsap.ticker.lagSmoothing(0);
-
-      cleanupTicker = () => {
-        lenis.off("scroll", ScrollTrigger.update);
-        gsap.ticker.remove(handleGsapTicker);
-      };
 
       // Support smooth scrolling for in-page anchor links (e.g., #projects, #experience)
       const handleAnchorClick = (e: MouseEvent) => {
@@ -83,10 +60,14 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
           const targetElement = document.querySelector(href);
           if (targetElement) {
             e.preventDefault();
+            // Lenis may be paused while an overlay (mobile menu / modal) is open;
+            // resume it so the in-page jump still glides smoothly.
+            lenis.start();
             lenis.scrollTo(targetElement as HTMLElement, {
               offset: -80,
-              duration: 1.2,
+              duration: 1,
               easing: easeOutQuart,
+              force: true,
             });
           }
         }
@@ -99,7 +80,6 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
     return () => {
       isDestroyed = true;
       if (cleanupAnchor) cleanupAnchor();
-      if (cleanupTicker) cleanupTicker();
       if (localLenis) {
         localLenis.destroy();
         setLenisInstance(null);
@@ -109,7 +89,9 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
 
   return (
     <LenisContext.Provider value={{ lenis: lenisInstance }}>
-      {children}
+      {/* Honour the OS "reduce motion" setting for every framer-motion animation:
+          transform/layout animations become instant, opacity fades are kept. */}
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
     </LenisContext.Provider>
   );
 }

@@ -5,6 +5,8 @@ import { motion, useScroll, useMotionValueEvent, AnimatePresence } from "framer-
 import { EASE, DURATIONS, STAGGER } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { ArrowUpRight, Menu, X } from "lucide-react";
+import { useLenis } from "@/components/motion/SmoothScroll";
+import { useScrollLock } from "@/hooks/useScrollLock";
 
 const NAV_ITEMS = [
   { name: "About", href: "#about" },
@@ -20,6 +22,18 @@ export function Navbar() {
   const [activeSection, setActiveSection] = useState<string>("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const { lenis } = useLenis();
+
+  // Route programmatic scrolls through Lenis when it's active, so they don't fight it
+  const smoothScrollTo = (target: HTMLElement | number) => {
+    if (lenis) {
+      lenis.scrollTo(target, { offset: typeof target === "number" ? 0 : -80, duration: 1.2 });
+    } else if (typeof target === "number") {
+      window.scrollTo({ top: target, behavior: "smooth" });
+    } else {
+      target.scrollIntoView({ behavior: "smooth" });
+    }
+  };
 
   // Hide on scroll down, show on scroll up
   useMotionValueEvent(scrollY, "change", (latest) => {
@@ -63,13 +77,25 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScrollSpy);
   }, []);
 
-  // Prevent background scrolling when mobile menu is open
+  // Prevent background scrolling (native + Lenis) when mobile menu is open
+  useScrollLock(mobileMenuOpen);
+
+  // Close the mobile menu with Escape, and if the viewport grows past the mobile breakpoint
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    if (!mobileMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    const mq = window.matchMedia("(min-width: 768px)");
+    const onBreakpoint = (e: MediaQueryListEvent) => {
+      if (e.matches) setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    mq.addEventListener("change", onBreakpoint);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      mq.removeEventListener("change", onBreakpoint);
+    };
   }, [mobileMenuOpen]);
 
   return (
@@ -86,22 +112,23 @@ export function Navbar() {
           visible: { y: 0, opacity: 1 },
           hidden: { y: -100, opacity: 0 },
         }}
-        animate={hidden ? "hidden" : "visible"}
+        initial={false}
+        animate={hidden && !mobileMenuOpen ? "hidden" : "visible"}
         transition={{ duration: DURATIONS.hover * 1.5, ease: EASE }}
-        className="fixed top-0 left-0 right-0 z-50 flex justify-center px-4 sm:px-6 pt-4 pb-2 transition-all will-change-transform"
+        className="fixed top-0 left-0 right-0 z-50 flex justify-center px-4 sm:px-6 pt-4 pb-2 will-change-transform"
       >
         <div
           className={cn(
             "w-full max-w-5xl flex items-center justify-between px-5 py-3 rounded-full transition-all duration-300",
             isScrolled
-              ? "glass-panel shadow-glass border-[#F5EBE0]/15 bg-[#3a3229]/90 backdrop-blur-xl border-[#F5EBE0]/15"
+              ? "shadow-glass border border-[#F5EBE0]/15 bg-[#2b2621]/[0.97]"
               : "bg-transparent border border-transparent"
           )}
         >
           {/* Funky Skewed Brand Logo */}
           <a
             href="#"
-            onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+            onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); smoothScrollTo(0); }}
             className="btn-funky-tactile -rotate-2 inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#4A0E17] text-[#F28EA9] font-mono text-xs font-black uppercase tracking-wider border-2 border-[#D45476] shadow-[4px_4px_0px_#7A172B] hover:border-[#F28EA9] hover:rotate-0 transition-transform select-none focus:outline-none"
             aria-label="Sanket Kumar Portfolio Home"
           >
@@ -141,7 +168,7 @@ export function Navbar() {
               onClick={() => {
                 const contactEl = document.getElementById("contact");
                 if (contactEl) {
-                  contactEl.scrollIntoView({ behavior: "smooth" });
+                  smoothScrollTo(contactEl);
                 } else {
                   window.location.href = "mailto:0sanket0kumar@gmail.com";
                 }
@@ -157,6 +184,8 @@ export function Navbar() {
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="btn-funky-tactile -rotate-3 px-3 py-1.5 bg-[#F5EBE0] text-black border-2 border-black shadow-brutal-black md:hidden hover:rotate-0 active:scale-95 transition-all focus:outline-none font-mono text-xs font-black tracking-wider flex items-center gap-1.5"
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-menu"
             >
               {mobileMenuOpen ? (
                 <>
@@ -181,12 +210,14 @@ export function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-[#162032]/98 backdrop-blur-2xl flex flex-col justify-between p-8 md:hidden select-none"
+            transition={{ duration: 0.3, ease: EASE }}
+            id="mobile-menu"
+            data-lenis-prevent
+            className="fixed inset-0 z-40 bg-[#162032]/[0.98] flex flex-col justify-between gap-8 p-8 md:hidden select-none overflow-y-auto overscroll-contain"
           >
             {/* Background ambient accents */}
-            <div className="absolute top-1/4 -left-20 w-72 h-72 rounded-full bg-primary/10 blur-[100px] pointer-events-none" />
-            <div className="absolute bottom-1/4 -right-20 w-72 h-72 rounded-full bg-secondary/10 blur-[100px] pointer-events-none" />
+            <div className="absolute top-1/4 -left-20 w-72 h-72 rounded-full bg-primary/10 glow-soft pointer-events-none" />
+            <div className="absolute bottom-1/4 -right-20 w-72 h-72 rounded-full bg-secondary/10 glow-soft pointer-events-none" />
 
             <div className="pt-20 flex flex-col gap-6">
               <span className="font-mono text-xs uppercase tracking-widest text-muted">
@@ -223,7 +254,7 @@ export function Navbar() {
               <a
                 href="#contact"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full flex items-center justify-center gap-2 py-3.5 rounded-full bg-primary text-white font-mono text-sm font-semibold tracking-wide shadow-glow"
+                className="w-full flex items-center justify-center gap-2 py-3.5 rounded-full bg-primary text-white font-mono text-sm font-semibold tracking-wide shadow-glow transition-transform duration-150 active:scale-[0.98]"
               >
                 <span>Get In Touch</span>
                 <ArrowUpRight className="w-4 h-4" />

@@ -47,7 +47,7 @@ export function Footer() {
                 Sanket Kumar
               </p>
               <p className="font-mono text-xs text-[#C4B4A5]">
-                Full-Stack & Systems Engineer
+                Full-Stack Developer
               </p>
             </div>
           </div>

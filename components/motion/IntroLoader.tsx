@@ -27,8 +27,8 @@ export function IntroLoader() {
       return;
     }
 
-    // Run counter 0 to 100 in ~650ms for snappy responsiveness
-    const totalDuration = 650;
+    // Run counter 0 to 100 in ~350ms so visitors reach the content quickly
+    const totalDuration = 350;
     const intervalTime = 16;
     const steps = totalDuration / intervalTime;
     let currentStep = 0;
@@ -43,7 +43,7 @@ export function IntroLoader() {
         setTimeout(() => {
           setLoading(false);
           sessionStorage.setItem("sanket_portfolio_intro", "true");
-        }, 180);
+        }, 80);
       }
     }, intervalTime);
 
@@ -62,12 +62,12 @@ export function IntroLoader() {
           initial={{ clipPath: "inset(0% 0% 0% 0%)" }}
           exit={{
             clipPath: "inset(0% 0% 100% 0%)",
-            transition: { duration: 0.65, ease: EASE },
+            transition: { duration: 0.45, ease: EASE },
           }}
           className="fixed inset-0 z-[99999] flex flex-col items-center justify-center bg-[#162032] text-[#F5EBE0] select-none"
         >
           {/* Subtle background glow */}
-          <div className="absolute w-96 h-96 bg-[#B23A5B]/15 rounded-full blur-[100px] pointer-events-none" />
+          <div className="absolute w-96 h-96 bg-[#B23A5B]/15 rounded-full glow-soft pointer-events-none" />
 
           <div className="relative z-10 flex flex-col items-center gap-6 w-full max-w-xs px-6">
             {/* Logo */}

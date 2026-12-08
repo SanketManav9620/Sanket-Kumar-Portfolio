@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useInView } from "framer-motion";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
@@ -18,8 +18,16 @@ import {
   Maximize2,
   ChevronLeft,
   ChevronRight,
+  ArrowRight,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useScrollLock } from "@/hooks/useScrollLock";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
+
+// Fade images in once decoded instead of popping in
+const markImageLoaded = (e: React.SyntheticEvent<HTMLImageElement>) => {
+  e.currentTarget.dataset.loaded = "true";
+};
 
 const FILTER_CATEGORIES: { id: ProjectCategory; label: string }[] = [
   { id: "All", label: "All Projects" },
@@ -35,9 +43,17 @@ export function Projects() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPausedByHover, setIsPausedByHover] = useState(false);
   const [cardStepWidth, setCardStepWidth] = useState(484); // card width + gap
+  const [isFocusWithin, setIsFocusWithin] = useState(false);
   const trackContainerRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const lastTriggerRef = useRef<HTMLElement | null>(null);
+  const wasDraggedRef = useRef(false);
+  const shouldReduceMotion = useReducedMotion();
 
   const openProjectModal = useCallback((project: ProjectItem) => {
+    // A swipe on the carousel shouldn't also open the card it ended on
+    if (wasDraggedRef.current) return;
+    lastTriggerRef.current = document.activeElement as HTMLElement | null;
     setSelectedProject(project);
     setActiveModalImage(project.image);
   }, []);
@@ -49,18 +65,20 @@ export function Projects() {
     }
   }, []);
 
+  const isModalOpen = selectedProject !== null;
+  useScrollLock(isModalOpen);
+
   useEffect(() => {
-    if (selectedProject) {
-      document.body.style.overflow = "hidden";
-      window.addEventListener("keydown", handleKeyDown);
-    } else {
-      document.body.style.overflow = "unset";
-    }
+    if (!isModalOpen) return;
+    window.addEventListener("keydown", handleKeyDown);
+    // Move keyboard focus into the dialog, and hand it back to the card on close
+    const focusTimer = window.setTimeout(() => closeButtonRef.current?.focus({ preventScroll: true }), 50);
     return () => {
-      document.body.style.overflow = "unset";
+      window.clearTimeout(focusTimer);
       window.removeEventListener("keydown", handleKeyDown);
+      lastTriggerRef.current?.focus({ preventScroll: true });
     };
-  }, [selectedProject, handleKeyDown]);
+  }, [isModalOpen, handleKeyDown]);
 
   const filteredProjects = projectsData.filter((project) => {
     if (activeFilter === "All") return true;
@@ -125,16 +143,30 @@ export function Projects() {
     });
   }, [filteredProjects.length]);
 
+  // Only auto-slide while the section is actually on screen, so the carousel
+  // never re-renders while the visitor is scrolling through other sections.
+  const sectionRef = useRef<HTMLElement>(null);
+  const isSectionInView = useInView(sectionRef, { margin: "-10% 0px -10% 0px" });
+
   // Automatic continuous sliding: slides every 3.8s, stops immediately when mouse points to ANY part of projects section
   useEffect(() => {
-    if (isPausedByHover || filteredProjects.length <= 1) return;
+    // Also pause while a dialog is open, while keyboard focus is inside, or when the user prefers reduced motion
+    if (
+      !isSectionInView ||
+      isPausedByHover ||
+      isFocusWithin ||
+      isModalOpen ||
+      shouldReduceMotion ||
+      filteredProjects.length <= 1
+    )
+      return;
 
     const timer = setInterval(() => {
       handleNext();
     }, 3800);
 
     return () => clearInterval(timer);
-  }, [isPausedByHover, filteredProjects.length, handleNext]);
+  }, [isSectionInView, isPausedByHover, isFocusWithin, isModalOpen, shouldReduceMotion, filteredProjects.length, handleNext]);
 
   const activeDisplayIndex =
     filteredProjects.length > 0
@@ -144,27 +176,32 @@ export function Projects() {
   return (
     <section
       id="projects"
+      ref={sectionRef}
       onMouseEnter={() => setIsPausedByHover(true)}
       onMouseLeave={() => setIsPausedByHover(false)}
+      onFocus={() => setIsFocusWithin(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setIsFocusWithin(false);
+      }}
       className="relative py-24 sm:py-32 px-4 sm:px-6 md:px-12 overflow-hidden bg-[#162032]"
     >
       {/* Background ambient lighting */}
-      <div className="absolute top-1/4 right-0 w-[550px] h-[550px] rounded-full blur-[180px] bg-[#B23A5B]/[0.05] pointer-events-none" />
-      <div className="absolute bottom-10 left-10 w-[500px] h-[500px] bg-[#3a3229]/25 rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute top-1/4 right-0 w-[550px] h-[550px] rounded-full glow-soft bg-[#B23A5B]/[0.05] pointer-events-none" />
+      <div className="absolute bottom-10 left-10 w-[500px] h-[500px] bg-[#3a3229]/25 rounded-full glow-soft pointer-events-none" />
 
       {/* Header Container */}
       <div className="max-w-7xl mx-auto relative z-10 mb-10">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <SectionHeading
             label="// FEATURED PROJECTS"
-            title="Engineered for Impact"
-            subtitle="Production-grade systems sliding continuously in one line. Hover any project to pause and interact with live demos."
+            title="Things I've Built"
+            subtitle="From a live client storefront to a recoverable job queue. Hover to pause the carousel, then open any card for the full technical breakdown."
             className="mb-0 lg:mb-0"
           />
 
           {/* Filter Pills with Sliding Active Indicator & Counter */}
           <div className="flex items-center gap-3 self-start lg:self-auto">
-            <div className="inline-flex items-center gap-1.5 p-1 rounded-full border-2 border-[#F5EBE0]/20 bg-[#3a3229] backdrop-blur-xl shadow-brutal-black">
+            <div className="inline-flex items-center gap-1.5 p-1 rounded-full border-2 border-[#F5EBE0]/20 bg-[#3a3229] shadow-brutal-black">
               {FILTER_CATEGORIES.map((tab) => {
                 const isActive = activeFilter === tab.id;
                 return (
@@ -236,7 +273,14 @@ export function Projects() {
             drag="x"
             dragConstraints={{ left: -displayItems.length * cardStepWidth, right: 0 }}
             dragElastic={0.1}
+            onDragStart={() => {
+              wasDraggedRef.current = true;
+            }}
             onDragEnd={(e, { offset, velocity }) => {
+              // Ignore the click that fires right after a drag, then reset
+              window.setTimeout(() => {
+                wasDraggedRef.current = false;
+              }, 0);
               const swipeThreshold = 50;
               if (offset.x < -swipeThreshold || velocity.x < -300) {
                 handleNext();
@@ -256,6 +300,26 @@ export function Projects() {
                     "w-[86vw] sm:w-[420px] md:w-[460px] lg:w-[480px]"
                   )}
                   onClick={() => openProjectModal(project)}
+                  role="button"
+                  // Only the middle copy of the looped list is tabbable: one tab stop per project
+                  tabIndex={
+                    idx >= filteredProjects.length && idx < filteredProjects.length * 2 ? 0 : -1
+                  }
+                  aria-label={`Open details for ${project.title}`}
+                  onKeyDown={(e) => {
+                    // Ignore keys bubbling up from links/buttons nested inside the card
+                    if (e.target !== e.currentTarget) return;
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      openProjectModal(project);
+                    }
+                  }}
+                  onFocus={(e) => {
+                    // Keyboard focus only: slide the focused card into view instead of
+                    // letting the browser scroll the clipped track (mouse clicks shouldn't move it)
+                    if (trackContainerRef.current) trackContainerRef.current.scrollLeft = 0;
+                    if (e.currentTarget.matches(":focus-visible")) setCurrentIndex(idx);
+                  }}
                 >
                   <TiltCard maxTilt={5} className="h-full border-0 bg-transparent p-0 overflow-visible">
                     <SpotlightCard
@@ -302,15 +366,16 @@ export function Projects() {
                             fill
                             sizes="(max-width: 640px) 86vw, (max-width: 1024px) 420px, 480px"
                             loading="lazy"
+                            onLoad={markImageLoaded}
                             className={cn(
-                              "transition-transform duration-500 ease-out group-hover/img:scale-105",
+                              "img-fade group-hover/img:scale-105",
                               project.imageFit === "contain"
                                 ? "object-contain p-3"
                                 : "object-cover object-top"
                             )}
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-[#24201c]/80 via-transparent to-transparent pointer-events-none" />
-                          <div className="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/60 backdrop-blur-md border border-white/10 text-[11px] font-mono text-white/90 flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                          <div className="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/80 border border-white/10 text-[11px] font-mono text-white/90 flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
                             <Maximize2 className="w-3 h-3 text-secondary" />
                             <span>Inspect</span>
                           </div>
@@ -402,7 +467,8 @@ export function Projects() {
                 onClick={() => setCurrentIndex(idx)}
                 aria-label={`Jump to project ${idx + 1}: ${proj.title}`}
                 className={cn(
-                  "transition-all duration-300 rounded-full",
+                  // Invisible ::after enlarges the tap target without changing the dot's look
+                  "relative transition-all duration-300 rounded-full after:absolute after:-inset-3 after:content-['']",
                   isActive
                     ? "w-8 h-2 bg-[#B23A5B] shadow-brutal-black"
                     : "w-2 h-2 bg-white/20 hover:bg-white/40"
@@ -422,13 +488,18 @@ export function Projects() {
       {/* ================= MODAL DIALOG (DEEP DIVE VIEW) ================= */}
       <AnimatePresence>
         {selectedProject && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 select-none">
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 select-none"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="project-modal-title"
+          >
             {/* Backdrop Blur */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.25 }}
+              transition={{ duration: 0.25, ease: "easeOut" }}
               onClick={() => setSelectedProject(null)}
               className="absolute inset-0 bg-[#001417]/85 backdrop-blur-md cursor-pointer"
             />
@@ -439,19 +510,21 @@ export function Projects() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ type: "spring", stiffness: 350, damping: 30 }}
-              className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl border-2 border-[#F5EBE0]/20 bg-[#24201c] p-6 sm:p-9 shadow-2xl z-10 scrollbar-thin scrollbar-thumb-white/20 select-text"
+              data-lenis-prevent
+              className="relative w-full max-w-3xl max-h-[90vh] supports-[height:100dvh]:max-h-[90dvh] overflow-y-auto overscroll-contain rounded-3xl border-2 border-[#F5EBE0]/20 bg-[#24201c] p-6 sm:p-9 shadow-2xl z-10 scrollbar-thin scrollbar-thumb-white/20 select-text"
             >
               {/* Close Button */}
               <button
+                ref={closeButtonRef}
                 onClick={() => setSelectedProject(null)}
                 aria-label="Close dialog"
-                className="absolute top-6 right-6 p-2 rounded-full border border-white/10 bg-white/5 text-muted hover:text-white hover:bg-white/10 transition-colors"
+                className="absolute top-4 right-4 sm:top-6 sm:right-6 p-2 rounded-full border border-white/10 bg-white/5 text-muted hover:text-white hover:bg-white/10 transition-[color,background-color,transform] duration-200 active:scale-95"
               >
                 <X className="w-5 h-5" />
               </button>
 
               {/* Modal Top Metadata */}
-              <div className="flex flex-wrap items-center gap-3 mb-4">
+              <div className="flex flex-wrap items-center gap-3 mb-4 pr-12">
                 <span className="font-mono text-xs uppercase tracking-wider text-muted">
                   {selectedProject.category}
                 </span>
@@ -466,11 +539,19 @@ export function Projects() {
                 >
                   <Zap className="w-3.5 h-3.5" />
                   <span>{selectedProject.metric}</span>
+                  <span className="opacity-70 font-normal">&middot; {selectedProject.metricLabel}</span>
                 </div>
+                <span className="text-muted/40">•</span>
+                <span className="font-mono text-xs text-[#E8D5C4]">
+                  {selectedProject.context}
+                </span>
               </div>
 
               {/* Title & Subtitle */}
-              <h3 className="font-heading text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-1">
+              <h3
+                id="project-modal-title"
+                className="font-heading text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-1"
+              >
                 {selectedProject.title}
               </h3>
               <p className="font-mono text-xs sm:text-sm text-secondary font-medium mb-6">
@@ -480,11 +561,15 @@ export function Projects() {
               {/* Full Image Banner */}
               <div className="relative w-full aspect-[16/10] overflow-hidden rounded-2xl border border-[#E8D5C4]/25 bg-[#162032] mb-3 flex items-center justify-center">
                 <Image
+                  // Keyed by src so switching gallery views fades the new image in
+                  key={activeModalImage || selectedProject.image}
                   src={activeModalImage || selectedProject.image}
                   alt={`${selectedProject.title} Interface & Architecture`}
                   fill
                   sizes="(max-width: 768px) 100vw, 768px"
+                  onLoad={markImageLoaded}
                   className={cn(
+                    "img-fade",
                     (activeModalImage || selectedProject.image).includes("mobile")
                       ? "object-contain p-3"
                       : "object-cover object-top"
@@ -502,9 +587,9 @@ export function Projects() {
                     const label = isMobileImg
                       ? "Mobile Reels Feed View"
                       : imgSrc.includes("modeling")
-                      ? "Decision Tree Predictor"
+                      ? "Model Comparison"
                       : imgSrc.includes("stats") || imgSrc.includes("yes-bank.png")
-                      ? "ML Analytics & Boxplots"
+                      ? "EDA & Box Plots"
                       : "Web Portal Platform";
 
                     return (
@@ -512,6 +597,7 @@ export function Projects() {
                         key={gIdx}
                         type="button"
                         onClick={() => setActiveModalImage(imgSrc)}
+                        aria-pressed={isSelected}
                         className={cn(
                           "px-3 py-1.5 rounded-lg text-xs font-mono transition-all flex items-center gap-2 border",
                           isSelected
@@ -534,26 +620,70 @@ export function Projects() {
                 </div>
               )}
 
-              {/* Architectural Overview */}
-              <div className="mb-6">
-                <h4 className="font-mono text-xs uppercase tracking-wider text-primary-light font-semibold mb-2">
-                  System Architecture & Purpose
-                </h4>
-                <p className="text-sm sm:text-base text-slate-200 font-sans leading-relaxed">
-                  {selectedProject.oneLiner}
-                </p>
+              {/* Problem & Overview */}
+              <div className="mt-5 mb-7 grid grid-cols-1 gap-5">
+                <div className="pl-4 border-l-2" style={{ borderColor: selectedProject.accentColor }}>
+                  <h4 className="font-mono text-xs uppercase tracking-wider text-primary-light font-semibold mb-1.5">
+                    The Problem
+                  </h4>
+                  <p className="text-sm sm:text-[15px] text-slate-300 font-sans leading-relaxed">
+                    {selectedProject.problem}
+                  </p>
+                </div>
+                <div>
+                  <h4 className="font-mono text-xs uppercase tracking-wider text-primary-light font-semibold mb-1.5">
+                    What I Built
+                  </h4>
+                  <p className="text-sm sm:text-[15px] text-slate-200 font-sans leading-relaxed">
+                    {selectedProject.description}
+                  </p>
+                </div>
               </div>
 
-              {/* Key Technical Highlights */}
+              {/* Key Highlights: the top implemented achievements */}
+              <div className="mb-7">
+                <h4 className="font-mono text-xs uppercase tracking-wider text-primary-light font-semibold mb-3">
+                  Key Highlights
+                </h4>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  {selectedProject.keyHighlights.map((highlight, idx) => (
+                    <div
+                      key={highlight.title}
+                      className="relative flex flex-col p-4 rounded-xl border-2 bg-[#2e2924] shadow-[4px_4px_0px_#000000]"
+                      style={{ borderColor: `${selectedProject.accentColor}55` }}
+                    >
+                      <span
+                        className="font-heading text-2xl font-black leading-none mb-2"
+                        style={{ color: selectedProject.accentColor }}
+                      >
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <h5 className="font-heading text-sm sm:text-[15px] font-bold text-white leading-snug mb-1.5">
+                        {highlight.title}
+                      </h5>
+                      <p className="text-xs sm:text-[13px] text-slate-300 font-sans leading-relaxed">
+                        {highlight.detail}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Engineering details: further implemented work, incl. shipped roadmap items */}
               <div className="mb-6">
                 <h4 className="font-mono text-xs uppercase tracking-wider text-primary-light font-semibold mb-3">
-                  Key Technical Achievements
+                  Engineering Details
                 </h4>
-                <ul className="grid grid-cols-1 gap-2.5">
-                  {selectedProject.bullets.map((bullet, idx) => (
+                <ul className="grid grid-cols-1 gap-2">
+                  {[
+                    ...selectedProject.bullets,
+                    ...(selectedProject.roadmap ?? [])
+                      .filter((item) => item.status === "shipped")
+                      .map((item) => item.text),
+                  ].map((bullet, idx) => (
                     <li
                       key={idx}
-                      className="flex items-start gap-3 p-3.5 rounded-xl border border-white/[0.05] bg-white/[0.02] hover:border-white/10 transition-colors"
+                      className="flex items-start gap-3 px-3.5 py-3 rounded-xl border border-white/[0.05] bg-white/[0.02] hover:border-white/10 transition-colors"
                     >
                       <CheckCircle2
                         className="w-4 h-4 shrink-0 mt-0.5"
@@ -566,6 +696,32 @@ export function Projects() {
                   ))}
                 </ul>
               </div>
+
+              {/* Next Up: roadmap items still being built (kept deliberately low-key) */}
+              {(() => {
+                const building = (selectedProject.roadmap ?? []).filter(
+                  (item) => item.status === "building"
+                );
+                if (building.length === 0) return null;
+                return (
+                  <div className="mb-6 pt-5 border-t border-white/[0.06]">
+                    <h4 className="font-mono text-[11px] uppercase tracking-wider text-muted font-semibold mb-2">
+                      Next Up <span className="normal-case tracking-normal font-normal text-muted/70">(in progress)</span>
+                    </h4>
+                    <ul className="flex flex-col gap-1.5">
+                      {building.map((item, idx) => (
+                        <li
+                          key={idx}
+                          className="flex items-start gap-2.5 text-xs text-slate-400 leading-relaxed font-sans"
+                        >
+                          <ArrowRight className="w-3.5 h-3.5 shrink-0 mt-0.5 text-muted" />
+                          <span>{item.text}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })()}
 
               {/* Tech Stack Matrix */}
               <div className="mb-8 pt-6 border-t border-white/[0.08]">

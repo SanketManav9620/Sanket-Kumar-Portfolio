@@ -8,20 +8,269 @@ import { CountUp } from "@/components/ui/CountUp";
 import { GithubIcon } from "@/components/ui/Icons";
 import { EASE } from "@/lib/motion";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { cn } from "@/lib/utils";
+import {
+  experienceData,
+  strengthsData,
+  type TimelineEntry,
+  type TimelineKind,
+} from "@/data/experience";
 import {
   Calendar,
   Building2,
-  TrendingUp,
   BrainCircuit,
+  GraduationCap,
+  Rocket,
   ArrowUpRight,
-  Sparkles,
+  ExternalLink,
+  CheckCircle2,
 } from "lucide-react";
+
+const KIND_META: Record<
+  TimelineKind,
+  { icon: React.ElementType; tag: string; dot: string }
+> = {
+  now: { icon: Rocket, tag: "NOW", dot: "bg-emerald-400" },
+  role: { icon: Building2, tag: "EXPERIENCE", dot: "bg-[#B23A5B]" },
+  training: { icon: BrainCircuit, tag: "TRAINING", dot: "bg-[#E8D5C4]/70" },
+  education: { icon: GraduationCap, tag: "EDUCATION", dot: "bg-[#E8D5C4]/70" },
+};
+
+function EntryLinks({ entry }: { entry: TimelineEntry }) {
+  if (!entry.links?.length) return null;
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      {entry.links.map((link) => (
+        <a
+          key={link.href}
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group inline-flex items-center gap-1.5 text-xs font-mono text-muted hover:text-white transition-colors"
+        >
+          {link.kind === "github" ? (
+            <GithubIcon className="w-3.5 h-3.5 text-muted group-hover:text-white transition-colors" />
+          ) : (
+            <ExternalLink className="w-3.5 h-3.5 text-muted group-hover:text-white transition-colors" />
+          )}
+          <span className="link-draw-underline pb-0.5">{link.label}</span>
+          <ArrowUpRight className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
+        </a>
+      ))}
+    </div>
+  );
+}
+
+/** The main role: full detail, metrics, skills and links. */
+function FeaturedEntry({ entry }: { entry: TimelineEntry }) {
+  const Icon = KIND_META[entry.kind].icon;
+  return (
+    <SpotlightCard
+      spotlightColor="rgba(178, 58, 91, 0.25)"
+      className="p-6 sm:p-8 bg-[#3a3229] border-2 border-[#E8D5C4]/25 hover:border-[#B23A5B] shadow-[6px_6px_0px_#4A0E17] hover:shadow-[8px_8px_0px_#D45476] transition-all duration-300 text-left"
+    >
+      {/* Header */}
+      <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
+        <div>
+          <div className="btn-funky-tactile -rotate-1 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-[#4A0E17] border-2 border-[#D45476] text-[#F28EA9] font-mono text-[10px] font-black uppercase mb-3 shadow-[3px_3px_0px_#000000]">
+            ★ Industry Experience
+          </div>
+          <h3 className="text-xl sm:text-2xl font-heading font-black text-[#F5EBE0] tracking-tight">
+            {entry.title}
+          </h3>
+          <div className="flex items-center gap-2 mt-1">
+            <Icon className="w-4 h-4 text-[#E8D5C4]" />
+            <span className="font-heading text-base font-bold text-[#E8D5C4]">
+              {entry.org}
+            </span>
+          </div>
+          {entry.orgNote && (
+            <p className="font-mono text-[11px] text-muted mt-1">{entry.orgNote}</p>
+          )}
+        </div>
+        <div className="flex items-center gap-1.5 px-3 py-1 rounded-full border-2 border-[#B23A5B] bg-[#162032] text-[#F5EBE0] shadow-brutal-black text-xs font-mono shrink-0">
+          <Calendar className="w-3.5 h-3.5" />
+          <span>{entry.period}</span>
+        </div>
+      </div>
+
+      {/* One-line impact summary */}
+      <p className="text-sm sm:text-[15px] text-[#F5EBE0] leading-relaxed font-sans font-medium mb-5 pl-3 border-l-2 border-[#B23A5B]">
+        {entry.summary}
+      </p>
+
+      {/* Metrics */}
+      {entry.metrics && (
+        <div className="grid grid-cols-3 gap-2.5 sm:gap-3 mb-5">
+          {entry.metrics.map((metric) => (
+            <div
+              key={metric.label}
+              className="p-3 rounded-lg bg-[#162032] border-2 border-[#E8D5C4]/15 text-center"
+            >
+              <div className="font-heading font-extrabold text-xl sm:text-2xl text-[#F28EA9] tracking-tight">
+                <CountUp
+                  to={metric.value}
+                  decimals={metric.decimals}
+                  prefix={metric.prefix}
+                  suffix={metric.suffix}
+                />
+              </div>
+              <p className="font-mono text-[10px] sm:text-[11px] text-[#C4B4A5] leading-snug mt-1">
+                {metric.label}
+              </p>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* What I did */}
+      {entry.bullets && (
+        <ul className="flex flex-col gap-2.5 mb-5 text-sm text-[#D8C3B0] leading-relaxed font-sans">
+          {entry.bullets.map((bullet) => (
+            <li key={bullet} className="flex items-start gap-2.5">
+              <span className="w-1.5 h-1.5 rounded-sm bg-[#B23A5B] mt-2 shrink-0" />
+              <span>{bullet}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {/* Skills + links */}
+      <div className="flex flex-col gap-3 pt-4 border-t border-white/[0.06]">
+        {entry.skills && (
+          <div className="flex flex-wrap gap-1.5">
+            {entry.skills.map((skill) => (
+              <span
+                key={skill}
+                className="px-2 py-0.5 rounded text-[11px] font-mono border border-white/10 bg-white/[0.04] text-slate-200"
+              >
+                {skill}
+              </span>
+            ))}
+          </div>
+        )}
+        <EntryLinks entry={entry} />
+      </div>
+    </SpotlightCard>
+  );
+}
+
+/** Secondary entries such as training: about half a featured card, visibly quieter. */
+function StandardEntry({ entry }: { entry: TimelineEntry }) {
+  const Icon = KIND_META[entry.kind].icon;
+  return (
+    <div className="p-5 sm:p-6 rounded-xl border border-white/[0.1] bg-white/[0.025] hover:border-white/20 transition-colors text-left">
+      {/* Header */}
+      <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
+        <div>
+          <h3 className="font-heading text-base sm:text-lg font-bold text-[#F5EBE0] leading-snug">
+            {entry.title}
+          </h3>
+          <div className="flex items-center gap-1.5 mt-0.5">
+            <Icon className="w-3.5 h-3.5 text-muted" />
+            <span className="font-mono text-xs text-[#C4B4A5]">
+              {entry.org}
+              {entry.orgNote && <span className="text-muted"> · {entry.orgNote}</span>}
+            </span>
+          </div>
+        </div>
+        <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-white/15 text-[11px] font-mono text-[#E8D5C4] shrink-0">
+          <Calendar className="w-3 h-3" />
+          {entry.period}
+        </span>
+      </div>
+
+      <p className="text-[13px] sm:text-sm text-slate-300 leading-relaxed font-sans mb-3">
+        {entry.summary}
+      </p>
+
+      {entry.bullets && (
+        <ul className="flex flex-col gap-2 mb-4 text-xs sm:text-[13px] text-[#C9B8A8] leading-relaxed font-sans">
+          {entry.bullets.map((bullet) => (
+            <li key={bullet} className="flex items-start gap-2">
+              <span className="w-1 h-1 rounded-full bg-[#E8D5C4]/60 mt-2 shrink-0" />
+              <span>{bullet}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {/* Metrics, skills and link in one quiet row */}
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5 pt-3 border-t border-white/[0.06]">
+        {entry.metrics?.map((metric) => (
+          <span key={metric.label} className="font-mono text-[11px] text-muted">
+            <span className="font-bold text-sm text-[#E8D5C4] mr-1">
+              <CountUp
+                to={metric.value}
+                decimals={metric.decimals}
+                prefix={metric.prefix}
+                suffix={metric.suffix}
+              />
+            </span>
+            {metric.label}
+          </span>
+        ))}
+        {entry.skills && (
+          <div className="flex flex-wrap gap-1.5 w-full">
+            {entry.skills.map((skill) => (
+              <span
+                key={skill}
+                className="px-2 py-0.5 rounded text-[10.5px] font-mono border border-white/[0.08] text-slate-300"
+              >
+                {skill}
+              </span>
+            ))}
+          </div>
+        )}
+        <EntryLinks entry={entry} />
+      </div>
+    </div>
+  );
+}
+
+/** Supporting milestones: current status and education. Deliberately low-key. */
+function CompactEntry({ entry }: { entry: TimelineEntry }) {
+  const Icon = KIND_META[entry.kind].icon;
+  const isNow = entry.kind === "now";
+  return (
+    <div
+      className={cn(
+        "p-4 sm:p-5 rounded-xl border text-left transition-colors",
+        isNow
+          ? "border-emerald-400/30 bg-emerald-400/[0.04] hover:border-emerald-400/50"
+          : "border-white/[0.08] bg-white/[0.02] hover:border-white/15"
+      )}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+        <div className="flex items-center gap-2 min-w-0">
+          <Icon className={cn("w-4 h-4 shrink-0", isNow ? "text-emerald-300" : "text-muted")} />
+          <h3 className="font-heading text-sm sm:text-base font-bold text-[#F5EBE0] leading-snug">
+            {entry.title}
+          </h3>
+        </div>
+        <span className="font-mono text-[11px] text-muted shrink-0">{entry.period}</span>
+      </div>
+      <p className="font-mono text-[11px] text-[#C4B4A5] mb-2">
+        {entry.org}
+        {entry.orgNote && <span className="text-muted"> · {entry.orgNote}</span>}
+      </p>
+      <p className="text-xs sm:text-[13px] text-slate-300 leading-relaxed font-sans">
+        {entry.summary}
+      </p>
+      {entry.links && (
+        <div className="mt-3">
+          <EntryLinks entry={entry} />
+        </div>
+      )}
+    </div>
+  );
+}
 
 export function Experience() {
   const containerRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
 
-  // Center line draws itself as the user scrolls through the section
+  // Timeline line draws itself as the user scrolls through the section
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start 75%", "end 75%"],
@@ -31,286 +280,105 @@ export function Experience() {
     <section
       id="experience"
       ref={containerRef}
-      className="relative py-28 px-4 sm:px-6 md:px-12 overflow-hidden bg-[#162032]"
+      className="relative py-24 sm:py-28 px-4 sm:px-6 md:px-12 overflow-hidden bg-[#162032]"
     >
       {/* Background ambient glows */}
-      <div className="absolute top-1/3 left-0 w-96 h-96 bg-[#B23A5B]/[0.04] rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-20 right-0 w-96 h-96 bg-[#3a3229]/30 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/3 left-0 w-96 h-96 bg-[#B23A5B]/[0.04] rounded-full glow-soft pointer-events-none" />
+      <div className="absolute bottom-20 right-0 w-96 h-96 bg-[#3a3229]/30 rounded-full glow-soft pointer-events-none" />
 
-      <div className="max-w-6xl mx-auto">
-        {/* Section Heading */}
+      <div className="max-w-4xl mx-auto">
         <SectionHeading
-          label="// EXPERIENCE & INDUSTRY TRAINING"
+          label="// EXPERIENCE"
           title="Career Progression"
-          subtitle="Battle-tested production engineering, automated test coverage, and high-impact machine learning optimization."
+          subtitle="From learning the fundamentals to shipping a live store for a real client, and what I'm working on now."
           align="center"
         />
 
-        {/* Vertical Timeline Container */}
-        <div className="relative mt-16 sm:mt-24">
-          {/* Timeline Center Line Track */}
-          <div className="absolute left-6 sm:left-8 md:left-1/2 top-6 bottom-6 w-[2px] -translate-x-1/2 bg-white/[0.08]" />
-
-          {/* Animated Drawing Center Line (Outer container holds translateX to prevent Framer transform collision) */}
-          <div className="absolute left-6 sm:left-8 md:left-1/2 top-6 bottom-6 w-[2px] -translate-x-1/2 overflow-hidden z-10 pointer-events-none">
+        {/* Timeline */}
+        <div className="relative mt-14 sm:mt-20">
+          {/* Track */}
+          <div className="absolute left-4 sm:left-6 top-2 bottom-2 w-[2px] -translate-x-1/2 bg-white/[0.08]" />
+          {/* Animated fill */}
+          <div className="absolute left-4 sm:left-6 top-2 bottom-2 w-[2px] -translate-x-1/2 overflow-hidden pointer-events-none">
             <motion.div
               style={{ scaleY: shouldReduceMotion ? 1 : scrollYProgress, transformOrigin: "top" }}
-              className="w-full h-full bg-gradient-to-b from-[#4A0E17] via-[#B23A5B] to-[#F28EA9] shadow-glow will-change-transform"
+              className="w-full h-full bg-gradient-to-b from-emerald-400/70 via-[#B23A5B] to-[#4A0E17] will-change-transform"
             />
           </div>
 
-          {/* Entries */}
-          <div className="flex flex-col gap-14 sm:gap-20">
-            {/* ----------------- ENTRY 1: NK Enterprises ----------------- */}
-            <div className="relative flex flex-col md:flex-row items-start md:items-center w-full">
-              {/* Desktop Left Column / Mobile Right of Line */}
-              <div className="w-full md:w-1/2 pl-14 sm:pl-20 md:pl-0 md:pr-12 md:text-right">
-                <motion.div
-                  initial={{ opacity: 0, x: -50 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
-                  transition={{ duration: 0.7, ease: EASE }}
-                >
-                  <SpotlightCard
-                    spotlightColor="rgba(178, 58, 91, 0.25)"
-                    className="p-6 sm:p-8 bg-[#3a3229] border-2 border-[#E8D5C4]/25 hover:border-[#B23A5B] shadow-[6px_6px_0px_#4A0E17] hover:shadow-[8px_8px_0px_#D45476] transition-all duration-300 shadow-glass text-left"
+          <ol className="flex flex-col gap-8 sm:gap-10">
+            {experienceData.map((entry) => {
+              const meta = KIND_META[entry.kind];
+              const featured = entry.emphasis === "featured";
+              return (
+                <li key={entry.id} className="relative pl-10 sm:pl-16">
+                  {/* Node */}
+                  <div
+                    className={cn(
+                      "absolute left-4 sm:left-6 -translate-x-1/2 z-10 flex items-center justify-center rounded-full bg-[#162032]",
+                      featured
+                        ? "top-6 w-9 h-9 border-2 border-[#B23A5B] shadow-glow"
+                        : "top-5 w-5 h-5 border-2 border-white/20"
+                    )}
+                    aria-hidden="true"
                   >
-                    {/* Header */}
-                    <div className="btn-funky-tactile -rotate-2 inline-flex items-center gap-1.5 px-3 py-0.5 rounded-sm bg-[#4A0E17] border-2 border-[#D45476] text-[#F28EA9] font-mono text-[10px] font-black uppercase mb-3 shadow-[3px_3px_0px_#000000]">
-                      ★ FEATURED INTERNSHIP
-                    </div>
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-white/[0.06]">
-                      <div className="flex items-center gap-2">
-                        <Building2 className="w-4 h-4 text-[#E8D5C4]" />
-                        <span className="font-heading text-lg font-black text-[#F5EBE0]">
-                          NK Enterprises
-                        </span>
-                      </div>
-
-                      <div className="flex items-center gap-1.5 px-3 py-1 rounded-full border-2 border-[#B23A5B] bg-[#162032] text-[#F5EBE0] shadow-brutal-black text-xs font-mono">
-                        <Calendar className="w-3.5 h-3.5" />
-                        <span>June – August 2026</span>
-                      </div>
-                    </div>
-
-                    <div className="mb-4">
-                      <h3 className="text-xl font-heading font-black text-[#F5EBE0] tracking-tight">
-                        Full-Stack Developer
-                      </h3>
-                      <p className="font-mono text-xs text-[#E8D5C4] font-bold mt-0.5">
-                        Internship • Retail Digitization & MERN Architecture
-                      </p>
-                    </div>
-
-                    {/* Bullets with Highlighted Metrics */}
-                    <ul className="flex flex-col gap-3.5 mb-6 text-sm text-[#D8C3B0] leading-relaxed font-sans font-medium">
-                      <li className="flex items-start gap-2.5">
-                        <span className="w-1.5 h-1.5 rounded-sm bg-[#B23A5B] mt-2 shrink-0" />
-                        <span>
-                          Developed a full-stack MERN e-commerce application to
-                          digitize an offline retail store, with product
-                          discovery, cart management, and dynamic SEO metadata.
-                        </span>
-                      </li>
-                      <li className="flex items-start gap-2.5">
-                        <span className="w-1.5 h-1.5 rounded-sm bg-[#F5EBE0] mt-2 shrink-0" />
-                        <span>
-                          Integrated the Razorpay payment API and built an admin
-                          dashboard for inventory and order tracking, improving
-                          order-processing efficiency by{" "}
-                          <span className="inline-flex items-baseline font-mono font-bold text-[#B23A5B] text-base bg-[#162032] px-1.5 py-0.5 rounded border-2 border-[#B23A5B]">
-                            <CountUp to={40} suffix="%" />
-                          </span>
-                          .
-                        </span>
-                      </li>
-                      <li className="flex items-start gap-2.5">
-                        <span className="w-1.5 h-1.5 rounded-sm bg-[#B23A5B] mt-2 shrink-0" />
-                        <span>
-                          Improved frontend performance with debounced search and
-                          React.lazy code splitting (
-                          <span className="inline-flex items-baseline font-mono font-bold text-[#F5EBE0] text-base bg-[#162032] px-1.5 py-0.5 rounded border-2 border-[#F5EBE0]/40">
-                            <CountUp to={1.5} decimals={1} suffix="s" />
-                          </span>{" "}
-                          initial load); wrote Jest, Supertest, and Vitest suites
-                          with{" "}
-                          <span className="inline-flex items-baseline font-mono font-bold text-[#B23A5B] text-base bg-[#162032] px-1.5 py-0.5 rounded border-2 border-[#B23A5B]">
-                            <CountUp to={90} suffix="%+" />
-                          </span>{" "}
-                          coverage.
-                        </span>
-                      </li>
-                    </ul>
-
-                    {/* Highlight Metric Badges */}
-                    <div className="flex flex-wrap items-center gap-2 pt-4 border-t border-white/[0.06]">
-                      <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#4A0E17] border-2 border-[#D45476] text-[#F28EA9] shadow-[2px_2px_0px_#000000] text-xs font-mono font-semibold">
-                        <TrendingUp className="w-3.5 h-3.5" />
-                        <span>40% Efficiency Boost</span>
-                      </div>
-                      <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#7A172B]/80 border-2 border-[#F28EA9] text-[#FAF5EE] shadow-[2px_2px_0px_#4A0E17] text-xs font-mono font-semibold">
-                        <Sparkles className="w-3.5 h-3.5" />
-                        <span>1.5s Initial Load</span>
-                      </div>
-                      <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 text-slate-300 text-xs font-mono font-semibold">
-                        <span>90%+ Tests</span>
-                      </div>
-
-                      <a
-                        href="https://github.com/SanketManav9620/NK-Enterprises"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group ml-auto inline-flex items-center gap-1.5 text-xs font-mono text-muted hover:text-white transition-colors"
-                      >
-                        <GithubIcon className="w-3.5 h-3.5 icon-hover-rotate text-muted group-hover:text-white transition-colors" />
-                        <span className="link-draw-underline pb-0.5">Repository</span>
-                        <ArrowUpRight className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
-                      </a>
-                    </div>
-                  </SpotlightCard>
-                </motion.div>
-              </div>
-
-              {/* Center Dot for Entry 1 */}
-              <div className="absolute left-6 sm:left-8 md:left-1/2 top-8 md:top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 pointer-events-none">
-                <motion.div
-                  initial={{ scale: 0.6, opacity: 0.4 }}
-                  whileInView={{ scale: 1, opacity: 1 }}
-                  viewport={{ once: true, amount: 0.4 }}
-                  transition={{ duration: 0.5, ease: EASE }}
-                  className="relative flex items-center justify-center"
-                >
-                  {/* Glowing pulsing aura */}
-                  <motion.div
-                    animate={shouldReduceMotion ? undefined : { scale: [1, 1.4, 1], opacity: [0.4, 0.8, 0.4] }}
-                    transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-                    className="absolute -inset-2 rounded-sm bg-[#B23A5B]/30 blur-md pointer-events-none motion-reduce:animate-none"
-                  />
-                  <div className="relative w-10 h-10 rounded-full bg-[#3a3229] border-2 border-[#B23A5B] flex items-center justify-center shadow-glow">
-                    <div className="w-3.5 h-3.5 rounded-sm bg-[#B23A5B] shadow-[0_0_12px_#B23A5B]" />
+                    <span
+                      className={cn(
+                        "rounded-full",
+                        meta.dot,
+                        featured ? "w-3 h-3" : "w-2 h-2",
+                        entry.kind === "now" && !shouldReduceMotion && "animate-pulse"
+                      )}
+                    />
                   </div>
-                </motion.div>
-              </div>
 
-              {/* Right column placeholder on desktop for alternating layout */}
-              <div className="hidden md:block md:w-1/2 pl-12" />
-            </div>
+                  {/* Kind tag */}
+                  <span className="block font-mono text-[10px] font-bold tracking-[0.2em] text-muted mb-2">
+                    {meta.tag}
+                  </span>
 
-            {/* ----------------- ENTRY 2: Winovation Services ----------------- */}
-            <div className="relative flex flex-col md:flex-row items-start md:items-center w-full">
-              {/* Left column placeholder on desktop for alternating layout */}
-              <div className="hidden md:block md:w-1/2 pr-12" />
-
-              {/* Center Dot for Entry 2 */}
-              <div className="absolute left-6 sm:left-8 md:left-1/2 top-8 md:top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 pointer-events-none">
-                <motion.div
-                  initial={{ scale: 0.6, opacity: 0.4 }}
-                  whileInView={{ scale: 1, opacity: 1 }}
-                  viewport={{ once: true, amount: 0.4 }}
-                  transition={{ duration: 0.5, ease: EASE }}
-                  className="relative flex items-center justify-center"
-                >
-                  {/* Glowing pulsing aura */}
                   <motion.div
-                    animate={shouldReduceMotion ? undefined : { scale: [1, 1.4, 1], opacity: [0.4, 0.8, 0.4] }}
-                    transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-                    className="absolute -inset-2 rounded-sm bg-[#F5EBE0]/30 blur-md pointer-events-none motion-reduce:animate-none"
-                  />
-                  <div className="relative w-10 h-10 rounded-full bg-[#3a3229] border-2 border-secondary flex items-center justify-center shadow-glow-warm">
-                    <div className="w-3.5 h-3.5 rounded-sm bg-[#F5EBE0] shadow-[0_0_12px_#F5EBE0]" />
-                  </div>
-                </motion.div>
-              </div>
-
-              {/* Desktop Right Column / Mobile Right of Line */}
-              <div className="w-full md:w-1/2 pl-14 sm:pl-20 md:pl-12">
-                <motion.div
-                  initial={{ opacity: 0, x: 50 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
-                  transition={{ duration: 0.7, ease: EASE }}
-                >
-                  <SpotlightCard
-                    spotlightColor="rgba(178, 58, 91, 0.25)"
-                    className="p-6 sm:p-8 bg-[#3a3229] border-2 border-[#E8D5C4]/25 hover:border-[#B23A5B] transition-all duration-300 shadow-[6px_6px_0px_#7A172B] hover:shadow-[8px_8px_0px_#F28EA9] text-left rounded-2xl"
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.6, ease: EASE }}
                   >
-                    {/* Header */}
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-white/[0.06]">
-                      <div className="flex items-center gap-2">
-                        <BrainCircuit className="w-4 h-4 text-[#E8D5C4]" />
-                        <span className="font-heading text-lg font-black text-[#F5EBE0]">
-                          Winovation Services Pvt. Ltd.
-                        </span>
-                      </div>
+                    {featured ? (
+                      <FeaturedEntry entry={entry} />
+                    ) : entry.emphasis === "standard" ? (
+                      <StandardEntry entry={entry} />
+                    ) : (
+                      <CompactEntry entry={entry} />
+                    )}
+                  </motion.div>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
 
-                      <div className="flex items-center gap-1.5 px-3 py-1 rounded-full border border-secondary/30 bg-secondary/10 text-[#E8D5C4] text-xs font-mono">
-                        <Calendar className="w-3.5 h-3.5" />
-                        <span>May – July 2025</span>
-                      </div>
-                    </div>
-
-                    <div className="mb-4">
-                      <h3 className="text-xl font-heading font-black text-[#F5EBE0] tracking-tight">
-                        Industry Training in AI & Machine Learning
-                      </h3>
-                      <p className="font-mono text-xs text-[#E8D5C4] mt-0.5">
-                        Apprenticeship • Time-Series & Bayesian Optimization
-                      </p>
-                    </div>
-
-                    {/* Bullets with Highlighted Metrics */}
-                    <ul className="flex flex-col gap-3.5 mb-6 text-sm text-[#D8C3B0] leading-relaxed font-sans font-medium">
-                      <li className="flex items-start gap-2.5">
-                        <span className="w-1.5 h-1.5 rounded-sm bg-[#F5EBE0] mt-2 shrink-0" />
-                        <span>
-                          Built and evaluated supervised and unsupervised ML models
-                          with Python, NumPy, and Pandas.
-                        </span>
-                      </li>
-                      <li className="flex items-start gap-2.5">
-                        <span className="w-1.5 h-1.5 rounded-sm bg-[#B23A5B] mt-2 shrink-0" />
-                        <span>
-                          Evaluated 8 ML models on 185 monthly records, deployed
-                          a forecasting system with Docker and Streamlit;
-                          optimized 170+ configurations with Optuna, improving R² by{" "}
-                          <span className="inline-flex items-baseline font-mono font-bold text-[#B23A5B] text-base bg-[#162032] px-1.5 py-0.5 rounded border-2 border-[#B23A5B]">
-                            <CountUp to={41.7} decimals={1} suffix="%" />
-                          </span>{" "}
-                          and reducing RMSE by{" "}
-                          <span className="inline-flex items-baseline font-mono font-bold text-[#F5EBE0] text-base bg-[#162032] px-1.5 py-0.5 rounded border-2 border-[#F5EBE0]/40">
-                            <CountUp to={35.4} decimals={1} suffix="%" />
-                          </span>{" "}
-                          versus the linear baseline.
-                        </span>
-                      </li>
-                    </ul>
-
-                    {/* Highlight Metric Badges */}
-                    <div className="flex flex-wrap items-center gap-2 pt-4 border-t border-white/[0.06]">
-                      <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-secondary/[0.08] border border-secondary/25 text-[#E8D5C4] text-xs font-mono font-semibold">
-                        <TrendingUp className="w-3.5 h-3.5" />
-                        <span>+41.7% R² Improvement</span>
-                      </div>
-                      <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#B23A5B]/[0.08] border border-[#B23A5B]/25 text-[#E8D5C4] text-xs font-mono font-semibold">
-                        <Sparkles className="w-3.5 h-3.5" />
-                        <span>-35.4% RMSE Reduction</span>
-                      </div>
-
-                      <a
-                        href="https://github.com/SanketManav9620/YESBANK_project"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group ml-auto inline-flex items-center gap-1.5 text-xs font-mono text-muted hover:text-white transition-colors"
-                      >
-                        <GithubIcon className="w-3.5 h-3.5 icon-hover-rotate text-muted group-hover:text-white transition-colors" />
-                        <span className="link-draw-underline pb-0.5">Repository</span>
-                        <ArrowUpRight className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
-                      </a>
-                    </div>
-                  </SpotlightCard>
-                </motion.div>
+        {/* What I bring */}
+        <div className="mt-16 sm:mt-20">
+          <h3 className="font-mono text-xs uppercase tracking-wider text-muted font-semibold mb-4 text-center">
+            What I bring to a team
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {strengthsData.map((strength) => (
+              <div
+                key={strength.title}
+                className="p-4 rounded-xl border-2 border-[#E8D5C4]/20 bg-[#3a3229] shadow-[4px_4px_0px_#000000]"
+              >
+                <div className="flex items-center gap-2 mb-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-[#D45476]" />
+                  <h4 className="font-heading text-sm font-bold text-[#F5EBE0]">
+                    {strength.title}
+                  </h4>
+                </div>
+                <p className="text-xs sm:text-[13px] text-slate-300 leading-relaxed font-sans">
+                  {strength.detail}
+                </p>
               </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>
